@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function MBIU() {
   return (
-    <main className="w-full pt-32 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
+    <main className="w-full pt-24 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 font-mono text-xs text-on-surface-variant">
         <Link to="/" className="hover:text-primary">HOME</Link>
@@ -64,6 +64,18 @@ export default function MBIU() {
             Inspection and load testing of outrigger proximity switches, boom tilt inclinometers, and counterweight overload monitoring circuits.
           </p>
         </div>
+      </div>
+
+      {/* Spare Parts Strip */}
+      <div className="p-6 rounded-2xl bg-surface-container-lowest border border-surface-container-high flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <span className="font-mono text-xs text-tertiary-container font-bold uppercase">// MBIU SPARE PARTS SUPPLY</span>
+          <h3 className="text-lg font-bold text-primary">Proportional Valves, Remote Transmitters, Limit Switches &amp; Seal Kits</h3>
+          <p className="text-sm text-on-surface-variant">We supply tested hydraulic and electronic MBIU spare parts for minimal bridge inspection downtime.</p>
+        </div>
+        <Link to="/contact" className="shrink-0 px-5 py-2.5 rounded bg-tertiary-container text-on-tertiary-container font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors">
+          Order MBIU Spare Parts
+        </Link>
       </div>
     </main>
   );

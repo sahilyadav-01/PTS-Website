@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
 import SpecModal from './components/SpecModal';
 import TicketModal from './components/TicketModal';
+import WhatsAppButton from './components/WhatsAppButton';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -13,8 +14,8 @@ import NSV from './pages/NSV';
 import FWD from './pages/FWD';
 import MBIU from './pages/MBIU';
 import SoftwareAndData from './pages/SoftwareAndData';
-import HardwareSolutions from './pages/HardwareSolutions';
-import Projects from './pages/Projects';
+import Retroreflectometer from './pages/Retroreflectometer';
+import Products from './pages/Products';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
@@ -53,11 +54,11 @@ export default function App() {
           <Route path="/software-and-data" element={<SoftwareAndData />} />
           <Route path="/software-and-data.html" element={<SoftwareAndData />} />
 
-          <Route path="/hardware-solutions" element={<HardwareSolutions />} />
-          <Route path="/hardware-solutions.html" element={<HardwareSolutions />} />
+          <Route path="/retroreflectometer" element={<Retroreflectometer />} />
+          <Route path="/retroreflectometer.html" element={<Retroreflectometer />} />
 
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects.html" element={<Projects />} />
+          <Route path="/products" element={<Products onOpenSpec={setActiveSpecKey} />} />
+          <Route path="/products.html" element={<Products onOpenSpec={setActiveSpecKey} />} />
 
           <Route path="/contact" element={<Contact onTicketCreated={setActiveTicket} />} />
           <Route path="/contact.html" element={<Contact onTicketCreated={setActiveTicket} />} />
@@ -77,6 +78,7 @@ export default function App() {
       <Footer />
 
       {/* Modals & Overlays */}
+      <WhatsAppButton />
       <CommandPalette isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       <SpecModal specKey={activeSpecKey} onClose={() => setActiveSpecKey(null)} />
       <TicketModal ticketData={activeTicket} onClose={() => setActiveTicket(null)} />

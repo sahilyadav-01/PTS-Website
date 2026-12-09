@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function NSV() {
   return (
-    <main className="w-full pt-32 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
+    <main className="w-full pt-24 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 font-mono text-xs text-on-surface-variant">
         <Link to="/" className="hover:text-primary">HOME</Link>
@@ -22,7 +22,7 @@ export default function NSV() {
             Network Survey Vehicle (NSV) Engineering
           </h1>
           <p className="text-lg text-on-surface-variant leading-relaxed">
-            Network Survey Vehicles gather continuous high-speed data on roughness (IRI), rutting, surface texture, and video inventory. PTS provides complete sensor alignment, laser profilometer calibration, telemetry DAQ integration, and ROMDAS software synchronization.
+            Network Survey Vehicles gather continuous high-speed data on roughness (IRI), rutting, surface texture, and video inventory. PTS provides complete sensor alignment, laser profilometer calibration, telemetry DAQ integration, and acquisition software synchronization.
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
@@ -77,7 +77,7 @@ export default function NSV() {
 
           <div className="p-6 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-3">
             <span className="material-symbols-outlined text-primary-container text-3xl">data_object</span>
-            <h3 className="text-lg font-bold text-primary">ROMDAS & Hawkeye Data Flow</h3>
+            <h3 className="text-lg font-bold text-primary">NSV Acquisition &amp; Data Flow</h3>
             <p className="text-sm text-on-surface-variant leading-relaxed">
               Configuration of proprietary civil data acquisition buses, buffer overflow mitigation, and zero-loss real-time telemetry streaming.
             </p>
@@ -91,6 +91,18 @@ export default function NSV() {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Spare Parts Strip */}
+      <div className="p-6 rounded-2xl bg-surface-container-lowest border border-surface-container-high flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <span className="font-mono text-xs text-primary-container font-bold uppercase">// NSV SPARE PARTS SUPPLY</span>
+          <h3 className="text-lg font-bold text-primary">Replacement Lasers, DMI Encoders, GNSS Antennas &amp; DAQ Harnesses Available</h3>
+          <p className="text-sm text-on-surface-variant">We supply genuine and tested NSV spare parts for rapid fleet turnaround.</p>
+        </div>
+        <Link to="/contact" className="shrink-0 px-5 py-2.5 rounded bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors">
+          Order NSV Spare Parts
+        </Link>
       </div>
     </main>
   );

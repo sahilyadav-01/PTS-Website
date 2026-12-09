@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function About() {
   return (
-    <main className="w-full pt-32 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
+    <main className="w-full pt-24 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 font-mono text-xs text-on-surface-variant">
         <Link to="/" className="hover:text-primary">HOME</Link>
@@ -21,7 +21,7 @@ export default function About() {
           Engineering Integrity for Global Infrastructure Diagnostics
         </h1>
         <p className="text-lg text-on-surface-variant max-w-3xl leading-relaxed">
-          Perfect Tech Solutions (PTS) is the specialized end-to-end technical engineering partner for modern road, pavement, and bridge inspection systems. We support civil infrastructure operators, DOT contractors, and survey consultancies across the complete lifecycle.
+          Perfect Tech Solutions (PTS) is a specialized technical service provider dedicated to the Service, Maintenance, Repair, Calibration, and Technical Support of advanced road survey and inspection equipment.
         </p>
       </div>
 
@@ -64,19 +64,30 @@ export default function About() {
         </div>
       </div>
 
-      {/* Technical Heritage & Mission */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-surface-container-lowest p-8 rounded-2xl border border-surface-container-high">
+      {/* About PTS & Commitment */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-surface-container-lowest p-8 rounded-2xl border border-surface-container-high">
         <div className="lg:col-span-7 flex flex-col gap-4">
-          <span className="font-mono text-xs text-primary-container font-bold uppercase tracking-wider">// OUR CORE PHILOSOPHY</span>
+          <span className="font-mono text-xs text-primary-container font-bold uppercase tracking-wider">// ABOUT PERFECT TECH SOLUTIONS</span>
           <h2 className="text-2xl sm:text-3xl font-bold text-primary">
-            Bridging High-Speed Telemetry and Civil Engineering Standards
+            Comprehensive Support for Road Survey & Infrastructure Inspection Fleets
           </h2>
           <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-            Civil survey decisions involving billions in capital investments rely on sub-millimeter measurements taken at 100 kilometers per hour. A 0.2mm laser drift or 2-millisecond sensor synchronization offset can misclassify entire highway sectors.
+            We specialize in providing comprehensive technical solutions for Network Survey Vehicles (NSV), Falling Weight Deflectometers (FWD), Retroreflectometers, and Mobile Bridge Inspection Units (MBIU). Our expertise covers equipment diagnostics, troubleshooting, preventive maintenance, system repairs, software support, and technical assistance to ensure reliable equipment performance.
           </p>
           <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-            PTS was founded to resolve the technical friction between mechanical chassis hardware, analog transducer physics, and digital GIS analytics. We ensure every pulse from your distance measuring instrument (DMI) aligns precisely with your inertial measurement units (IMU).
+            At Perfect Tech Solutions, we understand the importance of accuracy, reliability, and uninterrupted operations in road survey and infrastructure inspection. Our focus is to deliver dependable service solutions, minimize equipment downtime, and maintain the highest standards of technical quality.
           </p>
+          <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+            We are committed to building long-term customer relationships through professional service, technical expertise, timely support, and customer-focused solutions.
+          </p>
+          <div className="p-4 rounded-xl bg-surface-container border-l-4 border-primary-container">
+            <p className="text-sm sm:text-base text-primary leading-relaxed">
+              <strong className="font-bold">Our Commitment:</strong>{' '}
+              <span className="text-on-surface-variant">
+                Delivering reliable technical solutions, maintaining equipment performance, and ensuring customer satisfaction through quality service and dedicated support.
+              </span>
+            </p>
+          </div>
           <div className="pt-2 flex flex-wrap gap-4">
             <Link to="/services" className="px-5 py-2.5 rounded bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors">
               Explore Our Services

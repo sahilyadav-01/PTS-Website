@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function SoftwareAndData() {
   return (
-    <main className="w-full pt-32 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-10">
+    <main className="w-full pt-24 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-10">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 font-mono text-xs text-on-surface-variant">
         <Link to="/" className="hover:text-primary">HOME</Link>
@@ -16,20 +16,17 @@ export default function SoftwareAndData() {
         <div className="lg:col-span-7 flex flex-col gap-4">
           <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded bg-surface-container text-primary font-mono text-xs border border-primary-container/30">
             <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
-            <span>CIVIL TELEMETRY COMPUTING PIPELINE</span>
+            <span>DEVELOPED BY S'KONE TECH GROUP</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
             Software & Survey Data Processing Workflows
           </h1>
           <p className="text-lg text-on-surface-variant leading-relaxed">
-            Raw sensor streams are only as valuable as the mathematical models that interpret them. PTS provides complete data QA/QC, quarter-car simulation filtering, moduli back-calculation, and automated GIS shapefile formatting for highway and municipal asset management.
+            All road survey and pavement data processing software is developed by <strong className="text-primary font-semibold">S'KOne Tech Group</strong>. Raw sensor streams are transformed into actionable engineering deliverables through data QA/QC, quarter-car simulation filtering, moduli back-calculation, and automated GIS shapefile formatting.
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
               Request Data Processing QA/QC
-            </Link>
-            <Link to="/#deflection-simulator" className="px-6 py-3 rounded bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-sm hover:bg-surface-bright transition-all border border-outline-variant">
-              Interactive Deflection Simulator
             </Link>
           </div>
         </div>

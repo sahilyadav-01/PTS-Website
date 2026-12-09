@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function Terms() {
   return (
-    <main className="w-full pt-32 pb-20 flex-1 px-4 sm:px-6 max-w-5xl mx-auto flex flex-col gap-10">
+    <main className="w-full pt-24 pb-20 flex-1 px-4 sm:px-6 max-w-5xl mx-auto flex flex-col gap-10">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 font-mono text-xs text-on-surface-variant">
         <Link to="/" className="hover:text-primary">HOME</Link>
@@ -76,8 +76,8 @@ export default function Terms() {
           <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs flex flex-col gap-1 mt-2">
             <div><strong className="text-primary">Author & Copyright Holder:</strong> Sahil Yadav</div>
             <div><strong className="text-primary">Corporate Entity:</strong> Perfect Tech Solutions (PTS)</div>
-            <div><strong className="text-primary">Legal & Contracts:</strong> legal@pts-instruments.com</div>
-            <div><strong className="text-primary">Dispatch Hotline:</strong> +1 (800) 555-PTS7</div>
+            <div><strong className="text-primary">Email:</strong> services@perfecttechsolutions.in</div>
+            <div><strong className="text-primary">Mobile:</strong> +91 77330 00834</div>
           </div>
         </section>
       </div>

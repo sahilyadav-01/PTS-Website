@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function Navbar({ onOpenSearch }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -37,8 +38,8 @@ export default function Navbar({ onOpenSearch }) {
       '/nsv', '/nsv.html',
       '/fwd', '/fwd.html',
       '/mbiu', '/mbiu.html',
-      '/software-and-data', '/software-and-data.html',
-      '/hardware-solutions', '/hardware-solutions.html'
+      '/retroreflectometer', '/retroreflectometer.html',
+      '/software-and-data', '/software-and-data.html'
     ].some(p => location.pathname === p);
   };
 
@@ -49,45 +50,11 @@ export default function Navbar({ onOpenSearch }) {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200/90 shadow-xs">
-      {/* Top Telemetry / Status Strip */}
-      <div className="w-full bg-slate-900 text-slate-300 px-4 sm:px-6 py-1.5 flex items-center justify-between text-[11px] font-mono tracking-wider">
-        <div className="flex items-center gap-4 flex-wrap">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            <span className="text-white font-bold">SYS_ID: PTS-CORP-984</span>
-          </div>
-          <span className="text-slate-600 hidden md:inline">|</span>
-          <div className="hidden md:flex items-center gap-1.5 text-slate-400">
-            <span>CALIBRATION:</span>
-            <span className="text-cyan-300 font-semibold">ISO/IEC 17025 ACCREDITED</span>
-          </div>
-          <span className="text-slate-600 hidden lg:inline">|</span>
-          <div className="hidden lg:flex items-center gap-1.5 text-slate-400">
-            <span>TELEMETRY:</span>
-            <span className="text-emerald-400 font-semibold">DUAL-LINK VALIDATED</span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[13px] text-emerald-400">radar</span>
-            <span className="text-emerald-400 font-bold">STATUS: READY</span>
-          </div>
-          <div className="hidden sm:flex items-center gap-1.5 text-slate-300">
-            <span className="material-symbols-outlined text-[14px] text-amber-400">e911_emergency</span>
-            <span>SUPPORT:</span>
-            <a href="tel:+18005550787" className="text-amber-300 hover:text-amber-200 font-bold transition-colors">
-              +1 (800) 555-PTS7
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation Bar */}
       <div className="h-16 w-full px-4 sm:px-6 max-w-7xl mx-auto flex items-center justify-between gap-4 bg-white">
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 shrink-0 group py-1" aria-label="Perfect Tech Solutions Home">
-          <img src="/logo.png" alt="PTS Logo" className="h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]" />
+          <img src="/logo.png" alt="PTS Logo" className="h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]" />
         </Link>
 
         {/* Desktop Nav Links */}
@@ -135,8 +102,8 @@ export default function Navbar({ onOpenSearch }) {
                       <span className="material-symbols-outlined text-[20px]">handyman</span>
                     </span>
                     <div className="flex flex-col">
-                      <span className="font-bold text-xs uppercase tracking-wider">All Services & Engineering SLAs</span>
-                      <span className="text-xs text-slate-500 font-normal normal-case">Full portfolio, rapid dispatch tiers & ISO 17025 contracts</span>
+                      <span className="font-bold text-xs uppercase tracking-wider">All Services &amp; Spare Parts</span>
+                      <span className="text-xs text-slate-500 font-normal normal-case">Maintenance, calibration, technical support &amp; replacement spare parts</span>
                     </div>
                   </div>
                   <span className="material-symbols-outlined text-slate-400 group-hover:text-sky-600 group-hover:translate-x-1 transition-all text-[20px]">
@@ -156,7 +123,7 @@ export default function Navbar({ onOpenSearch }) {
                     </span>
                     <div className="flex flex-col min-w-0">
                       <span className="font-bold text-xs uppercase tracking-wide truncate">Network Survey (NSV)</span>
-                      <span className="text-[11px] text-slate-500 font-normal normal-case">Laser profilometers & ROMDAS sync</span>
+                      <span className="text-[11px] text-slate-500 font-normal normal-case">Laser profilometers &amp; DAQ sync</span>
                     </div>
                   </Link>
 
@@ -198,35 +165,35 @@ export default function Navbar({ onOpenSearch }) {
                     </span>
                     <div className="flex flex-col min-w-0">
                       <span className="font-bold text-xs uppercase tracking-wide truncate">Software & Data</span>
-                      <span className="text-[11px] text-slate-500 font-normal normal-case">IRI filtering & moduli calculations</span>
+                      <span className="text-[11px] text-slate-500 font-normal normal-case">By S'KOne Tech Group</span>
                     </div>
                   </Link>
 
-                  {/* 5. Hardware Solutions & PCB */}
+                  {/* 5. Retroreflectometer */}
                   <Link
-                    to="/hardware-solutions"
+                    to="/retroreflectometer"
                     className="p-2.5 rounded-xl hover:bg-slate-50 flex items-start gap-2.5 text-slate-700 hover:text-sky-700 transition-colors group"
                   >
                     <span className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:bg-sky-100 group-hover:text-sky-700 transition-colors mt-0.5">
-                      <span className="material-symbols-outlined text-[18px]">cable</span>
+                      <span className="material-symbols-outlined text-[18px]">visibility</span>
                     </span>
                     <div className="flex flex-col min-w-0">
-                      <span className="font-bold text-xs uppercase tracking-wide truncate">Hardware & PCB Lab</span>
-                      <span className="text-[11px] text-slate-500 font-normal normal-case">MIL-spec cabling & micro-soldering</span>
+                      <span className="font-bold text-xs uppercase tracking-wide truncate">Retroreflectometer</span>
+                      <span className="text-[11px] text-slate-500 font-normal normal-case">Optical alignment &amp; RL/Qd calib</span>
                     </div>
                   </Link>
 
-                  {/* 6. Projects & Case Studies */}
+                  {/* 6. Spare Parts Supply */}
                   <Link
-                    to="/projects"
+                    to="/products#spare-parts"
                     className="p-2.5 rounded-xl hover:bg-slate-50 flex items-start gap-2.5 text-slate-700 hover:text-amber-700 transition-colors group"
                   >
                     <span className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-100 group-hover:text-amber-700 transition-colors mt-0.5">
-                      <span className="material-symbols-outlined text-[18px]">folder_special</span>
+                      <span className="material-symbols-outlined text-[18px]">inventory</span>
                     </span>
                     <div className="flex flex-col min-w-0">
-                      <span className="font-bold text-xs uppercase tracking-wide truncate">Projects & Case Studies</span>
-                      <span className="text-[11px] text-slate-500 font-normal normal-case">Highway, airport & bridge overhauls</span>
+                      <span className="font-bold text-xs uppercase tracking-wide truncate">Spare Parts Supply</span>
+                      <span className="text-[11px] text-slate-500 font-normal normal-case">NSV, FWD, MBIU &amp; Retro parts</span>
                     </div>
                   </Link>
                 </div>
@@ -237,15 +204,26 @@ export default function Navbar({ onOpenSearch }) {
                     <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span>24/7 Field Dispatch Ready</span>
                   </span>
-                  <a href="tel:+18005550787" className="text-sky-600 hover:text-sky-700 font-bold hover:underline">
-                    +1 (800) 555-PTS7
-                  </a>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={buildWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-600 hover:text-emerald-700 font-bold hover:underline"
+                    >
+                      WhatsApp
+                    </a>
+                    <span className="text-slate-300">|</span>
+                    <a href="tel:+917733000834" className="text-sky-600 hover:text-sky-700 font-bold hover:underline">
+                      +91 77330 00834
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <Link to="/projects" className={navLinkClass('/projects')}>Projects</Link>
+          <Link to="/products" className={navLinkClass('/products')}>Products</Link>
           <Link to="/contact" className={navLinkClass('/contact')}>Contact</Link>
         </nav>
 
@@ -289,7 +267,7 @@ export default function Navbar({ onOpenSearch }) {
 
       {/* Mobile Slide-Out Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden fixed inset-x-0 top-[96px] bg-white border-b border-slate-200 shadow-2xl p-4 flex flex-col gap-3 font-label-md text-sm max-h-[85vh] overflow-y-auto z-[100]">
+        <div className="xl:hidden fixed inset-x-0 top-16 bg-white border-b border-slate-200 shadow-2xl p-4 flex flex-col gap-3 font-label-md text-sm max-h-[85vh] overflow-y-auto z-[100]">
           <Link to="/" className="p-3 rounded-xl bg-slate-50 text-slate-900 flex items-center gap-3 hover:bg-slate-100 font-medium">
             <span className="material-symbols-outlined text-[20px] text-sky-600">home</span>
             <span>Home</span>
@@ -327,16 +305,16 @@ export default function Navbar({ onOpenSearch }) {
                 <span className="material-symbols-outlined text-[16px] text-cyan-600">analytics</span>
                 <span>Software & Data Processing</span>
               </Link>
-              <Link to="/hardware-solutions" className="p-2 rounded-lg hover:bg-white text-slate-700 hover:text-sky-700 flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-sky-600">cable</span>
-                <span>Hardware Solutions & PCB Lab</span>
+              <Link to="/retroreflectometer" className="p-2 rounded-lg hover:bg-white text-slate-700 hover:text-sky-700 flex items-center gap-2">
+                <span className="material-symbols-outlined text-[16px] text-sky-600">visibility</span>
+                <span>Retroreflectometer Service</span>
               </Link>
             </div>
           </div>
 
-          <Link to="/projects" className="p-3 rounded-xl bg-slate-50 text-slate-900 flex items-center gap-3 hover:bg-slate-100 font-medium">
-            <span className="material-symbols-outlined text-[20px] text-amber-600">folder_special</span>
-            <span>Projects & Case Studies</span>
+          <Link to="/products" className="p-3 rounded-xl bg-slate-50 text-slate-900 flex items-center gap-3 hover:bg-slate-100 font-medium">
+            <span className="material-symbols-outlined text-[20px] text-sky-600">inventory_2</span>
+            <span>Products (Retroreflectometer &amp; FWD Software)</span>
           </Link>
           <Link to="/contact" className="p-3 rounded-xl bg-slate-50 text-slate-900 flex items-center gap-3 hover:bg-slate-100 font-medium">
             <span className="material-symbols-outlined text-[20px] text-sky-600">contact_support</span>
@@ -344,9 +322,18 @@ export default function Navbar({ onOpenSearch }) {
           </Link>
 
           <div className="pt-2 border-t border-slate-200 flex flex-col gap-2">
-            <a href="tel:+18005550787" className="w-full py-3 rounded-xl bg-amber-500 text-white font-bold text-xs uppercase flex items-center justify-center gap-2 shadow-xs">
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs uppercase flex items-center justify-center gap-2 shadow-xs"
+            >
+              <span className="material-symbols-outlined text-[18px]">chat</span>
+              <span>WhatsApp Support (+91 77330 00834)</span>
+            </a>
+            <a href="tel:+917733000834" className="w-full py-3 rounded-xl bg-amber-500 text-white font-bold text-xs uppercase flex items-center justify-center gap-2 shadow-xs">
               <span className="material-symbols-outlined text-[18px]">call</span>
-              <span>24/7 Field Support Hotline</span>
+              <span>Call +91 77330 00834</span>
             </a>
           </div>
         </div>

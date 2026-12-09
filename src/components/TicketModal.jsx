@@ -1,4 +1,5 @@
 import React from 'react';
+import { buildTicketWhatsAppUrl } from '../utils/whatsapp';
 
 export default function TicketModal({ ticketData, onClose }) {
   if (!ticketData) return null;
@@ -60,14 +61,25 @@ export default function TicketModal({ ticketData, onClose }) {
         </div>
 
         {/* Action Footer */}
-        <div className="p-4 bg-surface-container-low border-t border-surface-container-high flex items-center justify-between gap-3">
-          <button
-            onClick={() => window.print()}
-            className="px-4 py-2 rounded bg-surface-container-high text-on-surface hover:text-primary font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 border border-outline-variant transition-colors"
-          >
-            <span className="material-symbols-outlined text-[16px]">print</span>
-            <span>Print Ticket</span>
-          </button>
+        <div className="p-4 bg-surface-container-low border-t border-surface-container-high flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => window.print()}
+              className="px-4 py-2 rounded bg-surface-container-high text-on-surface hover:text-primary font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 border border-outline-variant transition-colors"
+            >
+              <span className="material-symbols-outlined text-[16px]">print</span>
+              <span>Print Ticket</span>
+            </button>
+            <a
+              href={buildTicketWhatsAppUrl(ticketData)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded bg-emerald-600 text-white hover:bg-emerald-700 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+            >
+              <span className="material-symbols-outlined text-[16px]">chat</span>
+              <span>Send via WhatsApp</span>
+            </a>
+          </div>
           <button
             onClick={onClose}
             className="px-6 py-2 rounded bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors"

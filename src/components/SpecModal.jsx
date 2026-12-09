@@ -9,7 +9,7 @@ const SPEC_DATA = {
       { name: "Crack Measurement", detail: "3D transverse laser beam measuring up to 4.2m lane width" },
       { name: "GNSS Integration", detail: "Applanix POS LV dual-antenna RTK-DGPS with <2cm accuracy" },
       { name: "Right-of-Way Cameras", detail: "4K global shutter industrial cameras synchronized with DMI pulses" },
-      { name: "Acquisition Software", detail: "Native ROMDAS, Hawkeye, and ARAN telemetry bus compatibility" }
+      { name: "Acquisition Software", detail: "Multi-platform NSV acquisition software and telemetry bus compatibility" }
     ]
   },
   fwd: {
@@ -36,20 +36,32 @@ const SPEC_DATA = {
     title: "Civil Survey Software & Data Pipeline Specification",
     id: "PTS-SPEC-SW-REV5",
     features: [
+      { name: "Software Developer", detail: "All processing software is developed and engineered by S'KOne Tech Group" },
       { name: "Roughness Analytics", detail: "AASHTO standard quarter-car simulation filtering for IRI and RN" },
       { name: "Temperature Corrections", detail: "Automated BELLS3 asphalt temperature normalization for deflection moduli" },
       { name: "GIS Shapefile Ingestion", detail: "Direct export to ArcGIS, QGIS, and Google Earth KML with dynamic chainage" },
       { name: "QA/QC Audit Pipeline", detail: "100% anomaly detection and automated spike rejection algorithms" }
     ]
   },
-  hardware: {
-    title: "Hardware Solutions & PCB Repair Lab Specification",
-    id: "PTS-SPEC-HW-REV3",
+  retroreflectometer: {
+    title: "Retroreflectometer — Technical Specification",
+    id: "PTS-PROD-RETR-REV1",
     features: [
-      { name: "Micro-Soldering Standards", detail: "IPC-7711/7721 Rework and IPC-A-610 Class 3 certified soldering laboratory" },
-      { name: "Package Handling", detail: "01005 passives up to fine-pitch BGA and QFN component replacement" },
-      { name: "Sensor Harnessing", detail: "Custom MIL-DTL-38999, Amphenol, and Lemo push-pull multi-conductor cabling" },
-      { name: "Signal Fault Verification", detail: "Time Domain Reflectometry (TDR) and 1,000V DC insulation resistance testing" }
+      { name: "Observation Geometry", detail: "Standard 30m geometry (ASTM E1710 & EN 1436) for road markings; ASTM E1709 for signs" },
+      { name: "Measured Quantities", detail: "Nighttime retroreflection (RL), daytime luminance (Qd), and sign retroreflection (RA)" },
+      { name: "Field Conditions", detail: "Supports dry, wet-recovery, and continuous-wetting pavement marking measurements" },
+      { name: "Data & Traceability", detail: "Built-in GNSS positioning, timestamped audit logs, and CSV / GIS shapefile export" }
+    ]
+  },
+  fwdSoftware: {
+    title: "FWD Data Processing Software — Technical Specification",
+    id: "PTS-PROD-FWDSW-REV1",
+    features: [
+      { name: "Software Developer", detail: "Developed and maintained by S'KOne Tech Group" },
+      { name: "Drop File QA/QC", detail: "Automated seating-drop filtering, load consistency checks, and sensor spike detection (ASTM D4694)" },
+      { name: "Corrections & Scaling", detail: "BELLS3 asphalt temperature correction and standardized 40 kN / 50 kN load normalization" },
+      { name: "Structural Analysis", detail: "Multi-layer elastic moduli back-calculation, subgrade modulus, and Effective Structural Number (SNeff)" },
+      { name: "Export Formats", detail: "Interoperable with ELMOD / BAKFAA plus direct CSV, Excel, SHP, and GeoJSON outputs" }
     ]
   }
 };

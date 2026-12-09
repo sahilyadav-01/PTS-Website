@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function Services() {
   return (
-    <main className="w-full pt-32 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
+    <main className="w-full pt-24 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 font-mono text-xs text-on-surface-variant">
         <Link to="/" className="hover:text-primary">HOME</Link>
@@ -21,11 +21,11 @@ export default function Services() {
           Complete Technical Services & Specialized Equipment
         </h1>
         <p className="text-lg text-on-surface-variant max-w-3xl leading-relaxed">
-          Perfect Tech Solutions provides comprehensive lifecycle engineering, diagnostics, sensor calibration, custom harness fabrication, and data processing across all major highway and bridge survey platforms.
+          Perfect Tech Solutions provides comprehensive lifecycle engineering, diagnostics, sensor calibration, genuine spare parts supply, and data processing across all major road, pavement, and bridge survey platforms.
         </p>
       </div>
 
-      {/* 5 Specialized Divisions */}
+      {/* Specialized Divisions */}
       <div className="flex flex-col gap-8">
         {/* 1. NSV */}
         <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-primary-container/40 transition-all shadow-sm">
@@ -42,7 +42,7 @@ export default function Services() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-on-surface font-mono pt-1">
               <div className="flex items-center gap-2">✓ Laser profilometer calibration</div>
-              <div className="flex items-center gap-2">✓ ROMDAS software workflow sync</div>
+              <div className="flex items-center gap-2">✓ Acquisition software workflow sync</div>
               <div className="flex items-center gap-2">✓ DGPS & IMU chainage alignment</div>
               <div className="flex items-center gap-2">✓ Chassis DAQ trunk cabling</div>
             </div>
@@ -122,7 +122,7 @@ export default function Services() {
               <h3 className="text-xl font-bold text-primary">4. Software & Survey Data Processing Services</h3>
             </div>
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              Raw telemetry streams processed into certified civil engineering insights. Quarter-car simulation filtering for IRI, transverse rut profile geometry, deflection basin normalization, and GIS shapefiles.
+              All processing software is developed by <strong className="text-primary font-semibold">S'KOne Tech Group</strong>. Raw telemetry streams are processed into certified civil engineering insights—quarter-car simulation filtering for IRI, transverse rut profile geometry, deflection basin normalization, and GIS shapefiles.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-on-surface font-mono pt-1">
               <div className="flex items-center gap-2">✓ Quarter-car IRI filtering</div>
@@ -139,31 +139,58 @@ export default function Services() {
           </div>
         </div>
 
-        {/* 5. Hardware Solutions */}
-        <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-secondary/40 transition-all shadow-sm">
+        {/* 5. Retroreflectometer */}
+        <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-primary-container/40 transition-all shadow-sm">
           <div className="lg:col-span-5 rounded-xl overflow-hidden h-64 bg-surface-container-lowest">
-            <img alt="PCB soldering lab technician" className="w-full h-full object-cover" src="/pcb-lab.jpg" />
+            <img alt="Road marking retroreflectometer operating on highway lane line" className="w-full h-full object-cover" src="/retroreflectometer.jpg" />
           </div>
           <div className="lg:col-span-7 flex flex-col gap-3">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-secondary text-2xl">cable</span>
-              <h3 className="text-xl font-bold text-primary">5. Hardware Solutions, Custom Cabling & PCB Lab</h3>
+              <span className="material-symbols-outlined text-primary-container text-2xl">visibility</span>
+              <h3 className="text-xl font-bold text-primary">5. Retroreflectometer Calibration &amp; Service</h3>
             </div>
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              Eliminating long OEM replacement backlogs. Component-level SMD micro-soldering (down to 01005 passives) under 45X magnification and custom MIL-DTL-38999 sensor harness manufacturing in 24 to 48 hours.
+              Optical alignment, reference calibration, preventive maintenance, and troubleshooting for handheld and mobile road marking &amp; traffic sign retroreflectometers complying with ASTM E1710, ASTM E1709, and EN 1436.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-on-surface font-mono pt-1">
-              <div className="flex items-center gap-2">✓ MIL-DTL-38999 & Lemo harnesses</div>
-              <div className="flex items-center gap-2">✓ IPC-7711/7721 Class 3 PCB rework</div>
-              <div className="flex items-center gap-2">✓ TDR cable fault & impedance testing</div>
-              <div className="flex items-center gap-2">✓ 90-day comprehensive component warranty</div>
+              <div className="flex items-center gap-2">✓ 30m optical geometry verification</div>
+              <div className="flex items-center gap-2">✓ R<sub>L</sub>, Q<sub>d</sub> &amp; R<sub>A</sub> reference calibration</div>
+              <div className="flex items-center gap-2">✓ Sensor window, seal &amp; battery service</div>
+              <div className="flex items-center gap-2">✓ GNSS logging &amp; export diagnostics</div>
             </div>
             <div className="pt-3">
-              <Link to="/hardware-solutions" className="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-mono text-xs font-bold uppercase border border-outline-variant transition-colors">
-                <span>View Hardware Solutions & PCB Page</span>
+              <Link to="/retroreflectometer" className="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-high hover:bg-surface-bright text-primary font-mono text-xs font-bold uppercase border border-outline-variant transition-colors">
+                <span>View Retroreflectometer Service Page</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </Link>
             </div>
+          </div>
+        </div>
+
+        {/* 6. Spare Parts Supply */}
+        <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-4 hover:border-primary-container/40 transition-all shadow-sm">
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-primary-container text-2xl">inventory</span>
+            <h3 className="text-xl font-bold text-primary">6. OEM &amp; Replacement Spare Parts Supply</h3>
+          </div>
+          <p className="text-sm text-on-surface-variant leading-relaxed">
+            PTS stocks and supplies genuine and tested replacement spare parts for all supported road survey and bridge inspection machines—NSV, FWD/HWD, MBIU, and Retroreflectometers—helping field teams eliminate long procurement delays.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs text-on-surface font-mono pt-1">
+            <div className="flex items-center gap-2">✓ NSV lasers, encoders &amp; harnesses</div>
+            <div className="flex items-center gap-2">✓ FWD geophones, load cells &amp; seals</div>
+            <div className="flex items-center gap-2">✓ MBIU valves, remotes &amp; switches</div>
+            <div className="flex items-center gap-2">✓ Retroreflectometer optics &amp; blocks</div>
+          </div>
+          <div className="pt-2 flex flex-wrap gap-3">
+            <Link to="/products#spare-parts" className="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-high hover:bg-surface-bright text-primary font-mono text-xs font-bold uppercase border border-outline-variant transition-colors">
+              <span>View Spare Parts Catalog</span>
+              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </Link>
+            <Link to="/contact" className="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary font-mono text-xs font-bold uppercase hover:bg-primary transition-colors">
+              <span>Order Spare Parts</span>
+              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </Link>
           </div>
         </div>
       </div>

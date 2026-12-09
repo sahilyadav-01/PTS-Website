@@ -2,16 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const SEARCH_ITEMS = [
-  { title: "Network Survey Vehicles (NSV)", category: "Fleet Division", desc: "Laser profilometer, ROMDAS sync & DGPS", path: "/nsv" },
+  { title: "Network Survey Vehicles (NSV)", category: "Fleet Division", desc: "Laser profilometer, DAQ sync & DGPS", path: "/nsv" },
   { title: "Falling Weight Deflectometer (FWD)", category: "Fleet Division", desc: "AASHTO R32, geophone calibrations & moduli", path: "/fwd" },
   { title: "Mobile Bridge Inspection Unit (MBIU)", category: "Fleet Division", desc: "Proportional hydraulics & remote telemetry", path: "/mbiu" },
-  { title: "Software & Survey Data Processing", category: "Core Services", desc: "Quarter-car IRI, ELMOD & GIS shapefiles", path: "/software-and-data" },
-  { title: "Hardware Solutions & PCB Lab", category: "Core Services", desc: "MIL-spec cabling & IPC Class 3 micro-soldering", path: "/hardware-solutions" },
-  { title: "Interactive Deflection Basin Simulator", category: "Field Utility", desc: "ASTM D4694 dynamic impulse basin modeling", path: "/fwd" },
-  { title: "MIL-Spec Cable Harness Workbench", category: "Field Utility", desc: "Custom sensor cabling part-number builder", path: "/hardware-solutions" },
+  { title: "Software & Survey Data Processing", category: "Core Services", desc: "Developed by S'KOne Tech Group — Quarter-car IRI, moduli & GIS shapefiles", path: "/software-and-data" },
+  { title: "Retroreflectometer Service & Calibration", category: "Fleet Division", desc: "30m optical alignment, RL/Qd reference calibration & support", path: "/retroreflectometer" },
+  { title: "Products — Retroreflectometer & FWD Software", category: "Products", desc: "Road marking retroreflectometers and FWD post-processing software", path: "/products" },
+  { title: "Retroreflectometer", category: "Product", desc: "ASTM E1710 / EN 1436 road marking & traffic sign retroreflectivity", path: "/products#retroreflectometer" },
+  { title: "FWD Data Processing Software", category: "Product", desc: "Developed by S'KOne Tech Group — BELLS3 normalization, moduli inversion & GIS", path: "/products#fwd-software" },
+  { title: "OEM & Replacement Spare Parts", category: "Spare Parts", desc: "Sensors, geophones, valves, optics & cables for NSV, FWD, MBIU & Retroreflectometers", path: "/products#spare-parts" },
   { title: "All Services & SLA Portfolio", category: "Service Directory", desc: "Technical SLAs, rapid dispatch & calibration tiers", path: "/services" },
   { title: "Corporate Credentials & ISO/IEC 17025", category: "About PTS", desc: "Quality standards, leadership & lab accreditation", path: "/about" },
-  { title: "Civil Infrastructure Projects & Case Studies", category: "Projects", desc: "Highway overhauls, airport runways & bridges", path: "/projects" },
   { title: "24/7 Field Support Dispatch Portal", category: "Emergency Dispatch", desc: "Direct ticket submission & technician deployment", path: "/contact" }
 ];
 

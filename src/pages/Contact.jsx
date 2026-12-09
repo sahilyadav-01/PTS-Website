@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { buildWhatsAppUrl, buildTicketWhatsAppUrl } from '../utils/whatsapp';
 
 export default function Contact({ onTicketCreated }) {
   const [name, setName] = useState('');
@@ -18,6 +19,7 @@ export default function Contact({ onTicketCreated }) {
       ticketId,
       client: `${name} (${company})`,
       equipment,
+      description,
       isUrgent: urgent,
       priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD CALIBRATION QUEUE (PRIORITY 2)'
     });
@@ -29,7 +31,7 @@ export default function Contact({ onTicketCreated }) {
   };
 
   return (
-    <main className="w-full pt-32 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-10">
+    <main className="w-full pt-24 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-10">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 font-mono text-xs text-on-surface-variant">
         <Link to="/" className="hover:text-primary">HOME</Link>
@@ -57,51 +59,44 @@ export default function Contact({ onTicketCreated }) {
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
               <span className="material-symbols-outlined text-primary-container text-2xl">phone_in_talk</span>
               <div>
-                <div className="font-mono text-xs text-on-surface-variant uppercase">Emergency Dispatch Desk (Toll Free)</div>
-                <div className="font-mono text-base text-primary font-bold">+1 (800) PTS-TECH / +1 (800) 555-0787</div>
+                <div className="font-mono text-xs text-on-surface-variant uppercase">Mobile / Technical Support Hotline</div>
+                <a href="tel:+917733000834" className="font-mono text-base text-primary font-bold hover:text-primary-container hover:underline">
+                  +91 77330 00834
+                </a>
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
               <span className="material-symbols-outlined text-secondary text-2xl">mail</span>
               <div>
-                <div className="font-mono text-xs text-on-surface-variant uppercase">Engineering Telemetry Inquiries</div>
-                <div className="font-mono text-base text-secondary font-bold">dispatch@pts-instruments.com</div>
+                <div className="font-mono text-xs text-on-surface-variant uppercase">Service &amp; Support Email</div>
+                <a href="mailto:services@perfecttechsolutions.in" className="font-mono text-base text-secondary font-bold hover:underline break-all">
+                  services@perfecttechsolutions.in
+                </a>
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
-              <span className="material-symbols-outlined text-tertiary-container text-2xl">chat</span>
+              <span className="material-symbols-outlined text-emerald-600 text-2xl">chat</span>
               <div>
-                <div className="font-mono text-xs text-on-surface-variant uppercase">Field Telemetry Direct Hotline</div>
-                <div className="font-mono text-base text-tertiary-container font-bold">+1 (555) 019-8472 [Live Dispatch]</div>
+                <div className="font-mono text-xs text-on-surface-variant uppercase">WhatsApp Technical Support</div>
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-base text-emerald-700 font-bold hover:underline inline-flex items-center gap-1.5"
+                >
+                  <span>+91 77330 00834 [Chat on WhatsApp]</span>
+                </a>
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
               <span className="material-symbols-outlined text-on-surface-variant text-2xl">location_on</span>
               <div>
-                <div className="font-mono text-xs text-on-surface-variant uppercase">Central Technology & Calibration Lab</div>
-                <div className="text-xs text-on-surface">PTS Advanced Technology Center, Industrial Corridor, Hub-04</div>
+                <div className="font-mono text-xs text-on-surface-variant uppercase">Service &amp; Calibration Support</div>
+                <div className="text-xs text-on-surface">Perfect Tech Solutions (PTS) — Road Survey &amp; Inspection Equipment Support</div>
               </div>
-            </div>
-          </div>
-
-          {/* Regional Response Footprint */}
-          <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high font-mono text-xs space-y-2">
-            <div className="text-primary font-bold uppercase">Regional Mobile Dispatch Hubs:</div>
-            <div className="flex justify-between text-on-surface-variant"><span>Hub-01 (Northeast):</span> <span className="text-primary">Boston / NY Corridor</span></div>
-            <div className="flex justify-between text-on-surface-variant"><span>Hub-02 (Midwest):</span> <span className="text-primary">Chicago / Great Lakes</span></div>
-            <div className="flex justify-between text-on-surface-variant"><span>Hub-03 (Southwest):</span> <span className="text-primary">Dallas / Austin Hub</span></div>
-            <div className="flex justify-between text-on-surface-variant"><span>Hub-04 (West Coast):</span> <span className="text-primary">Denver / Pacific NW</span></div>
-          </div>
-
-          {/* Rapid Dispatch Vehicle Visual */}
-          <div className="rounded-xl overflow-hidden border border-surface-container-high shadow-sm">
-            <img src="/highway-inspection.jpg" alt="PTS Emergency Mobile Field Unit" className="w-full h-40 object-cover" />
-            <div className="p-3 bg-surface-container font-mono text-[11px] text-on-surface-variant flex items-center justify-between">
-              <span>RAPID DISPATCH FLEET</span>
-              <span className="text-emerald-500 font-bold">24-48 HR MOBILIZATION</span>
             </div>
           </div>
         </div>
@@ -143,7 +138,7 @@ export default function Contact({ onTicketCreated }) {
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"
-                  placeholder="a.vance@agency.gov"
+                  placeholder="name@company.com"
                   type="email"
                 />
               </div>
@@ -153,7 +148,7 @@ export default function Contact({ onTicketCreated }) {
                   value={phone}
                   onChange={e => setPhone(e.target.value)}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="+91 77330 00834"
                   type="tel"
                 />
               </div>
@@ -166,11 +161,13 @@ export default function Contact({ onTicketCreated }) {
                 onChange={e => setEquipment(e.target.value)}
                 className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm font-mono"
               >
-                <option value="NSV — Network Survey Vehicle">NSV — Network Survey Vehicle (Profilometer, ROMDAS, Crack Beam)</option>
+                <option value="NSV — Network Survey Vehicle">NSV — Network Survey Vehicle (Profilometer, DAQ Sync, Crack Beam)</option>
                 <option value="FWD / HWD — Falling Weight Deflectometer">FWD / HWD — Falling Weight Deflectometer (Geophones, Load Cell)</option>
                 <option value="MBIU — Mobile Bridge Inspection Unit">MBIU — Mobile Bridge Inspection Unit (Hydraulics, Remote, Booms)</option>
-                <option value="Software & Data Processing Pipeline">Software & Data Processing (IRI Calculations, GIS Alignment)</option>
-                <option value="Hardware Solutions & Custom Harnesses">Hardware Solutions (Custom Harnessing, Component PCB Repair)</option>
+                <option value="Software & Data Processing Pipeline">Software &amp; Data Processing (IRI Calculations, GIS Alignment)</option>
+                <option value="Retroreflectometer — Product Inquiry / Calibration">Retroreflectometer (Product Inquiry / Calibration)</option>
+                <option value="FWD Data Processing Software — License / Demo">FWD Data Processing Software (License / Demo)</option>
+                <option value="Spare Parts Supply — NSV / FWD / MBIU / Retroreflectometer">Spare Parts Supply (NSV / FWD / MBIU / Retroreflectometer)</option>
               </select>
             </div>
 
@@ -198,13 +195,29 @@ export default function Contact({ onTicketCreated }) {
               </label>
             </div>
 
-            <button
-              type="submit"
-              className="mt-2 w-full py-3.5 rounded bg-primary-container text-on-primary font-bold text-sm uppercase tracking-wider hover:bg-primary transition-all flex items-center justify-center gap-2 shadow-md"
-            >
-              <span className="material-symbols-outlined text-[20px]">send</span>
-              <span>Submit Diagnostic Ticket to Dispatch</span>
-            </button>
+            <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="submit"
+                className="w-full py-3.5 rounded bg-primary-container text-on-primary font-bold text-sm uppercase tracking-wider hover:bg-primary transition-all flex items-center justify-center gap-2 shadow-md"
+              >
+                <span className="material-symbols-outlined text-[20px]">send</span>
+                <span>Submit Support Ticket</span>
+              </button>
+              <a
+                href={buildTicketWhatsAppUrl({
+                  client: [name, company].filter(Boolean).join(' — '),
+                  equipment,
+                  priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD SUPPORT',
+                  description
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 rounded bg-emerald-600 text-white font-bold text-sm uppercase tracking-wider hover:bg-emerald-700 transition-all flex items-center justify-center gap-2 shadow-md"
+              >
+                <span className="material-symbols-outlined text-[20px]">chat</span>
+                <span>Send via WhatsApp</span>
+              </a>
+            </div>
           </form>
         </div>
       </div>

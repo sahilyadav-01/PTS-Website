@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function FWD() {
   return (
-    <main className="w-full pt-32 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
+    <main className="w-full pt-24 pb-20 flex-1 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col gap-12">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 font-mono text-xs text-on-surface-variant">
         <Link to="/" className="hover:text-primary">HOME</Link>
@@ -27,9 +27,6 @@ export default function FWD() {
           <div className="flex flex-wrap gap-4 pt-2">
             <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
               Book FWD Calibration Audit
-            </Link>
-            <Link to="/#deflection-simulator" className="px-6 py-3 rounded bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-sm hover:bg-surface-bright transition-all border border-outline-variant">
-              Interactive Deflection Simulator
             </Link>
           </div>
         </div>
@@ -72,6 +69,18 @@ export default function FWD() {
             Mathematical back-calculation parameter optimization in ELMOD and BAKFAA with automated asphalt temperature normalization.
           </p>
         </div>
+      </div>
+
+      {/* Spare Parts Strip */}
+      <div className="p-6 rounded-2xl bg-surface-container-lowest border border-surface-container-high flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <span className="font-mono text-xs text-secondary font-bold uppercase">// FWD / HWD SPARE PARTS SUPPLY</span>
+          <h3 className="text-lg font-bold text-primary">Geophones, Load Cells, Rubber Buffers &amp; Hydraulic Catch Seals in Stock</h3>
+          <p className="text-sm text-on-surface-variant">We supply OEM and replacement FWD/HWD spare parts with calibration verification.</p>
+        </div>
+        <Link to="/contact" className="shrink-0 px-5 py-2.5 rounded bg-secondary text-on-secondary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors">
+          Order FWD Spare Parts
+        </Link>
       </div>
     </main>
   );
