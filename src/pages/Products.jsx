@@ -45,41 +45,37 @@ export default function Products({ onOpenSpec }) {
         <div className="flex flex-wrap items-center gap-2 pt-2">
           <button
             onClick={() => setSelectedCategory('all')}
-            className={`px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors border ${
-              selectedCategory === 'all'
+            className={`px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors border ${selectedCategory === 'all'
                 ? 'bg-primary-container text-on-primary border-primary-container shadow-sm'
                 : 'bg-surface-container text-on-surface-variant border-outline-variant hover:text-primary hover:bg-surface-container-high'
-            }`}
+              }`}
           >
             All Products &amp; Spare Parts
           </button>
           <button
             onClick={() => setSelectedCategory('retroreflectometer')}
-            className={`px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors border ${
-              selectedCategory === 'retroreflectometer'
+            className={`px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors border ${selectedCategory === 'retroreflectometer'
                 ? 'bg-primary-container text-on-primary border-primary-container shadow-sm'
                 : 'bg-surface-container text-on-surface-variant border-outline-variant hover:text-primary hover:bg-surface-container-high'
-            }`}
+              }`}
           >
             Retroreflectometer
           </button>
           <button
             onClick={() => setSelectedCategory('fwd-software')}
-            className={`px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors border ${
-              selectedCategory === 'fwd-software'
+            className={`px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors border ${selectedCategory === 'fwd-software'
                 ? 'bg-secondary text-on-secondary border-secondary shadow-sm'
                 : 'bg-surface-container text-on-surface-variant border-outline-variant hover:text-primary hover:bg-surface-container-high'
-            }`}
+              }`}
           >
             FWD Data Processing Software
           </button>
           <button
             onClick={() => setSelectedCategory('spare-parts')}
-            className={`px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors border ${
-              selectedCategory === 'spare-parts'
+            className={`px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors border ${selectedCategory === 'spare-parts'
                 ? 'bg-primary text-on-primary border-primary shadow-sm'
                 : 'bg-surface-container text-on-surface-variant border-outline-variant hover:text-primary hover:bg-surface-container-high'
-            }`}
+              }`}
           >
             Machine Spare Parts
           </button>
@@ -181,17 +177,23 @@ export default function Products({ onOpenSpec }) {
               <div className="lg:col-span-5 lg:order-2 rounded-xl overflow-hidden border border-surface-container-high bg-slate-900 shadow-md">
                 <img
                   src="/fwd-software.png"
-                  alt="FWD Data Processing Software developed by S'KOne Tech Group"
+                  alt="FWD Data Processing Software developed by S'KOne Tech Support"
                   className="w-full h-72 sm:h-80 object-cover"
                 />
               </div>
 
               <div className="lg:col-span-7 lg:order-1 flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-cyan-50 text-cyan-700 font-mono text-xs font-bold border border-cyan-200">
+                  <a
+                    href="https://skonetechsupport.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-cyan-50 text-cyan-700 font-mono text-xs font-bold border border-cyan-200 hover:bg-cyan-100 hover:border-cyan-300 transition-colors"
+                  >
                     <span className="material-symbols-outlined text-[16px]">analytics</span>
-                    <span>DEVELOPED BY S'KONE TECH GROUP</span>
-                  </span>
+                    <span>DEVELOPED BY S'KONE TECH SUPPORT</span>
+                    <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+                  </a>
                   <span className="font-mono text-xs text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded border border-outline-variant">
                     ASTM D4694 / AASHTO R32
                   </span>
@@ -202,7 +204,16 @@ export default function Products({ onOpenSpec }) {
                 </h2>
 
                 <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-                  Developed by <strong className="text-primary font-semibold">S'KOne Tech Group</strong>, this comprehensive post-processing, QA/QC validation, and back-calculation software suite is built for Falling Weight Deflectometer (FWD) and Heavy Weight Deflectometer (HWD) survey fleets—converting raw field drop files into normalized deflection basins, layer elastic moduli, and agency-ready structural evaluation outputs.
+                  Developed by{' '}
+                  <a
+                    href="https://skonetechsupport.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary font-semibold underline decoration-secondary/50 underline-offset-2 hover:text-secondary transition-colors"
+                  >
+                    S'KOne Tech Support
+                  </a>
+                  , this comprehensive post-processing, QA/QC validation, and back-calculation software suite is built for Falling Weight Deflectometer (FWD) and Heavy Weight Deflectometer (HWD) survey fleets—converting raw field drop files into normalized deflection basins, layer elastic moduli, and agency-ready structural evaluation outputs.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -332,10 +343,10 @@ export default function Products({ onOpenSpec }) {
         <div className="flex flex-col gap-1.5 max-w-2xl">
           <span className="font-mono text-xs text-primary-container font-bold uppercase tracking-wider">// END-TO-END PRODUCT SUPPORT</span>
           <h3 className="text-xl sm:text-2xl font-bold text-primary">
-            Need Calibration, Software Training, or Technical Assistance?
+            Need Retroreflectometer Calibration, Software Training, or Technical Assistance?
           </h3>
           <p className="text-sm text-on-surface-variant leading-relaxed">
-            Every PTS product is backed by preventive maintenance, calibration verification, software updates, and dedicated technical support to keep your road survey operations running without downtime.
+            Every PTS product is backed by preventive maintenance, retroreflectometer calibration, software updates, and dedicated technical support to keep your road survey operations running without downtime.
           </p>
         </div>
         <Link

@@ -3,16 +3,16 @@ import { useNavigate } from 'react-router-dom';
 
 const SEARCH_ITEMS = [
   { title: "Network Survey Vehicles (NSV)", category: "Fleet Division", desc: "Laser profilometer, DAQ sync & DGPS", path: "/nsv" },
-  { title: "Falling Weight Deflectometer (FWD)", category: "Fleet Division", desc: "AASHTO R32, geophone calibrations & moduli", path: "/fwd" },
+  { title: "Falling Weight Deflectometer (FWD)", category: "Fleet Division", desc: "AASHTO R32, geophone diagnostics & moduli", path: "/fwd" },
   { title: "Mobile Bridge Inspection Unit (MBIU)", category: "Fleet Division", desc: "Proportional hydraulics & remote telemetry", path: "/mbiu" },
-  { title: "Software & Survey Data Processing", category: "Core Services", desc: "Developed by S'KOne Tech Group — Quarter-car IRI, moduli & GIS shapefiles", path: "/software-and-data" },
+  { title: "Software & Survey Data Processing", category: "Core Services", desc: "Developed by S'KOne Tech Support — Quarter-car IRI, moduli & GIS shapefiles", path: "/software-and-data" },
   { title: "Retroreflectometer Service & Calibration", category: "Fleet Division", desc: "30m optical alignment, RL/Qd reference calibration & support", path: "/retroreflectometer" },
   { title: "Products — Retroreflectometer & FWD Software", category: "Products", desc: "Road marking retroreflectometers and FWD post-processing software", path: "/products" },
   { title: "Retroreflectometer", category: "Product", desc: "ASTM E1710 / EN 1436 road marking & traffic sign retroreflectivity", path: "/products#retroreflectometer" },
-  { title: "FWD Data Processing Software", category: "Product", desc: "Developed by S'KOne Tech Group — BELLS3 normalization, moduli inversion & GIS", path: "/products#fwd-software" },
+  { title: "FWD Data Processing Software", category: "Product", desc: "Developed by S'KOne Tech Support — BELLS3 normalization, moduli inversion & GIS", path: "/products#fwd-software" },
   { title: "OEM & Replacement Spare Parts", category: "Spare Parts", desc: "Sensors, geophones, valves, optics & cables for NSV, FWD, MBIU & Retroreflectometers", path: "/products#spare-parts" },
-  { title: "All Services & SLA Portfolio", category: "Service Directory", desc: "Technical SLAs, rapid dispatch & calibration tiers", path: "/services" },
-  { title: "Corporate Credentials & ISO/IEC 17025", category: "About PTS", desc: "Quality standards, leadership & lab accreditation", path: "/about" },
+  { title: "All Services & SLA Portfolio", category: "Service Directory", desc: "Technical SLAs, rapid dispatch & service tiers", path: "/services" },
+  { title: "Corporate Credentials & Standards", category: "About PTS", desc: "Quality standards, leadership & engineering lab", path: "/about" },
   { title: "24/7 Field Support Dispatch Portal", category: "Emergency Dispatch", desc: "Direct ticket submission & technician deployment", path: "/contact" }
 ];
 
@@ -64,7 +64,7 @@ export default function CommandPalette({ isOpen, onClose }) {
             autoFocus
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search fleet systems, calibration specs, or engineering services..."
+            placeholder="Search fleet systems, technical specs, or engineering services..."
             className="w-full bg-transparent text-primary placeholder-on-surface-variant/60 focus:outline-none text-base"
           />
           <kbd className="hidden sm:inline-block px-2 py-0.5 rounded bg-surface-container-high text-xs font-mono text-on-surface-variant border border-outline-variant">
@@ -75,28 +75,58 @@ export default function CommandPalette({ isOpen, onClose }) {
         {/* Results List */}
         <div className="max-h-96 overflow-y-auto p-2 flex flex-col gap-1">
           {filtered.length > 0 ? (
-            filtered.map((item, idx) => (
-              <button
-                key={idx}
-                onClick={() => handleSelect(item.path)}
-                className="w-full text-left p-3 rounded-xl hover:bg-surface-container-high flex items-center justify-between gap-4 transition-colors group"
-              >
-                <div className="flex flex-col gap-0.5">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-primary group-hover:text-primary-container transition-colors">
-                      {item.title}
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-surface-container text-[10px] font-mono text-secondary border border-secondary/20">
-                      {item.category}
+            filtered.map((item, idx) => {
+              const skoneLabel = "S'KOne Tech Support";
+              const descParts = item.desc.includes(skoneLabel) ? item.desc.split(skoneLabel) : null;
+              return (
+                <div
+                  key={idx}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleSelect(item.path)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleSelect(item.path);
+                    }
+                  }}
+                  className="w-full text-left p-3 rounded-xl hover:bg-surface-container-high flex items-center justify-between gap-4 transition-colors group cursor-pointer"
+                >
+                  <div className="flex flex-col gap-0.5">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-sm text-primary group-hover:text-primary-container transition-colors">
+                        {item.title}
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-surface-container text-[10px] font-mono text-secondary border border-secondary/20">
+                        {item.category}
+                      </span>
+                    </div>
+                    <span className="text-xs text-on-surface-variant">
+                      {descParts ? (
+                        <>
+                          {descParts[0]}
+                          <a
+                            href="https://skonetechsupport.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-primary font-semibold underline decoration-primary-container/50 underline-offset-2 hover:text-primary-container transition-colors"
+                          >
+                            {skoneLabel}
+                          </a>
+                          {descParts[1]}
+                        </>
+                      ) : (
+                        item.desc
+                      )}
                     </span>
                   </div>
-                  <span className="text-xs text-on-surface-variant">{item.desc}</span>
+                  <span className="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-transform group-hover:translate-x-1">
+                    arrow_forward
+                  </span>
                 </div>
-                <span className="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-transform group-hover:translate-x-1">
-                  arrow_forward
-                </span>
-              </button>
-            ))
+              );
+            })
           ) : (
             <div className="p-8 text-center text-sm text-on-surface-variant">
               No matching specifications or services found for "{query}".

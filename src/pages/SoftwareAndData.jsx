@@ -14,15 +14,30 @@ export default function SoftwareAndData() {
       {/* Header / Hero */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 flex flex-col gap-4">
-          <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded bg-surface-container text-primary font-mono text-xs border border-primary-container/30">
+          <a
+            href="https://skonetechsupport.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 self-start px-3 py-1 rounded bg-surface-container text-primary font-mono text-xs border border-primary-container/30 hover:bg-surface-container-high hover:border-primary-container/60 transition-colors"
+          >
             <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
-            <span>DEVELOPED BY S'KONE TECH GROUP</span>
-          </div>
+            <span>DEVELOPED BY S&apos;KONE TECH SUPPORT</span>
+            <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+          </a>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
             Software & Survey Data Processing Workflows
           </h1>
           <p className="text-lg text-on-surface-variant leading-relaxed">
-            All road survey and pavement data processing software is developed by <strong className="text-primary font-semibold">S'KOne Tech Group</strong>. Raw sensor streams are transformed into actionable engineering deliverables through data QA/QC, quarter-car simulation filtering, moduli back-calculation, and automated GIS shapefile formatting.
+            All road survey and pavement data processing software is developed by{' '}
+            <a
+              href="https://skonetechsupport.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary font-semibold underline decoration-primary-container/50 underline-offset-2 hover:text-primary-container transition-colors"
+            >
+              S&apos;KOne Tech Support
+            </a>
+            . Raw sensor streams are transformed into actionable engineering deliverables through data QA/QC, quarter-car simulation filtering, moduli back-calculation, and automated GIS shapefile formatting.
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">

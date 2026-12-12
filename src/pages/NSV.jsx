@@ -22,11 +22,11 @@ export default function NSV() {
             Network Survey Vehicle (NSV) Engineering
           </h1>
           <p className="text-lg text-on-surface-variant leading-relaxed">
-            Network Survey Vehicles gather continuous high-speed data on roughness (IRI), rutting, surface texture, and video inventory. PTS provides complete sensor alignment, laser profilometer calibration, telemetry DAQ integration, and acquisition software synchronization.
+            Network Survey Vehicles gather continuous high-speed data on roughness (IRI), rutting, surface texture, and video inventory. PTS provides complete sensor alignment, laser profilometer servicing, telemetry DAQ integration, and acquisition software synchronization.
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
-              Schedule NSV Calibration
+              Schedule NSV Service
             </Link>
             <a href="#nsv-specs" className="px-6 py-3 rounded bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-sm hover:bg-surface-bright transition-all border border-outline-variant">
               Technical Architecture

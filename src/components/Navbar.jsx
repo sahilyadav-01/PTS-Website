@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function Navbar({ onOpenSearch }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const dropdownRef = useRef(null);
 
   // Close mobile drawer and dropdown on route change
@@ -103,7 +104,7 @@ export default function Navbar({ onOpenSearch }) {
                     </span>
                     <div className="flex flex-col">
                       <span className="font-bold text-xs uppercase tracking-wider">All Services &amp; Spare Parts</span>
-                      <span className="text-xs text-slate-500 font-normal normal-case">Maintenance, calibration, technical support &amp; replacement spare parts</span>
+                      <span className="text-xs text-slate-500 font-normal normal-case">Maintenance, diagnostics, technical support &amp; replacement spare parts</span>
                     </div>
                   </div>
                   <span className="material-symbols-outlined text-slate-400 group-hover:text-sky-600 group-hover:translate-x-1 transition-all text-[20px]">
@@ -137,7 +138,7 @@ export default function Navbar({ onOpenSearch }) {
                     </span>
                     <div className="flex flex-col min-w-0">
                       <span className="font-bold text-xs uppercase tracking-wide truncate">Deflectometer (FWD/HWD)</span>
-                      <span className="text-[11px] text-slate-500 font-normal normal-case">AASHTO R32 geophone calibrations</span>
+                      <span className="text-[11px] text-slate-500 font-normal normal-case">AASHTO R32 geophone &amp; load cell service</span>
                     </div>
                   </Link>
 
@@ -156,18 +157,37 @@ export default function Navbar({ onOpenSearch }) {
                   </Link>
 
                   {/* 4. Software & Data */}
-                  <Link
-                    to="/software-and-data"
-                    className="p-2.5 rounded-xl hover:bg-slate-50 flex items-start gap-2.5 text-slate-700 hover:text-cyan-700 transition-colors group"
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => navigate('/software-and-data')}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        navigate('/software-and-data');
+                      }
+                    }}
+                    className="p-2.5 rounded-xl hover:bg-slate-50 flex items-start gap-2.5 text-slate-700 hover:text-cyan-700 transition-colors group cursor-pointer"
                   >
                     <span className="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0 group-hover:bg-cyan-100 group-hover:text-cyan-700 transition-colors mt-0.5">
                       <span className="material-symbols-outlined text-[18px]">analytics</span>
                     </span>
                     <div className="flex flex-col min-w-0">
                       <span className="font-bold text-xs uppercase tracking-wide truncate">Software & Data</span>
-                      <span className="text-[11px] text-slate-500 font-normal normal-case">By S'KOne Tech Group</span>
+                      <span className="text-[11px] text-slate-500 font-normal normal-case">
+                        By{' '}
+                        <a
+                          href="https://skonetechsupport.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-cyan-700 font-medium underline decoration-cyan-300 underline-offset-2 hover:text-cyan-800"
+                        >
+                          S&apos;KOne Tech Support
+                        </a>
+                      </span>
                     </div>
-                  </Link>
+                  </div>
 
                   {/* 5. Retroreflectometer */}
                   <Link

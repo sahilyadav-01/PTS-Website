@@ -21,7 +21,7 @@ export default function Services() {
           Complete Technical Services & Specialized Equipment
         </h1>
         <p className="text-lg text-on-surface-variant max-w-3xl leading-relaxed">
-          Perfect Tech Solutions provides comprehensive lifecycle engineering, diagnostics, sensor calibration, genuine spare parts supply, and data processing across all major road, pavement, and bridge survey platforms.
+          Perfect Tech Solutions provides comprehensive lifecycle engineering, diagnostics, preventive maintenance, genuine spare parts supply, retroreflectometer calibration, and data processing across all major road, pavement, and bridge survey platforms.
         </p>
       </div>
 
@@ -41,7 +41,7 @@ export default function Services() {
               Multi-sensor synchronization for high-speed highway assessment. We resolve drift between 100Hz laser displacement profilers, right-of-way video cameras, and differential GPS positioning feeds.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-on-surface font-mono pt-1">
-              <div className="flex items-center gap-2">✓ Laser profilometer calibration</div>
+              <div className="flex items-center gap-2">✓ Laser profilometer diagnostics &amp; alignment</div>
               <div className="flex items-center gap-2">✓ Acquisition software workflow sync</div>
               <div className="flex items-center gap-2">✓ DGPS & IMU chainage alignment</div>
               <div className="flex items-center gap-2">✓ Chassis DAQ trunk cabling</div>
@@ -66,11 +66,11 @@ export default function Services() {
               <h3 className="text-xl font-bold text-primary">2. Falling Weight Deflectometer (FWD / HWD) Services</h3>
             </div>
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              Impulse load cell calibrations and micro-inch geophone beam rebuilds complying with AASHTO R32 and ASTM D4694. Complete hydraulic drop cylinder servicing and multi-layer moduli back-calculation.
+              Impulse load cell servicing and micro-inch geophone beam rebuilds complying with AASHTO R32 and ASTM D4694. Complete hydraulic drop cylinder servicing and multi-layer moduli back-calculation.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-on-surface font-mono pt-1">
               <div className="flex items-center gap-2">✓ 7-9 Geophone array alignment</div>
-              <div className="flex items-center gap-2">✓ ASTM D4694 reference calibration</div>
+              <div className="flex items-center gap-2">✓ ASTM D4694 / AASHTO R32 diagnostics</div>
               <div className="flex items-center gap-2">✓ Hydraulic catch release maintenance</div>
               <div className="flex items-center gap-2">✓ ELMOD / BAKFAA moduli inversion</div>
             </div>
@@ -122,7 +122,16 @@ export default function Services() {
               <h3 className="text-xl font-bold text-primary">4. Software & Survey Data Processing Services</h3>
             </div>
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              All processing software is developed by <strong className="text-primary font-semibold">S'KOne Tech Group</strong>. Raw telemetry streams are processed into certified civil engineering insights—quarter-car simulation filtering for IRI, transverse rut profile geometry, deflection basin normalization, and GIS shapefiles.
+              All processing software is developed by{' '}
+              <a
+                href="https://skonetechsupport.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary font-semibold underline decoration-primary-container/50 underline-offset-2 hover:text-primary-container transition-colors"
+              >
+                S&apos;KOne Tech Support
+              </a>
+              . Raw telemetry streams are processed into certified civil engineering insights—quarter-car simulation filtering for IRI, transverse rut profile geometry, deflection basin normalization, and GIS shapefiles.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-on-surface font-mono pt-1">
               <div className="flex items-center gap-2">✓ Quarter-car IRI filtering</div>

@@ -5,7 +5,7 @@ export const WHATSAPP_NUMBER = '917733000834';
  */
 export function buildWhatsAppUrl(message) {
   const defaultMessage =
-    'Hello Perfect Tech Solutions (PTS), I would like assistance with equipment service, calibration, spare parts, or products.';
+    'Hello Perfect Tech Solutions (PTS), I would like assistance with equipment service, diagnostics, spare parts, or products.';
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message || defaultMessage)}`;
 }
 

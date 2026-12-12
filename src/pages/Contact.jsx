@@ -21,7 +21,7 @@ export default function Contact({ onTicketCreated }) {
       equipment,
       description,
       isUrgent: urgent,
-      priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD CALIBRATION QUEUE (PRIORITY 2)'
+      priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD SERVICE QUEUE (PRIORITY 2)'
     });
     setName('');
     setCompany('');
@@ -51,7 +51,7 @@ export default function Contact({ onTicketCreated }) {
               Field Diagnostic Dispatch Desk
             </h1>
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              Need emergency on-site triage, laboratory PCB micro-soldering, custom replacement sensor harnesses, or NIST calibration audits? Our senior instrumentation engineers are on active dispatch.
+              Need emergency on-site triage, laboratory PCB micro-soldering, custom replacement sensor harnesses, or retroreflectometer calibration? Our senior instrumentation engineers are on active dispatch.
             </p>
           </div>
 
@@ -94,7 +94,7 @@ export default function Contact({ onTicketCreated }) {
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
               <span className="material-symbols-outlined text-on-surface-variant text-2xl">location_on</span>
               <div>
-                <div className="font-mono text-xs text-on-surface-variant uppercase">Service &amp; Calibration Support</div>
+                <div className="font-mono text-xs text-on-surface-variant uppercase">Service &amp; Technical Support</div>
                 <div className="text-xs text-on-surface">Perfect Tech Solutions (PTS) — Road Survey &amp; Inspection Equipment Support</div>
               </div>
             </div>

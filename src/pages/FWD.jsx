@@ -16,17 +16,20 @@ export default function FWD() {
         <div className="lg:col-span-7 flex flex-col gap-4">
           <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded bg-surface-container text-secondary font-mono text-xs border border-secondary/30">
             <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-            <span>PAVEMENT STRUCTURAL CAPACITY TESTING</span>
+            <span>FALLING WEIGHT DEFLECTOMETER (FWD / HWD)</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
-            Falling Weight Deflectometer (FWD / HWD) Support
+            Complete FWD Equipment Repair, Maintenance &amp; Technical Support Solutions
           </h1>
           <p className="text-lg text-on-surface-variant leading-relaxed">
-            Pavement bearing capacity evaluation relies on micro-inch deflection accuracy under dynamic impulse loads. PTS provides reference calibration complying with AASHTO R32, geophone sensor array rebuilds, load cell amplifier testing, and layer moduli back-calculation support.
+            At Perfect Tech Solutions (PTS), we specialize in the repair, servicing, maintenance, and complete technical support of all brands of Falling Weight Deflectometer (FWD) equipment. We provide comprehensive solutions to ensure the accuracy, reliability, and efficient performance of FWD testing systems used in road and pavement evaluation.
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
-              Book FWD Calibration Audit
+              Request FWD Technical Support
+            </Link>
+            <Link to="/products#fwd-software" className="px-6 py-3 rounded bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-sm hover:bg-surface-bright transition-all border border-outline-variant">
+              FWD Data Processing Software
             </Link>
           </div>
         </div>
@@ -36,51 +39,72 @@ export default function FWD() {
         </div>
       </div>
 
-      {/* FWD Technical Breakdown */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="p-6 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-2">
-          <span className="font-mono text-secondary font-bold text-xs uppercase">PROTOCOL 01</span>
-          <h3 className="text-lg font-bold text-primary">Geophone Beam Calibration</h3>
-          <p className="text-sm text-on-surface-variant">
-            Relative and reference gain calibration for all 7-9 geophones to verify linearity against NIST-traceable reference towers.
-          </p>
+      {/* Overview Section */}
+      <div className="p-6 sm:p-8 rounded-2xl bg-surface-container-lowest border border-surface-container-high flex flex-col gap-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+        <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider">// END-TO-END FWD HARDWARE &amp; SOFTWARE ASSISTANCE</span>
+        <p>
+          We offer a complete range of FWD-related products and technical services, including the supply of all types of spare parts, sensors, cables, connectors, and electronic components. Our technical expertise covers equipment diagnostics, troubleshooting, hardware repair, component replacement, and system maintenance.
+        </p>
+        <p>
+          We also provide comprehensive FWD software support, including software installation, configuration, troubleshooting, data acquisition support, data processing, and reporting solutions. From hardware to software, we aim to provide complete technical assistance under one roof.
+        </p>
+      </div>
+
+      {/* Our Specialized Services */}
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-1">
+          <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider">// FWD CAPABILITIES</span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-primary">Our Specialized Services</h2>
         </div>
 
-        <div className="p-6 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-2">
-          <span className="font-mono text-secondary font-bold text-xs uppercase">PROTOCOL 02</span>
-          <h3 className="text-lg font-bold text-primary">Dynamic Load Cell Testing</h3>
-          <p className="text-sm text-on-surface-variant">
-            Pulse calibration across standard impact forces (30kN to 120kN for highway FWD; up to 250kN for airport HWD systems).
-          </p>
-        </div>
-
-        <div className="p-6 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-2">
-          <span className="font-mono text-secondary font-bold text-xs uppercase">PROTOCOL 03</span>
-          <h3 className="text-lg font-bold text-primary">Hydraulic Release Servicing</h3>
-          <p className="text-sm text-on-surface-variant">
-            Overhaul of drop weight catch cylinders, hydraulic accumulators, and solenoid valves for consistent free-fall drop heights.
-          </p>
-        </div>
-
-        <div className="p-6 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-2">
-          <span className="font-mono text-secondary font-bold text-xs uppercase">PROTOCOL 04</span>
-          <h3 className="text-lg font-bold text-primary">Layer Moduli Inversion</h3>
-          <p className="text-sm text-on-surface-variant">
-            Mathematical back-calculation parameter optimization in ELMOD and BAKFAA with automated asphalt temperature normalization.
-          </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[
+            { icon: 'build_circle', title: 'FWD Repair & Maintenance', desc: 'Complete repair, servicing, and maintenance of all brands of FWD equipment.' },
+            { icon: 'inventory_2', title: 'Spare Parts Supply', desc: 'Supply of all types of FWD spare parts and replacement components.' },
+            { icon: 'sensors', title: 'Sensors & Accessories', desc: 'Supply, testing, repair, and replacement of FWD sensors and related accessories.' },
+            { icon: 'cable', title: 'Cable Manufacturing & Repair', desc: 'Custom cable manufacturing, cable assembly, cable repair, and replacement.' },
+            { icon: 'settings_input_component', title: 'Connectors & Electronic Components', desc: 'Specialized connectors, wiring, and electronic components for FWD systems.' },
+            { icon: 'terminal', title: 'Software Support', desc: 'FWD software installation, configuration, troubleshooting, and technical assistance.' },
+            { icon: 'analytics', title: 'Data Processing & Reporting', desc: 'Support for FWD data processing, analysis, and report generation.' },
+            { icon: 'troubleshoot', title: 'Technical Troubleshooting', desc: 'Complete hardware and software diagnostics and fault resolution.' },
+            { icon: 'fact_check', title: 'Preventive Maintenance', desc: 'Equipment inspection, performance checks, and maintenance support.' },
+          ].map((item, idx) => (
+            <div key={idx} className="p-6 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-2.5">
+              <div className="flex items-center justify-between">
+                <span className="material-symbols-outlined text-secondary text-3xl">{item.icon}</span>
+                <span className="font-mono text-secondary font-bold text-xs uppercase">0{idx + 1}</span>
+              </div>
+              <h3 className="text-lg font-bold text-primary">{item.title}</h3>
+              <p className="text-sm text-on-surface-variant leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Spare Parts Strip */}
-      <div className="p-6 rounded-2xl bg-surface-container-lowest border border-surface-container-high flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <span className="font-mono text-xs text-secondary font-bold uppercase">// FWD / HWD SPARE PARTS SUPPLY</span>
-          <h3 className="text-lg font-bold text-primary">Geophones, Load Cells, Rubber Buffers &amp; Hydraulic Catch Seals in Stock</h3>
-          <p className="text-sm text-on-surface-variant">We supply OEM and replacement FWD/HWD spare parts with calibration verification.</p>
+      {/* Our Commitment & Closing Banner */}
+      <div className="p-6 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-5">
+        <div className="flex flex-col gap-2">
+          <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider">// OUR COMMITMENT</span>
+          <h2 className="text-2xl font-bold text-primary">Our Commitment</h2>
+          <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+            At PTS, we are committed to delivering dependable technical services, quality spare parts, and professional support for FWD equipment. Our goal is to minimize equipment downtime and help customers maintain accurate, consistent, and reliable testing operations.
+          </p>
         </div>
-        <Link to="/contact" className="shrink-0 px-5 py-2.5 rounded bg-secondary text-on-secondary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors">
-          Order FWD Spare Parts
-        </Link>
+
+        <div className="p-5 rounded-xl bg-surface-container-lowest border-l-4 border-secondary flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <div className="text-base font-bold text-primary">Perfect Tech Solutions (PTS)</div>
+            <div className="text-sm text-primary font-semibold">
+              Your Trusted Partner for FWD Repair, Spare Parts, Sensors, Cables &amp; Software Support.
+            </div>
+            <div className="font-mono text-xs text-secondary font-bold uppercase tracking-wider pt-0.5">
+              Complete Solutions. Reliable Performance. Professional Technical Support.
+            </div>
+          </div>
+          <Link to="/contact" className="shrink-0 px-5 py-2.5 rounded bg-secondary text-on-secondary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors">
+            Contact FWD Support
+          </Link>
+        </div>
       </div>
     </main>
   );

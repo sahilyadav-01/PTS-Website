@@ -35,12 +35,13 @@ export default function Terms() {
         </section>
 
         <section className="flex flex-col gap-2">
-          <h2 className="text-xl font-bold text-primary font-mono">// 2. SCOPE OF SERVICES & CALIBRATION STANDARDS</h2>
+          <h2 className="text-xl font-bold text-primary font-mono">// 2. SCOPE OF SERVICES & ENGINEERING STANDARDS</h2>
           <p>
-            PTS delivers technical engineering, diagnostics, sensor calibration, and data processing across civil inspection equipment. All calibration operations are conducted in accordance with strict metrology standards:
+            PTS delivers technical engineering, diagnostics, preventive maintenance, retroreflectometer calibration, and data processing across civil inspection equipment. All operations are conducted in accordance with strict industry standards:
           </p>
           <ul className="list-disc pl-5 space-y-1 pt-1">
-            <li><strong>AASHTO R32 / ASTM D4694:</strong> Falling Weight Deflectometer impulse load cell and geophone array linearity.</li>
+            <li><strong>ASTM E1710 / EN 1436:</strong> Retroreflectometer optical geometry verification and reference calibration.</li>
+            <li><strong>AASHTO R32 / ASTM D4694:</strong> Falling Weight Deflectometer impulse load cell and geophone array diagnostics.</li>
             <li><strong>ASTM E950 Class 1 & ASTM E1926:</strong> Inertial profilometer elevation accuracy and quarter-car IRI calculations.</li>
             <li><strong>IPC-A-610 Class 3 & IPC-7711/7721:</strong> High-reliability aerospace-grade PCB micro-soldering and harness assemblies.</li>
             <li><strong>SIL-3 Compliance:</strong> Mobile bridge inspection proportional valve safety interlocks.</li>

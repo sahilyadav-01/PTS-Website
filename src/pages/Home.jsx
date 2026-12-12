@@ -5,10 +5,10 @@ import { buildTicketWhatsAppUrl } from '../utils/whatsapp';
 const WORKFLOW_STEPS = [
   { step: 1, name: "Physical Audit", title: "PHYSICAL & CHASSIS TELEMETRY AUDIT", desc: "Engineers perform a full non-destructive evaluation of vehicle mounts, laser glass cleanliness, geophone mechanical seals, and chassis electrical bonding. Every connector is measured with an optical comparator for bent or oxidized pins.", tool: "Fluke 289 TRMS", time: "2.5h AVG" },
   { step: 2, name: "Sensor Baseline", title: "SENSOR LINEARITY & STATIC BASELINE", desc: "Static load verification on load cells and zero-point baseline check for 100Hz displacement lasers against certified quartz reference blocks. Thermal soak testing ensures sensors remain linear between -10°C and +50°C.", tool: "Mitutoyo Optical Flat", time: "3.0h AVG" },
-  { step: 3, name: "Dynamic Calib", title: "DYNAMIC IMPULSE & AASHTO R32 BENCHMARK", desc: "Falling weight deflectometer tower calibration measuring 9 geophones simultaneously across multiple drop heights. Linear regression ensures peak deflections comply with strict AASHTO R32 repeatability thresholds.", tool: "PCB Piezotronics Tower", time: "4.0h AVG" },
+  { step: 3, name: "Dynamic Check", title: "DYNAMIC IMPULSE & AASHTO R32 BENCHMARK", desc: "Falling weight deflectometer drop testing measuring 9 geophones simultaneously across multiple drop heights. Signal diagnostics ensure peak deflections comply with strict AASHTO R32 repeatability thresholds.", tool: "PCB Piezotronics Tower", time: "4.0h AVG" },
   { step: 4, name: "Software Sync", title: "DAQ TELEMETRY & NSV SOFTWARE SYNC", desc: "Verification of high-speed RS-422, CANbus, and Ethernet telemetry channels between in-vehicle DAQ boards and civil survey processing software. Chainage pulse synchronization eliminates distance drift.", tool: "Saleae Logic Pro 16", time: "2.0h AVG" },
   { step: 5, name: "Harness Lab", title: "COMPONENT-LEVEL PCB REPAIR & HARNESSING", desc: "If signal distortion or high noise floors are discovered, boards enter our Class 3 micro-soldering laboratory. Defective SMD passives, op-amps, and damaged MIL-DTL-38999 connectors are rebuilt and potted.", tool: "Hakko FX-100 & Zoom 45X", time: "1-2 Days" },
-  { step: 6, name: "Field Sign-off", title: "FINAL HIGHWAY VALIDATION RUN & SIGN-OFF", desc: "The vehicle or unit completes a calibrated 10-kilometer highway benchmark run. IRI repeatability, rutting depth repeatability, and deflection basin standard deviation are mathematically verified before release.", tool: "Calibrated Control Loop", time: "3.5h AVG" }
+  { step: 6, name: "Field Sign-off", title: "FINAL HIGHWAY VALIDATION RUN & SIGN-OFF", desc: "The vehicle or unit completes a verified 10-kilometer highway benchmark run. IRI repeatability, rutting depth repeatability, and deflection basin standard deviation are mathematically verified before release.", tool: "Verified Control Loop", time: "3.5h AVG" }
 ];
 
 export default function Home({ onOpenSpec, onTicketCreated }) {
@@ -30,7 +30,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
       client: `${name} (${company})`,
       equipment,
       isUrgent: urgent,
-      priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD CALIBRATION QUEUE (PRIORITY 2)'
+      priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD SERVICE QUEUE (PRIORITY 2)'
     });
     setName('');
     setCompany('');
@@ -51,7 +51,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
           <div className="flex flex-col gap-space-md max-w-4xl">
             <div className="inline-flex items-center gap-2 self-start px-space-md py-1.5 rounded-full bg-surface-container-high font-label-md text-label-md text-primary tracking-wide border border-primary-container/30">
               <span className="material-symbols-outlined text-[16px] text-primary-container">precision_manufacturing</span>
-              <span>INFRASTRUCTURE SURVEY & INSPECTION SYSTEMS ENGINEERING</span>
+              <span>We repair all types of NSVs, FWDs, MBIUs, and retroreflectometers.</span>
             </div>
 
             <h1 className="font-headline-xl text-3xl sm:text-4xl lg:text-5xl text-primary font-extrabold tracking-tight leading-tight">
@@ -59,11 +59,11 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             </h1>
 
             <p className="font-headline-sm text-lg sm:text-xl text-secondary font-medium tracking-wide">
-              Diagnostics • Maintenance • Calibration • Technical Support • Genuine Spare Parts
+              Diagnostics • Maintenance • Technical Support • Genuine Spare Parts
             </p>
 
             <p className="font-body-lg text-base sm:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-              Perfect Tech Solutions (PTS) is the specialized technical service provider for modern road, pavement, and bridge inspection equipment—delivering equipment diagnostics, preventive maintenance, calibration, software support, and genuine replacement spare parts for NSV, FWD, MBIU, and Retroreflectometer fleets.
+              Perfect Tech Solutions (PTS) is the specialized technical service provider for modern road, pavement, and bridge inspection equipment—delivering equipment diagnostics, preventive maintenance, software support, genuine replacement spare parts, and retroreflectometer calibration for NSV, FWD, MBIU, and Retroreflectometer fleets.
             </p>
 
             {/* CTAs */}
@@ -130,7 +130,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Network Survey Vehicles (NSV)
                 </h3>
                 <p className="text-sm text-on-surface-variant leading-relaxed">
-                  Laser profilometers, transverse crack mapping, DAQ software sync, DGPS drift correction, and in-chassis telemetry bus calibration.
+                  Laser profilometers, transverse crack mapping, DAQ software sync, DGPS drift correction, and in-chassis telemetry bus diagnostics.
                 </p>
               </div>
               <Link to="/nsv" className="inline-flex items-center gap-1 text-primary-container font-mono text-xs font-bold uppercase mt-2">
@@ -155,7 +155,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Falling Weight Deflectometers (FWD)
                 </h3>
                 <p className="text-sm text-on-surface-variant leading-relaxed">
-                  Geophone sensor tower calibrations, impulse load cell validation, hydraulic drop catch servicing, and layer moduli back-calculation.
+                  Geophone sensor array servicing, impulse load cell diagnostics, hydraulic drop catch maintenance, and layer moduli back-calculation.
                 </p>
               </div>
               <Link to="/fwd" className="inline-flex items-center gap-1 text-secondary font-mono text-xs font-bold uppercase mt-2">
@@ -180,7 +180,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Mobile Bridge Inspection (MBIU)
                 </h3>
                 <p className="text-sm text-on-surface-variant leading-relaxed">
-                  Electro-hydraulic proportional valve calibration, frequency-hopping radio remote links, and under-bridge boom safety interlocks.
+                  Electro-hydraulic proportional valve servicing, frequency-hopping radio remote links, and under-bridge boom safety interlocks.
                 </p>
               </div>
               <Link to="/mbiu" className="inline-flex items-center gap-1 text-tertiary-container font-mono text-xs font-bold uppercase mt-2">
@@ -205,7 +205,16 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Software & Data Processing
                 </h3>
                 <p className="text-sm text-on-surface-variant leading-relaxed">
-                  Developed by S'KOne Tech Group — quarter-car IRI calculation, rut profile filtering, BELLS3 temperature normalization, and GIS shapefile integration.
+                  Developed by{' '}
+                  <a
+                    href="https://skonetechsupport.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary font-semibold underline decoration-primary-container/50 underline-offset-2 hover:text-primary-container transition-colors"
+                  >
+                    S&apos;KOne Tech Support
+                  </a>{' '}
+                  — quarter-car IRI calculation, rut profile filtering, BELLS3 temperature normalization, and GIS shapefile integration.
                 </p>
               </div>
               <Link to="/software-and-data" className="inline-flex items-center gap-1 text-primary-container font-mono text-xs font-bold uppercase mt-2">

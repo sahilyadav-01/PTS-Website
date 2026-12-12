@@ -16,9 +16,9 @@ const SPEC_DATA = {
     title: "Falling Weight Deflectometer (FWD / HWD) — Technical Specification",
     id: "PTS-SPEC-FWD-REV3",
     features: [
-      { name: "Impulse Load Cell", detail: "Piezoelectric load cell calibrated 30kN to 120kN (HWD up to 250kN)" },
+      { name: "Impulse Load Cell", detail: "Piezoelectric load cell rated 30kN to 120kN (HWD up to 250kN)" },
       { name: "Geophone Sensor Array", detail: "7 to 9 seismic geophones with ±0.1 µm resolution" },
-      { name: "Drop Height Calibration", detail: "Automated hydraulic drop catch release complying with AASHTO R32" },
+      { name: "Drop Height Control", detail: "Automated hydraulic drop catch release complying with AASHTO R32" },
       { name: "Moduli Back-Calculation", detail: "Integrated layer moduli inversion supporting ELMOD & BAKFAA" }
     ]
   },
@@ -36,7 +36,22 @@ const SPEC_DATA = {
     title: "Civil Survey Software & Data Pipeline Specification",
     id: "PTS-SPEC-SW-REV5",
     features: [
-      { name: "Software Developer", detail: "All processing software is developed and engineered by S'KOne Tech Group" },
+      {
+        name: "Software Developer",
+        detail: (
+          <>
+            All processing software is developed and engineered by{' '}
+            <a
+              href="https://skonetechsupport.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary font-semibold underline decoration-secondary/50 underline-offset-2 hover:text-secondary transition-colors"
+            >
+              S&apos;KOne Tech Support
+            </a>
+          </>
+        )
+      },
       { name: "Roughness Analytics", detail: "AASHTO standard quarter-car simulation filtering for IRI and RN" },
       { name: "Temperature Corrections", detail: "Automated BELLS3 asphalt temperature normalization for deflection moduli" },
       { name: "GIS Shapefile Ingestion", detail: "Direct export to ArcGIS, QGIS, and Google Earth KML with dynamic chainage" },
@@ -57,7 +72,22 @@ const SPEC_DATA = {
     title: "FWD Data Processing Software — Technical Specification",
     id: "PTS-PROD-FWDSW-REV1",
     features: [
-      { name: "Software Developer", detail: "Developed and maintained by S'KOne Tech Group" },
+      {
+        name: "Software Developer",
+        detail: (
+          <>
+            Developed and maintained by{' '}
+            <a
+              href="https://skonetechsupport.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary font-semibold underline decoration-secondary/50 underline-offset-2 hover:text-secondary transition-colors"
+            >
+              S&apos;KOne Tech Support
+            </a>
+          </>
+        )
+      },
       { name: "Drop File QA/QC", detail: "Automated seating-drop filtering, load consistency checks, and sensor spike detection (ASTM D4694)" },
       { name: "Corrections & Scaling", detail: "BELLS3 asphalt temperature correction and standardized 40 kN / 50 kN load normalization" },
       { name: "Structural Analysis", detail: "Multi-layer elastic moduli back-calculation, subgrade modulus, and Effective Structural Number (SNeff)" },
@@ -111,7 +141,9 @@ export default function SpecModal({ specKey, onClose }) {
 
         {/* Footer */}
         <div className="p-4 bg-surface-container-low border-t border-surface-container-high flex items-center justify-between">
-          <span className="text-xs font-mono text-on-surface-variant">ISO/IEC 17025 Calibrated</span>
+          <span className="text-xs font-mono text-on-surface-variant">
+            {specKey === 'retroreflectometer' ? 'ASTM E1710 / EN 1436 Calibrated' : 'PTS Technical Specifications'}
+          </span>
           <button
             onClick={onClose}
             className="px-5 py-2 rounded bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors"

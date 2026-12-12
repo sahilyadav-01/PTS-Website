@@ -35,7 +35,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home onOpenSpec={setActiveSpecKey} onTicketCreated={setActiveTicket} />} />
           <Route path="/index.html" element={<Home onOpenSpec={setActiveSpecKey} onTicketCreated={setActiveTicket} />} />
-          
+
           <Route path="/about" element={<About />} />
           <Route path="/about.html" element={<About />} />
 

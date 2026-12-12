@@ -42,7 +42,7 @@ export default function Privacy() {
               <strong>Direct Inquiries & Support Tickets:</strong> Name, professional title, agency or contractor organization, email address, phone number, and details regarding stalled or scheduled survey equipment.
             </li>
             <li>
-              <strong>Engineering Telemetry & Diagnostic Data:</strong> Raw survey binary files (NSV acquisition streams, ELMOD, BAKFAA), laser profilometer elevation streams, deflection basin data, and linear referencing parameters submitted for QA/QC calibration.
+              <strong>Engineering Telemetry & Diagnostic Data:</strong> Raw survey binary files (NSV acquisition streams, ELMOD, BAKFAA), laser profilometer elevation streams, deflection basin data, and linear referencing parameters submitted for QA/QC processing and diagnostics.
             </li>
             <li>
               <strong>System Log & Device Data:</strong> IP addresses, browser runtime metrics, and performance telemetry to guarantee uptime of our 24/7 dispatch portals.
@@ -55,7 +55,7 @@ export default function Privacy() {
           <p>We process collected data exclusively to:</p>
           <ul className="list-disc pl-5 space-y-1 pt-1">
             <li>Triage and dispatch certified Tier-3 field diagnostic engineers to highway, bridge, and airport survey sites.</li>
-            <li>Execute laboratory calibrations complying with ISO/IEC 17025, AASHTO R32, and ASTM D4694.</li>
+            <li>Execute retroreflectometer calibration and equipment diagnostics complying with ASTM E1710, EN 1436, AASHTO R32, and ASTM D4694.</li>
             <li>Compute quarter-car IRI, rutting depth profiles, and back-calculated layer moduli.</li>
             <li>Maintain historical audit trails required by state Departments of Transportation (DOTs) and federal agencies.</li>
           </ul>
