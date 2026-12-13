@@ -46,11 +46,11 @@ export default function Navbar({ onOpenSearch }) {
 
   const navLinkClass = (path) =>
     isActive(path)
-      ? "px-3 py-1.5 rounded-lg transition-colors bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-xs"
+      ? "px-3 py-1.5 rounded-lg transition-colors bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-sm"
       : "px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors font-medium";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200/90 shadow-xs">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200/90 shadow-sm">
       {/* Main Navigation Bar */}
       <div className="h-16 w-full px-4 sm:px-6 max-w-7xl mx-auto flex items-center justify-between gap-4 bg-white">
         {/* Brand Logo */}
@@ -74,7 +74,7 @@ export default function Navbar({ onOpenSearch }) {
               onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
               className={`flex items-center gap-1 cursor-pointer ${
                 isServicesActive()
-                  ? "px-3 py-1.5 rounded-lg transition-colors bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-xs"
+                  ? "px-3 py-1.5 rounded-lg transition-colors bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-sm"
                   : "px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors font-medium"
               }`}
             >
@@ -257,7 +257,7 @@ export default function Navbar({ onOpenSearch }) {
           >
             <span className="material-symbols-outlined text-[16px]">search</span>
             <span className="hidden lg:inline">Search Specs</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-white text-[10px] text-slate-700 font-bold border border-slate-300 shadow-2xs">
+            <kbd className="px-1.5 py-0.5 rounded bg-white text-[10px] text-slate-700 font-bold border border-slate-300 shadow-sm">
               Ctrl+K
             </kbd>
           </button>
@@ -346,12 +346,12 @@ export default function Navbar({ onOpenSearch }) {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs uppercase flex items-center justify-center gap-2 shadow-xs"
+              className="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs uppercase flex items-center justify-center gap-2 shadow-sm"
             >
               <span className="material-symbols-outlined text-[18px]">chat</span>
               <span>WhatsApp Support (+91 77330 00834)</span>
             </a>
-            <a href="tel:+917733000834" className="w-full py-3 rounded-xl bg-amber-500 text-white font-bold text-xs uppercase flex items-center justify-center gap-2 shadow-xs">
+            <a href="tel:+917733000834" className="w-full py-3 rounded-xl bg-amber-500 text-white font-bold text-xs uppercase flex items-center justify-center gap-2 shadow-sm">
               <span className="material-symbols-outlined text-[18px]">call</span>
               <span>Call +91 77330 00834</span>
             </a>

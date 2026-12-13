@@ -49,7 +49,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
         <div className="relative max-w-7xl mx-auto flex flex-col gap-space-xl">
           {/* Hero Main Content */}
           <div className="flex flex-col gap-space-md max-w-4xl">
-            <div className="inline-flex items-center gap-2 self-start px-space-md py-1.5 rounded-full bg-surface-container-high font-label-md text-label-md text-primary tracking-wide border border-primary-container/30">
+            <div className="inline-flex items-center gap-2 self-start px-space-md py-1.5 rounded-xl sm:rounded-full bg-surface-container-high font-label-md text-label-md text-primary tracking-wide border border-primary-container/30">
               <span className="material-symbols-outlined text-[16px] text-primary-container">precision_manufacturing</span>
               <span>We repair all types of NSVs, FWDs, MBIUs, and retroreflectometers.</span>
             </div>
@@ -303,7 +303,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
 
           {/* Dynamic Workflow Detail Box */}
           <div className="p-space-lg rounded-xl bg-surface-container border border-primary-container/30 flex flex-col gap-1">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-primary-container font-bold text-label-sm uppercase">STAGE 0{selectedWorkflow.step} PROTOCOL</span>
               <span className="text-outline">/</span>
               <span className="text-primary font-bold">{selectedWorkflow.title}</span>

@@ -15,7 +15,7 @@ export default function Footer() {
           <p className="text-sm text-on-surface-variant leading-relaxed max-w-sm">
             Perfect Tech Solutions (PTS) is the specialized end-to-end technical engineering partner for modern road, pavement, and bridge inspection systems across the complete civil lifecycle.
           </p>
-          <div className="flex items-center gap-2 pt-2 text-xs font-mono text-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono text-on-surface-variant">
             <span className="px-2 py-1 rounded bg-surface-container border border-outline-variant">ASTM E1710 / EN 1436</span>
             <span className="px-2 py-1 rounded bg-surface-container border border-outline-variant">IPC-A-610 CLASS 3</span>
             <span className="px-2 py-1 rounded bg-surface-container border border-outline-variant">AASHTO R32</span>

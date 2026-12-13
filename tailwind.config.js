@@ -87,6 +87,17 @@ export default {
         "label-sm": ["JetBrains Mono", "monospace"],
         "label-md": ["JetBrains Mono", "monospace"],
         "label-lg": ["JetBrains Mono", "monospace"]
+      },
+      fontSize: {
+        "headline-xl": ["2.75rem", { lineHeight: "1.15", letterSpacing: "-0.025em" }],
+        "headline-lg": ["1.875rem", { lineHeight: "1.25", letterSpacing: "-0.02em" }],
+        "headline-sm": ["1.25rem", { lineHeight: "1.4" }],
+        "body-lg": ["1.125rem", { lineHeight: "1.65" }],
+        "body-md": ["0.9375rem", { lineHeight: "1.6" }],
+        "body-sm": ["0.875rem", { lineHeight: "1.5" }],
+        "label-lg": ["0.8125rem", { lineHeight: "1.25" }],
+        "label-md": ["0.75rem", { lineHeight: "1.25" }],
+        "label-sm": ["0.6875rem", { lineHeight: "1.2" }]
       }
     },
   },
