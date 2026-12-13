@@ -16,25 +16,10 @@ const SEARCH_ITEMS = [
   { title: "24/7 Field Support Dispatch Portal", category: "Emergency Dispatch", desc: "Direct ticket submission & technician deployment", path: "/contact" }
 ];
 
-export default function CommandPalette({ isOpen, onClose }) {
+export default function CommandPalette({ isOpen, onClose, onToggle }) {
   const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (isOpen) onClose();
-        else onClose(true);
-      } else if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
 
   const filtered = SEARCH_ITEMS.filter(item =>
     item.title.toLowerCase().includes(query.toLowerCase()) ||
@@ -47,8 +32,51 @@ export default function CommandPalette({ isOpen, onClose }) {
     onClose();
   };
 
+  useEffect(() => {
+    if (!isOpen) {
+      setQuery('');
+      setActiveIndex(0);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (onToggle) onToggle();
+        else if (isOpen) onClose();
+      } else if (!isOpen) {
+        return;
+      } else if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActiveIndex(prev => (filtered.length > 0 ? (prev + 1) % filtered.length : 0));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActiveIndex(prev => (filtered.length > 0 ? (prev - 1 + filtered.length) % filtered.length : 0));
+      } else if (e.key === 'Enter' && filtered[activeIndex]) {
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.tagName === 'A') return;
+        e.preventDefault();
+        handleSelect(filtered[activeIndex].path);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose, onToggle, filtered, activeIndex]);
+
+  if (!isOpen) return null;
+
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search fleet specifications and services"
       className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4"
       onClick={onClose}
     >
@@ -67,9 +95,14 @@ export default function CommandPalette({ isOpen, onClose }) {
             placeholder="Search fleet systems, technical specs, or engineering services..."
             className="w-full bg-transparent text-primary placeholder-on-surface-variant/60 focus:outline-none text-base"
           />
-          <kbd className="hidden sm:inline-block px-2 py-0.5 rounded bg-surface-container-high text-xs font-mono text-on-surface-variant border border-outline-variant">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close search"
+            className="hidden sm:inline-block px-2 py-0.5 rounded bg-surface-container-high text-xs font-mono text-on-surface-variant border border-outline-variant hover:text-primary"
+          >
             ESC
-          </kbd>
+          </button>
         </div>
 
         {/* Results List */}
@@ -78,11 +111,13 @@ export default function CommandPalette({ isOpen, onClose }) {
             filtered.map((item, idx) => {
               const skoneLabel = "S'KOne Tech Support";
               const descParts = item.desc.includes(skoneLabel) ? item.desc.split(skoneLabel) : null;
+              const isHighlighted = idx === activeIndex;
               return (
                 <div
-                  key={idx}
+                  key={item.path}
                   role="button"
                   tabIndex={0}
+                  onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => handleSelect(item.path)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -90,7 +125,9 @@ export default function CommandPalette({ isOpen, onClose }) {
                       handleSelect(item.path);
                     }
                   }}
-                  className="w-full text-left p-3 rounded-xl hover:bg-surface-container-high flex items-center justify-between gap-4 transition-colors group cursor-pointer"
+                  className={`w-full text-left p-3 rounded-xl flex items-center justify-between gap-4 transition-colors group cursor-pointer ${
+                    isHighlighted ? 'bg-surface-container-high' : 'hover:bg-surface-container-high'
+                  }`}
                 >
                   <div className="flex flex-col gap-0.5">
                     <div className="flex items-center gap-2">

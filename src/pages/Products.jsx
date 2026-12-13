@@ -7,13 +7,19 @@ export default function Products({ onOpenSpec }) {
 
   useEffect(() => {
     if (hash) {
-      const target = document.getElementById(hash.slice(1));
-      if (target) {
-        setSelectedCategory('all');
-        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-      }
+      setSelectedCategory('all');
     }
   }, [hash]);
+
+  useEffect(() => {
+    if (hash && selectedCategory === 'all') {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        const timer = setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [hash, selectedCategory]);
 
   const showRetro = selectedCategory === 'all' || selectedCategory === 'retroreflectometer';
   const showFwdSoftware = selectedCategory === 'all' || selectedCategory === 'fwd-software';

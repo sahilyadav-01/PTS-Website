@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { buildWhatsAppUrl, buildTicketWhatsAppUrl } from '../utils/whatsapp';
 
 export default function Contact({ onTicketCreated }) {
+  const formRef = useRef(null);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
@@ -11,23 +12,47 @@ export default function Contact({ onTicketCreated }) {
   const [description, setDescription] = useState('');
   const [urgent, setUrgent] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const createTicketPayload = () => {
+    const cleanName = name.trim();
+    const cleanCompany = company.trim();
+    const cleanEmail = email.trim();
+    if (!cleanName || !cleanCompany || !cleanEmail) return null;
     const randomNum = Math.floor(1000 + Math.random() * 9000);
-    const ticketId = 'PTS-TKT-' + randomNum;
-    onTicketCreated({
-      ticketId,
-      client: `${name} (${company})`,
+    return {
+      ticketId: 'PTS-TKT-' + randomNum,
+      client: `${cleanName} (${cleanCompany})`,
+      email: cleanEmail,
+      phone: phone.trim(),
       equipment,
-      description,
+      description: description.trim(),
       isUrgent: urgent,
       priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD SERVICE QUEUE (PRIORITY 2)'
-    });
+    };
+  };
+
+  const resetForm = () => {
     setName('');
     setCompany('');
     setEmail('');
     setPhone('');
     setDescription('');
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const payload = createTicketPayload();
+    if (!payload) return;
+    onTicketCreated(payload);
+    resetForm();
+  };
+
+  const handleWhatsAppSubmit = () => {
+    if (formRef.current && !formRef.current.reportValidity()) return;
+    const payload = createTicketPayload();
+    if (!payload) return;
+    onTicketCreated(payload);
+    window.open(buildTicketWhatsAppUrl(payload), '_blank', 'noopener,noreferrer');
+    resetForm();
   };
 
   return (
@@ -104,16 +129,18 @@ export default function Contact({ onTicketCreated }) {
         {/* Support Form Right Column */}
         <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-2xl">
           <h2 className="text-xl font-bold text-primary mb-4">Open Diagnostic Ticket</h2>
-          <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+          <form ref={formRef} className="flex flex-col gap-4" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="font-mono text-xs text-on-surface-variant uppercase">Your Name *</label>
                 <input
                   required
+                  pattern=".*\S+.*"
+                  title="Please enter your name"
                   value={name}
                   onChange={e => setName(e.target.value)}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"
-                  placeholder="e.g. Dr. Arthur Vance"
+                  placeholder="e.g. Rajesh Sharma"
                   type="text"
                 />
               </div>
@@ -121,10 +148,12 @@ export default function Contact({ onTicketCreated }) {
                 <label className="font-mono text-xs text-on-surface-variant uppercase">Organization / Department *</label>
                 <input
                   required
+                  pattern=".*\S+.*"
+                  title="Please enter your organization"
                   value={company}
                   onChange={e => setCompany(e.target.value)}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"
-                  placeholder="e.g. State Highway Administration"
+                  placeholder="e.g. NHAI / Highway Engineering Division"
                   type="text"
                 />
               </div>
@@ -203,20 +232,14 @@ export default function Contact({ onTicketCreated }) {
                 <span className="material-symbols-outlined text-[20px]">send</span>
                 <span>Submit Support Ticket</span>
               </button>
-              <a
-                href={buildTicketWhatsAppUrl({
-                  client: [name, company].filter(Boolean).join(' — '),
-                  equipment,
-                  priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD SUPPORT',
-                  description
-                })}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={handleWhatsAppSubmit}
                 className="w-full py-3.5 rounded bg-emerald-600 text-white font-bold text-sm uppercase tracking-wider hover:bg-emerald-700 transition-all flex items-center justify-center gap-2 shadow-md"
               >
                 <span className="material-symbols-outlined text-[20px]">chat</span>
                 <span>Send via WhatsApp</span>
-              </a>
+              </button>
             </div>
           </form>
         </div>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 const SPEC_DATA = {
   nsv: {
@@ -97,11 +97,27 @@ const SPEC_DATA = {
 };
 
 export default function SpecModal({ specKey, onClose }) {
+  useEffect(() => {
+    if (!specKey) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [specKey, onClose]);
+
   if (!specKey) return null;
   const spec = SPEC_DATA[specKey] || SPEC_DATA.nsv;
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="spec-modal-title"
       className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
@@ -113,10 +129,12 @@ export default function SpecModal({ specKey, onClose }) {
         <div className="p-6 border-b border-surface-container-high flex items-center justify-between bg-surface-container-low">
           <div>
             <span className="font-mono text-xs text-primary-container font-bold">{spec.id}</span>
-            <h3 className="text-lg font-bold text-primary mt-0.5">{spec.title}</h3>
+            <h3 id="spec-modal-title" className="text-lg font-bold text-primary mt-0.5">{spec.title}</h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close specifications"
             className="w-8 h-8 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>

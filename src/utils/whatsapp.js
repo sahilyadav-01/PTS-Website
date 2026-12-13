@@ -12,15 +12,38 @@ export function buildWhatsAppUrl(message) {
 /**
  * Format a support/inquiry ticket into a WhatsApp click-to-chat URL.
  */
-export function buildTicketWhatsAppUrl({ ticketId, client, equipment, priority, description }) {
+export function buildTicketWhatsAppUrl({ ticketId, client, email, phone, equipment, priority, description }) {
   const lines = [
     '*PTS Technical Support Request*',
     ticketId ? `Ticket ID: ${ticketId}` : null,
     client ? `Client / Organization: ${client}` : null,
+    email ? `Email: ${email}` : null,
+    phone ? `Phone: ${phone}` : null,
     equipment ? `Equipment / Product: ${equipment}` : null,
     priority ? `Priority: ${priority}` : null,
     description ? `Details: ${description}` : null,
   ].filter(Boolean);
 
   return buildWhatsAppUrl(lines.join('\n'));
+}
+
+/**
+ * Format a support/inquiry ticket into a mailto URL for email dispatch fallback.
+ */
+export function buildTicketMailtoUrl({ ticketId, client, email, phone, equipment, priority, description }) {
+  const subject = `[${ticketId || 'PTS Support'}] ${equipment || 'Technical Support Request'}`;
+  const body = [
+    'PTS Technical Support Request',
+    ticketId ? `Ticket ID: ${ticketId}` : null,
+    client ? `Client / Organization: ${client}` : null,
+    email ? `Reply Email: ${email}` : null,
+    phone ? `Phone: ${phone}` : null,
+    equipment ? `Equipment / Product: ${equipment}` : null,
+    priority ? `Priority: ${priority}` : null,
+    description ? `Details: ${description}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return `mailto:services@perfecttechsolutions.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

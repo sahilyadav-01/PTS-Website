@@ -30,7 +30,7 @@ export default function Terms() {
         <section className="flex flex-col gap-2">
           <h2 className="text-xl font-bold text-primary font-mono">// 1. ACCEPTANCE OF TERMS</h2>
           <p>
-            By accessing the Perfect Tech Solutions (PTS) web application, utilizing our interactive calculation utilities (Deflection Basin Simulator, Harness Configurator), or engaging our field service engineering personnel, you agree to be bound by these Terms of Service. This platform is authored, engineered, and maintained by <strong>Sahil Yadav</strong>.
+            By accessing the Perfect Tech Solutions (PTS) web application, submitting diagnostic or spare-parts inquiries, or engaging our field service engineering personnel, you agree to be bound by these Terms of Service. This platform is developed and maintained by <strong>Sahil Yadav</strong>.
           </p>
         </section>
 

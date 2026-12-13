@@ -61,3 +61,26 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #94a3b8;
       }
+
+      /* Print only the diagnostic ticket modal when printing a ticket */
+      @media print {
+        body.printing-ticket * {
+          visibility: hidden !important;
+        }
+        body.printing-ticket #printable-ticket,
+        body.printing-ticket #printable-ticket * {
+          visibility: visible !important;
+        }
+        body.printing-ticket #printable-ticket {
+          position: fixed !important;
+          inset: 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          box-shadow: none !important;
+          border: none !important;
+          background: #ffffff !important;
+        }
+        body.printing-ticket .no-print {
+          display: none !important;
+        }
+      }

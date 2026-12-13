@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { buildTicketWhatsAppUrl } from '../utils/whatsapp';
 
@@ -16,22 +16,41 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
   const [currentStep, setCurrentStep] = useState(1);
 
   // Support Ticket Form
+  const formRef = useRef(null);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [equipment, setEquipment] = useState('NSV — Network Survey Vehicle');
   const [urgent, setUrgent] = useState(false);
 
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
+  const createTicketPayload = () => {
+    const cleanName = name.trim();
+    const cleanCompany = company.trim();
+    if (!cleanName || !cleanCompany) return null;
     const randomNum = Math.floor(1000 + Math.random() * 9000);
-    const ticketId = 'PTS-TKT-' + randomNum;
-    onTicketCreated({
-      ticketId,
-      client: `${name} (${company})`,
+    return {
+      ticketId: 'PTS-TKT-' + randomNum,
+      client: `${cleanName} (${cleanCompany})`,
       equipment,
       isUrgent: urgent,
       priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD SERVICE QUEUE (PRIORITY 2)'
-    });
+    };
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    const payload = createTicketPayload();
+    if (!payload) return;
+    onTicketCreated(payload);
+    setName('');
+    setCompany('');
+  };
+
+  const handleWhatsAppSubmit = () => {
+    if (formRef.current && !formRef.current.reportValidity()) return;
+    const payload = createTicketPayload();
+    if (!payload) return;
+    onTicketCreated(payload);
+    window.open(buildTicketWhatsAppUrl(payload), '_blank', 'noopener,noreferrer');
     setName('');
     setCompany('');
   };
@@ -419,27 +438,31 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             </p>
           </div>
 
-          <form onSubmit={handleFormSubmit} className="p-6 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-4 shadow-xl">
+          <form ref={formRef} onSubmit={handleFormSubmit} className="p-6 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-4 shadow-xl">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-mono text-on-surface-variant">Engineer / Contact Name *</label>
                 <input
                   type="text"
                   required
+                  pattern=".*\S+.*"
+                  title="Please enter your name"
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  placeholder="e.g. John Doe"
+                  placeholder="e.g. Rajesh Sharma"
                   className="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm focus:outline-none focus:border-primary-container"
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-mono text-on-surface-variant">Company / State DOT *</label>
+                <label className="text-xs font-mono text-on-surface-variant">Company / Authority *</label>
                 <input
                   type="text"
                   required
+                  pattern=".*\S+.*"
+                  title="Please enter your organization"
                   value={company}
                   onChange={e => setCompany(e.target.value)}
-                  placeholder="e.g. Caltrans / Civil Tech Inc."
+                  placeholder="e.g. NHAI / Highway Infra Pvt. Ltd."
                   className="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm focus:outline-none focus:border-primary-container"
                 />
               </div>
@@ -483,19 +506,14 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                 <span className="material-symbols-outlined text-[20px]">send</span>
                 <span>Transmit Diagnostic Ticket</span>
               </button>
-              <a
-                href={buildTicketWhatsAppUrl({
-                  client: [name, company].filter(Boolean).join(' — '),
-                  equipment,
-                  priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD SUPPORT'
-                })}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={handleWhatsAppSubmit}
                 className="w-full py-3.5 rounded bg-emerald-600 text-white font-bold text-sm uppercase tracking-wider hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 shadow-md"
               >
                 <span className="material-symbols-outlined text-[20px]">chat</span>
                 <span>Send via WhatsApp</span>
-              </a>
+              </button>
             </div>
           </form>
         </div>

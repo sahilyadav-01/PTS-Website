@@ -1,16 +1,39 @@
-import React from 'react';
-import { buildTicketWhatsAppUrl } from '../utils/whatsapp';
+import React, { useEffect } from 'react';
+import { buildTicketWhatsAppUrl, buildTicketMailtoUrl } from '../utils/whatsapp';
 
 export default function TicketModal({ ticketData, onClose }) {
+  useEffect(() => {
+    if (!ticketData) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [ticketData, onClose]);
+
   if (!ticketData) return null;
+
+  const handlePrint = () => {
+    document.body.classList.add('printing-ticket');
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing-ticket'), 250);
+  };
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ticket-modal-title"
       className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-surface-container-high overflow-hidden flex flex-col"
+        id="printable-ticket"
+        className="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-surface-container-high overflow-hidden flex flex-col max-h-[90vh]"
         onClick={e => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -21,70 +44,99 @@ export default function TicketModal({ ticketData, onClose }) {
             </span>
             <div>
               <span className="font-mono text-xs text-primary-container font-bold">{ticketData.ticketId}</span>
-              <h3 className="text-lg font-bold text-primary">Diagnostic Dispatch Created</h3>
+              <h3 id="ticket-modal-title" className="text-lg font-bold text-primary">Diagnostic Ticket Ready</h3>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"
+            aria-label="Close ticket modal"
+            className="no-print w-8 h-8 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
 
         {/* Ticket Details */}
-        <div className="p-6 flex flex-col gap-4 text-sm">
+        <div className="p-6 overflow-y-auto flex flex-col gap-4 text-sm">
           <p className="text-on-surface-variant leading-relaxed">
-            Your emergency technical diagnostic ticket has been routed to the Tier-3 Field Engineering Center. An on-call engineer is currently reviewing the fault telemetry.
+            Your diagnostic support ticket summary has been generated. Send it directly via <strong>WhatsApp</strong> or <strong>Email</strong> below so our engineering team receives your request immediately.
           </p>
 
           <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-2 font-mono text-xs">
-            <div className="flex justify-between border-b border-surface-container-high/60 pb-1.5">
-              <span className="text-on-surface-variant">Client Name / Co:</span>
-              <span className="text-primary font-bold">{ticketData.client}</span>
+            <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+              <span className="text-on-surface-variant shrink-0">Client Name / Co:</span>
+              <span className="text-primary font-bold text-right break-words">{ticketData.client}</span>
             </div>
-            <div className="flex justify-between border-b border-surface-container-high/60 pb-1.5">
-              <span className="text-on-surface-variant">Target Equipment:</span>
-              <span className="text-secondary font-bold">{ticketData.equipment}</span>
+            {ticketData.email && (
+              <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+                <span className="text-on-surface-variant shrink-0">Email:</span>
+                <span className="text-primary font-bold text-right break-all">{ticketData.email}</span>
+              </div>
+            )}
+            {ticketData.phone && (
+              <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+                <span className="text-on-surface-variant shrink-0">Phone:</span>
+                <span className="text-primary font-bold text-right">{ticketData.phone}</span>
+              </div>
+            )}
+            <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+              <span className="text-on-surface-variant shrink-0">Target Equipment:</span>
+              <span className="text-secondary font-bold text-right break-words">{ticketData.equipment}</span>
             </div>
-            <div className="flex justify-between border-b border-surface-container-high/60 pb-1.5">
-              <span className="text-on-surface-variant">Priority Tier:</span>
-              <span className={ticketData.isUrgent ? "text-error font-bold" : "text-primary-container font-bold"}>
+            <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+              <span className="text-on-surface-variant shrink-0">Priority Tier:</span>
+              <span className={`${ticketData.isUrgent ? 'text-error' : 'text-primary-container'} font-bold text-right`}>
                 {ticketData.priority}
               </span>
             </div>
+            {ticketData.description && (
+              <div className="flex flex-col gap-1 border-b border-surface-container-high/60 pb-1.5">
+                <span className="text-on-surface-variant">Fault Summary:</span>
+                <span className="text-primary whitespace-pre-wrap break-words">{ticketData.description}</span>
+              </div>
+            )}
             <div className="flex justify-between pt-0.5">
-              <span className="text-on-surface-variant">Guaranteed SLA:</span>
+              <span className="text-on-surface-variant">Response Target:</span>
               <span className="text-primary font-bold">&lt; 2 Hours</span>
             </div>
           </div>
         </div>
 
         {/* Action Footer */}
-        <div className="p-4 bg-surface-container-low border-t border-surface-container-high flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => window.print()}
-              className="px-4 py-2 rounded bg-surface-container-high text-on-surface hover:text-primary font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 border border-outline-variant transition-colors"
-            >
-              <span className="material-symbols-outlined text-[16px]">print</span>
-              <span>Print Ticket</span>
-            </button>
+        <div className="no-print p-4 bg-surface-container-low border-t border-surface-container-high flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={buildTicketWhatsAppUrl(ticketData)}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded bg-emerald-600 text-white hover:bg-emerald-700 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 rounded bg-emerald-600 text-white hover:bg-emerald-700 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors"
             >
               <span className="material-symbols-outlined text-[16px]">chat</span>
               <span>Send via WhatsApp</span>
             </a>
+            <a
+              href={buildTicketMailtoUrl(ticketData)}
+              className="px-3.5 py-2 rounded bg-sky-600 text-white hover:bg-sky-700 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+            >
+              <span className="material-symbols-outlined text-[16px]">mail</span>
+              <span>Send via Email</span>
+            </a>
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="px-3.5 py-2 rounded bg-surface-container-high text-on-surface hover:text-primary font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 border border-outline-variant transition-colors"
+            >
+              <span className="material-symbols-outlined text-[16px]">print</span>
+              <span>Print</span>
+            </button>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="px-6 py-2 rounded bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors"
+            className="px-5 py-2 rounded bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors"
           >
-            Acknowledge & Close
+            Close
           </button>
         </div>
       </div>

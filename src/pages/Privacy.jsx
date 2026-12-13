@@ -64,14 +64,14 @@ export default function Privacy() {
         <section className="flex flex-col gap-2">
           <h2 className="text-xl font-bold text-primary font-mono">// 4. DATA SECURITY & CONFIDENTIALITY</h2>
           <p>
-            All telemetry files and customer communications are encrypted in transit via TLS 1.3 and at rest using AES-256 standards. Survey datasets, proprietary pavement distress models, and linear referencing coordinates are strictly isolated and never sold, rented, or shared with third-party advertisers.
+            Communications sent through our platform run over HTTPS, and any survey datasets, fault logs, or client project specifications shared with our engineering desk are kept strictly confidential and are never sold, rented, or shared with third-party advertisers.
           </p>
         </section>
 
         <section className="flex flex-col gap-2">
           <h2 className="text-xl font-bold text-primary font-mono">// 5. COOKIES & TRACKING</h2>
           <p>
-            Our web platform uses only essential functional session storage and lightweight telemetry tokens to preserve user preferences (e.g., active calculation parameters, simulator state, and modal dialogues). We do not employ third-party behavioral ad trackers.
+            Our web platform is a client-side application and does not employ third-party behavioral ad trackers. When you submit a support request via WhatsApp or Email, the details you enter are formatted locally in your browser so you can send them directly to our support team.
           </p>
         </section>
 

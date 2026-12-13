@@ -13,8 +13,10 @@ export default function Navbar({ onOpenSearch }) {
   useEffect(() => {
     setMobileMenuOpen(false);
     setServicesDropdownOpen(false);
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
 
   // Click outside listener for dropdown
   useEffect(() => {
@@ -71,7 +73,10 @@ export default function Navbar({ onOpenSearch }) {
             onMouseLeave={() => setServicesDropdownOpen(false)}
           >
             <button
+              type="button"
               onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
+              aria-expanded={servicesDropdownOpen}
+              aria-haspopup="true"
               className={`flex items-center gap-1 cursor-pointer ${
                 isServicesActive()
                   ? "px-3 py-1.5 rounded-lg transition-colors bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-sm"
@@ -274,9 +279,11 @@ export default function Navbar({ onOpenSearch }) {
 
           {/* Mobile Menu Toggle Button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="xl:hidden w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800 hover:bg-slate-200 transition-colors"
             aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
           >
             <span className="material-symbols-outlined text-[24px]">
               {mobileMenuOpen ? 'close' : 'menu'}
