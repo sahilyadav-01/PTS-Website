@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
@@ -114,6 +116,8 @@ export default function App() {
       />
       <SpecModal specKey={activeSpecKey} onClose={() => setActiveSpecKey(null)} />
       <TicketModal ticketData={activeTicket} onClose={() => setActiveTicket(null)} />
+      <Analytics />
+      <SpeedInsights />
     </div>
   );
 }

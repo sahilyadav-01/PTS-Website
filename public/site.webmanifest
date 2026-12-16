@@ -1,0 +1,16 @@
+{
+  "name": "Perfect Tech Solutions (PTS)",
+  "short_name": "PTS",
+  "description": "Infrastructure Survey & Inspection Systems Engineering — NSV, FWD/HWD, MBIU, Retroreflectometer & Spare Parts",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "/logo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
