@@ -6,6 +6,7 @@ import CommandPalette from './components/CommandPalette';
 import SpecModal from './components/SpecModal';
 import TicketModal from './components/TicketModal';
 import WhatsAppButton from './components/WhatsAppButton';
+import SeoManager from './components/SeoManager';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -27,6 +28,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+      <SeoManager />
       {/* Global Navigation Header */}
       <Navbar onOpenSearch={() => setSearchOpen(true)} />
 
