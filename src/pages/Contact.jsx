@@ -117,10 +117,10 @@ export default function Contact({ onTicketCreated }) {
             </div>
 
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
-              <span className="material-symbols-outlined text-on-surface-variant text-2xl">location_on</span>
+              <span className="material-symbols-outlined text-primary-container text-2xl">location_on</span>
               <div>
-                <div className="font-mono text-xs text-on-surface-variant uppercase">Service &amp; Technical Support</div>
-                <div className="text-xs text-on-surface">Perfect Tech Solutions (PTS) — Road Survey &amp; Inspection Equipment Support</div>
+                <div className="font-mono text-xs text-on-surface-variant uppercase">Office &amp; Service Address</div>
+                <div className="text-sm font-semibold text-primary">Shikohpur, Sector 77, Gurugram, Haryana 122012</div>
               </div>
             </div>
           </div>

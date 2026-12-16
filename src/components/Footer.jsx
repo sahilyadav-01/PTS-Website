@@ -72,6 +72,10 @@ export default function Footer() {
             <span className="material-symbols-outlined text-[16px]">chat</span>
             <span>Chat on WhatsApp</span>
           </a>
+          <div className="text-xs text-on-surface-variant pt-2">Office Address:</div>
+          <div className="text-xs text-on-surface leading-relaxed">
+            Shikohpur, Sector 77, Gurugram, Haryana 122012
+          </div>
           <span className="text-xs text-on-surface-variant pt-1">Response Guarantee: &lt;2-Hour SLA</span>
         </div>
       </div>

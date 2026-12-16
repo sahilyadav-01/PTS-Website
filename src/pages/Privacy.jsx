@@ -95,6 +95,7 @@ export default function Privacy() {
             <div><strong className="text-primary">Organization:</strong> Perfect Tech Solutions (PTS)</div>
             <div><strong className="text-primary">Email:</strong> services@perfecttechsolutions.in</div>
             <div><strong className="text-primary">Mobile:</strong> +91 77330 00834</div>
+            <div><strong className="text-primary">Address:</strong> Shikohpur, Sector 77, Gurugram, Haryana 122012</div>
           </div>
         </section>
       </div>

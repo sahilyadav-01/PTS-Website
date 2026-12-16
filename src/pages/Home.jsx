@@ -2,19 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { buildTicketWhatsAppUrl } from '../utils/whatsapp';
 
-const WORKFLOW_STEPS = [
-  { step: 1, name: "Physical Audit", title: "PHYSICAL & CHASSIS TELEMETRY AUDIT", desc: "Engineers perform a full non-destructive evaluation of vehicle mounts, laser glass cleanliness, geophone mechanical seals, and chassis electrical bonding. Every connector is measured with an optical comparator for bent or oxidized pins.", tool: "Fluke 289 TRMS", time: "2.5h AVG" },
-  { step: 2, name: "Sensor Baseline", title: "SENSOR LINEARITY & STATIC BASELINE", desc: "Static load verification on load cells and zero-point baseline check for 100Hz displacement lasers against certified quartz reference blocks. Thermal soak testing ensures sensors remain linear between -10°C and +50°C.", tool: "Mitutoyo Optical Flat", time: "3.0h AVG" },
-  { step: 3, name: "Dynamic Check", title: "DYNAMIC IMPULSE & AASHTO R32 BENCHMARK", desc: "Falling weight deflectometer drop testing measuring 9 geophones simultaneously across multiple drop heights. Signal diagnostics ensure peak deflections comply with strict AASHTO R32 repeatability thresholds.", tool: "PCB Piezotronics Tower", time: "4.0h AVG" },
-  { step: 4, name: "Software Sync", title: "DAQ TELEMETRY & NSV SOFTWARE SYNC", desc: "Verification of high-speed RS-422, CANbus, and Ethernet telemetry channels between in-vehicle DAQ boards and civil survey processing software. Chainage pulse synchronization eliminates distance drift.", tool: "Saleae Logic Pro 16", time: "2.0h AVG" },
-  { step: 5, name: "Harness Lab", title: "COMPONENT-LEVEL PCB REPAIR & HARNESSING", desc: "If signal distortion or high noise floors are discovered, boards enter our Class 3 micro-soldering laboratory. Defective SMD passives, op-amps, and damaged MIL-DTL-38999 connectors are rebuilt and potted.", tool: "Hakko FX-100 & Zoom 45X", time: "1-2 Days" },
-  { step: 6, name: "Field Sign-off", title: "FINAL HIGHWAY VALIDATION RUN & SIGN-OFF", desc: "The vehicle or unit completes a verified 10-kilometer highway benchmark run. IRI repeatability, rutting depth repeatability, and deflection basin standard deviation are mathematically verified before release.", tool: "Verified Control Loop", time: "3.5h AVG" }
-];
-
 export default function Home({ onOpenSpec, onTicketCreated }) {
-  // Workflow step
-  const [currentStep, setCurrentStep] = useState(1);
-
   // Support Ticket Form
   const formRef = useRef(null);
   const [name, setName] = useState('');
@@ -54,8 +42,6 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
     setName('');
     setCompany('');
   };
-
-  const selectedWorkflow = WORKFLOW_STEPS.find(s => s.step === currentStep) || WORKFLOW_STEPS[0];
 
   return (
     <div className="w-full">
@@ -283,53 +269,6 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                 Transmit Diagnostic Ticket
               </a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-           INTERACTIVE 6-STAGE DIAGNOSTIC PROTOCOL WORKFLOW
-           ========================================================================= */}
-      <section className="w-full px-4 sm:px-gutter-lg py-margin-lg bg-surface border-b border-surface-container-high">
-        <div className="max-w-7xl mx-auto flex flex-col gap-space-xl">
-          <div className="flex flex-col gap-space-xs">
-            <span className="font-label-md text-label-md text-primary-container uppercase font-mono tracking-widest">// SYSTEMATIC METHODOLOGY</span>
-            <h2 className="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">
-              6-Stage Diagnostic & Field Protocol Workflow
-            </h2>
-            <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl">
-              Every piece of diagnostic equipment undergoes our rigorous laboratory-to-field qualification cycle to guarantee absolute repeatability.
-            </p>
-          </div>
-
-          {/* Stepper Buttons */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-            {WORKFLOW_STEPS.map((ws) => (
-              <button
-                key={ws.step}
-                onClick={() => setCurrentStep(ws.step)}
-                className={`p-3 rounded-xl border text-left flex flex-col gap-1 transition-all ${
-                  currentStep === ws.step
-                    ? "bg-surface-container-highest border-primary-container shadow-md"
-                    : "bg-surface-container border-surface-container-high hover:bg-surface-container-low"
-                }`}
-              >
-                <span className="font-mono text-xs text-secondary font-bold">0{ws.step}</span>
-                <span className="text-xs font-bold text-primary leading-tight">{ws.name}</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Dynamic Workflow Detail Box */}
-          <div className="p-space-lg rounded-xl bg-surface-container border border-primary-container/30 flex flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-primary-container font-bold text-label-sm uppercase">STAGE 0{selectedWorkflow.step} PROTOCOL</span>
-              <span className="text-outline">/</span>
-              <span className="text-primary font-bold">{selectedWorkflow.title}</span>
-            </div>
-            <p className="text-body-md text-on-surface-variant leading-relaxed">
-              {selectedWorkflow.desc}
-            </p>
           </div>
         </div>
       </section>
