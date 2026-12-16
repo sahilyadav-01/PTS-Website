@@ -1,9 +1,21 @@
-import React, { useEffect } from 'react';
-import { buildTicketWhatsAppUrl, buildTicketMailtoUrl } from '../utils/whatsapp';
+import React, { useEffect, useState } from 'react';
+import {
+  buildTicketWhatsAppUrl,
+  buildTicketMailtoUrl,
+  buildTicketGmailUrl,
+  buildTicketEmailContent,
+} from '../utils/whatsapp';
 
 export default function TicketModal({ ticketData, onClose }) {
+  const [showEmailOptions, setShowEmailOptions] = useState(false);
+  const [copied, setCopied] = useState(false);
+
   useEffect(() => {
-    if (!ticketData) return;
+    if (!ticketData) {
+      setShowEmailOptions(false);
+      setCopied(false);
+      return;
+    }
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
@@ -21,6 +33,31 @@ export default function TicketModal({ ticketData, onClose }) {
     document.body.classList.add('printing-ticket');
     window.print();
     setTimeout(() => document.body.classList.remove('printing-ticket'), 250);
+  };
+
+  const handleEmailClick = () => {
+    setShowEmailOptions(true);
+    window.location.href = buildTicketMailtoUrl(ticketData);
+  };
+
+  const handleCopyTicket = async () => {
+    const { to, subject, body } = buildTicketEmailContent(ticketData);
+    const fullText = `To: ${to}\nSubject: ${subject}\n\n${body}`;
+    try {
+      await navigator.clipboard.writeText(fullText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Fallback for browsers without clipboard permission
+      const textarea = document.createElement('textarea');
+      textarea.value = fullText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
   };
 
   return (
@@ -101,6 +138,34 @@ export default function TicketModal({ ticketData, onClose }) {
               <span className="text-primary font-bold">&lt; 2 Hours</span>
             </div>
           </div>
+
+          {showEmailOptions && (
+            <div className="no-print p-3.5 rounded-xl bg-sky-50 border border-sky-200 flex flex-col gap-2.5 text-xs">
+              <div className="text-sky-900 font-semibold leading-snug">
+                If your default mail app didn&apos;t open, send directly via Gmail or copy the ticket for{' '}
+                <span className="font-mono font-bold">services@perfecttechsolutions.in</span>:
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={buildTicketGmailUrl(ticketData)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded bg-white text-sky-700 border border-sky-300 hover:bg-sky-100 font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+                  <span>Open in Gmail</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyTicket}
+                  className="px-3 py-1.5 rounded bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[15px]">{copied ? 'check' : 'content_copy'}</span>
+                  <span>{copied ? 'Copied!' : 'Copy Ticket & Email'}</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Action Footer */}
@@ -115,13 +180,14 @@ export default function TicketModal({ ticketData, onClose }) {
               <span className="material-symbols-outlined text-[16px]">chat</span>
               <span>Send via WhatsApp</span>
             </a>
-            <a
-              href={buildTicketMailtoUrl(ticketData)}
+            <button
+              type="button"
+              onClick={handleEmailClick}
               className="px-3.5 py-2.5 sm:py-2 rounded bg-sky-600 text-white hover:bg-sky-700 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
             >
               <span className="material-symbols-outlined text-[16px]">mail</span>
               <span>Send via Email</span>
-            </a>
+            </button>
             <button
               type="button"
               onClick={handlePrint}

@@ -28,9 +28,9 @@ export function buildTicketWhatsAppUrl({ ticketId, client, email, phone, equipme
 }
 
 /**
- * Format a support/inquiry ticket into a mailto URL for email dispatch fallback.
+ * Format a support/inquiry ticket into plain-text subject & body for email/clipboard.
  */
-export function buildTicketMailtoUrl({ ticketId, client, email, phone, equipment, priority, description }) {
+export function buildTicketEmailContent({ ticketId, client, email, phone, equipment, priority, description }) {
   const subject = `[${ticketId || 'PTS Support'}] ${equipment || 'Technical Support Request'}`;
   const body = [
     'PTS Technical Support Request',
@@ -45,5 +45,21 @@ export function buildTicketMailtoUrl({ ticketId, client, email, phone, equipment
     .filter(Boolean)
     .join('\n');
 
-  return `mailto:services@perfecttechsolutions.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return { to: 'services@perfecttechsolutions.in', subject, body };
+}
+
+/**
+ * Format a support/inquiry ticket into a mailto URL for email dispatch.
+ */
+export function buildTicketMailtoUrl(ticketData) {
+  const { to, subject, body } = buildTicketEmailContent(ticketData);
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * Format a support/inquiry ticket into a Gmail web compose URL.
+ */
+export function buildTicketGmailUrl(ticketData) {
+  const { to, subject, body } = buildTicketEmailContent(ticketData);
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
