@@ -50,7 +50,16 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  let body = {};
+  if (req.body && typeof req.body === 'object') {
+    body = req.body;
+  } else if (typeof req.body === 'string') {
+    try {
+      body = JSON.parse(req.body);
+    } catch {
+      return res.status(400).json({ error: 'Invalid JSON payload' });
+    }
+  }
 
   // Honeypot trap: silently succeed for bots without sending email
   if (cleanStr(body._honey, 100)) {
@@ -84,6 +93,8 @@ export default async function handler(req, res) {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        Origin: 'https://perfecttechsolutions.in',
+        Referer: 'https://perfecttechsolutions.in/',
       },
       body: JSON.stringify({
         _subject: subject,
