@@ -18,6 +18,20 @@ export default function Navbar({ onOpenSearch }) {
     }
   }, [location.pathname, location.hash]);
 
+  // Lock body scroll and close on Escape when mobile menu is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   // Click outside listener for dropdown
   useEffect(() => {
     const handleClickOutside = (e) => {

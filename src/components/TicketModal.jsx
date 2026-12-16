@@ -35,8 +35,14 @@ export default function TicketModal({ ticketData, onClose }) {
 
   const handlePrint = () => {
     document.body.classList.add('printing-ticket');
+    const cleanup = () => {
+      document.body.classList.remove('printing-ticket');
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
     window.print();
-    setTimeout(() => document.body.classList.remove('printing-ticket'), 250);
+    // Fallback for browsers that do not fire afterprint reliably
+    setTimeout(cleanup, 1500);
   };
 
   const handleEmailClick = async () => {

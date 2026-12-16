@@ -37,6 +37,16 @@ function checkServerRateLimit(ip) {
 
   recent.push(now);
   ipHits.set(ip, recent);
+
+  // Prevent unbounded memory growth on long-lived warm instances
+  if (ipHits.size > 500) {
+    for (const [key, timestamps] of ipHits.entries()) {
+      if (timestamps.length === 0 || timestamps[timestamps.length - 1] <= cutoff) {
+        ipHits.delete(key);
+      }
+    }
+  }
+
   return { allowed: true };
 }
 

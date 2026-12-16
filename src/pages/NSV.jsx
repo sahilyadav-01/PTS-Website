@@ -40,7 +40,7 @@ export default function NSV() {
       </div>
 
       {/* Subsystem Capabilities */}
-      <div className="flex flex-col gap-6" id="nsv-specs">
+      <div className="scroll-mt-24 flex flex-col gap-6" id="nsv-specs">
         <h2 className="text-2xl font-bold text-primary">Integrated NSV Subsystem Capabilities</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div className="p-6 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-3">

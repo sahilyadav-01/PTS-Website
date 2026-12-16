@@ -367,7 +367,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
       {/* =========================================================================
            TECHNICAL SUPPORT & FIELD DISPATCH FORM
            ========================================================================= */}
-      <section className="w-full px-4 sm:px-gutter-lg py-margin-lg bg-surface-container-lowest border-b border-surface-container-high" id="support-request-form">
+      <section className="scroll-mt-20 w-full px-4 sm:px-gutter-lg py-margin-lg bg-surface-container-lowest border-b border-surface-container-high" id="support-request-form">
         <div className="max-w-3xl mx-auto flex flex-col gap-space-xl">
           <div className="flex flex-col gap-space-xs text-center">
             <span className="font-label-md text-label-md text-tertiary-container uppercase font-mono tracking-widest">// 24/7 TECHNICAL DISPATCH</span>

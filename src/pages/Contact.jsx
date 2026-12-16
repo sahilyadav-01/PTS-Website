@@ -179,6 +179,8 @@ export default function Contact({ onTicketCreated }) {
                 <input
                   required
                   maxLength={120}
+                  pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                  title="Please enter a valid email address (e.g. name@company.com)"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"
@@ -190,6 +192,9 @@ export default function Contact({ onTicketCreated }) {
                 <label className="font-mono text-xs text-on-surface-variant uppercase">Direct Contact Phone</label>
                 <input
                   maxLength={25}
+                  inputMode="tel"
+                  pattern="^[0-9+\-\s()]{7,25}$"
+                  title="Please enter a valid phone number"
                   value={phone}
                   onChange={e => setPhone(e.target.value)}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"

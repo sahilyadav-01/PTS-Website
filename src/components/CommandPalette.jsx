@@ -36,7 +36,12 @@ export default function CommandPalette({ isOpen, onClose, onToggle }) {
     if (!isOpen) {
       setQuery('');
       setActiveIndex(0);
+      return;
     }
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [isOpen]);
 
   useEffect(() => {
