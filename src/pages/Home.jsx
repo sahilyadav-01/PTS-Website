@@ -54,27 +54,27 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
         <div className="relative max-w-7xl mx-auto flex flex-col gap-space-xl">
           {/* Hero Main Content */}
           <div className="flex flex-col gap-space-md max-w-4xl">
-            <div className="inline-flex items-center gap-2 self-start px-space-md py-1.5 rounded-xl sm:rounded-full bg-surface-container-high font-label-md text-label-md text-primary tracking-wide border border-primary-container/30">
-              <span className="material-symbols-outlined text-[16px] text-primary-container">precision_manufacturing</span>
+            <div className="inline-flex items-center gap-2 self-start px-3 sm:px-space-md py-1.5 rounded-xl sm:rounded-full bg-surface-container-high font-label-md text-xs sm:text-label-md text-primary tracking-wide border border-primary-container/30 leading-snug">
+              <span className="material-symbols-outlined text-[16px] text-primary-container shrink-0">precision_manufacturing</span>
               <span>We repair all types of NSVs, FWDs, MBIUs, and retroreflectometers.</span>
             </div>
 
-            <h1 className="font-headline-xl text-3xl sm:text-4xl lg:text-5xl text-primary font-extrabold tracking-tight leading-tight">
-              Complete Technical Solutions for Survey & Inspection Equipment
+            <h1 className="font-headline-xl text-2xl sm:text-4xl lg:text-5xl text-primary font-extrabold tracking-tight leading-tight">
+              Complete Technical Solutions for Survey &amp; Inspection Equipment
             </h1>
 
-            <p className="font-headline-sm text-lg sm:text-xl text-secondary font-medium tracking-wide">
+            <p className="font-headline-sm text-base sm:text-xl text-secondary font-medium tracking-wide">
               Diagnostics • Maintenance • Technical Support • Genuine Spare Parts
             </p>
 
-            <p className="font-body-lg text-base sm:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-              Perfect Tech Solutions (PTS) is the specialized technical service provider for modern road, pavement, and bridge inspection equipment—delivering equipment diagnostics, preventive maintenance, software support, genuine replacement spare parts, and retroreflectometer calibration for NSV, FWD, MBIU, and Retroreflectometer fleets.
+            <p className="font-body-lg text-sm sm:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+              Perfect Tech Solutions (PTS) is the specialized technical service provider for modern road, pavement, and bridge inspection equipment—delivering equipment diagnostics, preventive maintenance, software support, genuine replacement spare parts, and optical calibration across NSV, FWD, MBIU, and Retroreflectometer fleets.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-space-md pt-space-sm">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-space-md pt-space-sm">
               <a
-                className="inline-flex items-center gap-space-sm px-space-xl py-3.5 rounded bg-primary-container text-on-primary font-label-lg text-label-lg font-bold uppercase tracking-wider shadow-lg hover:bg-primary transition-all hover:scale-[1.02]"
+                className="inline-flex items-center justify-center gap-space-sm px-6 sm:px-space-xl py-3.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-bold uppercase tracking-wider shadow-lg hover:bg-primary transition-all hover:scale-[1.02]"
                 href="#support-request-form"
               >
                 <span className="material-symbols-outlined text-[20px]">build_circle</span>
@@ -82,7 +82,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                 <span className="w-2 h-2 rounded-full bg-on-primary animate-pulse"></span>
               </a>
               <Link
-                className="inline-flex items-center gap-space-sm px-space-lg py-3.5 rounded bg-surface-container-high text-on-surface font-label-lg text-label-lg uppercase tracking-wider hover:bg-surface-bright hover:text-primary transition-colors border border-outline-variant"
+                className="inline-flex items-center justify-center gap-space-sm px-5 sm:px-space-lg py-3.5 rounded-lg bg-surface-container-high text-on-surface font-label-lg text-label-lg uppercase tracking-wider hover:bg-surface-bright hover:text-primary transition-colors border border-outline-variant"
                 to="/services"
               >
                 <span className="material-symbols-outlined text-[20px]">handyman</span>
@@ -90,7 +90,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
               </Link>
               <button
                 onClick={() => onOpenSpec('nsv')}
-                className="inline-flex items-center gap-1.5 px-space-md py-3.5 rounded bg-surface-container-low text-secondary font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container border border-secondary/30 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-5 sm:px-space-md py-3.5 rounded-lg bg-surface-container-low text-secondary font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container border border-secondary/30 transition-colors"
               >
                 <span className="material-symbols-outlined text-[18px]">menu_book</span>
                 <span>Technical Specs</span>
@@ -108,8 +108,8 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
             <div>
               <span className="font-label-md text-label-md text-primary-container uppercase font-mono tracking-widest">// SPECIALIZED FLEET DIVISIONS</span>
-              <h2 className="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">
-                Specialized Diagnostic & Maintenance Engineering
+              <h2 className="font-headline-lg text-2xl sm:text-headline-lg text-primary font-bold tracking-tight leading-snug">
+                Specialized Diagnostic &amp; Maintenance Engineering
               </h2>
             </div>
             <Link to="/services" className="inline-flex items-center gap-1 text-primary-container hover:text-primary font-mono text-xs uppercase font-bold">
@@ -281,7 +281,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
             <div>
               <span className="font-label-md text-label-md text-primary-container uppercase font-mono tracking-widest">// GENUINE &amp; REPLACEMENT COMPONENTS</span>
-              <h2 className="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">
+              <h2 className="font-headline-lg text-2xl sm:text-headline-lg text-primary font-bold tracking-tight leading-snug">
                 Spare Parts Supply for All Survey &amp; Inspection Machines
               </h2>
               <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
@@ -369,7 +369,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
         <div className="max-w-3xl mx-auto flex flex-col gap-space-xl">
           <div className="flex flex-col gap-space-xs text-center">
             <span className="font-label-md text-label-md text-tertiary-container uppercase font-mono tracking-widest">// 24/7 TECHNICAL DISPATCH</span>
-            <h2 className="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">
+            <h2 className="font-headline-lg text-2xl sm:text-headline-lg text-primary font-bold tracking-tight leading-snug">
               Submit Diagnostic Support Ticket
             </h2>
             <p className="font-body-md text-body-md text-on-surface-variant">
@@ -377,7 +377,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             </p>
           </div>
 
-          <form ref={formRef} onSubmit={handleFormSubmit} className="p-6 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-4 shadow-xl">
+          <form ref={formRef} onSubmit={handleFormSubmit} className="p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-4 shadow-xl">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-mono text-on-surface-variant">Engineer / Contact Name *</label>

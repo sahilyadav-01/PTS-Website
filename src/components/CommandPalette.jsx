@@ -77,7 +77,7 @@ export default function CommandPalette({ isOpen, onClose, onToggle }) {
       role="dialog"
       aria-modal="true"
       aria-label="Search fleet specifications and services"
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4"
+      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center pt-12 sm:pt-20 px-3 sm:px-4"
       onClick={onClose}
     >
       <div
@@ -106,7 +106,7 @@ export default function CommandPalette({ isOpen, onClose, onToggle }) {
         </div>
 
         {/* Results List */}
-        <div className="max-h-96 overflow-y-auto p-2 flex flex-col gap-1">
+        <div className="max-h-[60vh] sm:max-h-96 overflow-y-auto p-2 flex flex-col gap-1">
           {filtered.length > 0 ? (
             filtered.map((item, idx) => {
               const skoneLabel = "S'KOne Tech Support";
@@ -172,7 +172,7 @@ export default function CommandPalette({ isOpen, onClose, onToggle }) {
         </div>
 
         {/* Palette Footer */}
-        <div className="px-4 py-2.5 bg-surface-container-low border-t border-surface-container-high text-xs font-mono text-on-surface-variant flex items-center justify-between">
+        <div className="px-4 py-2.5 bg-surface-container-low border-t border-surface-container-high text-xs font-mono text-on-surface-variant flex flex-wrap items-center justify-between gap-2">
           <span>Use arrow keys or click to navigate</span>
           <span>PTS Telemetry Engine v4.8</span>
         </div>

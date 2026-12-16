@@ -61,7 +61,7 @@ export default function Navbar({ onOpenSearch }) {
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden xl:flex items-center gap-1.5 font-label-md text-[13px] uppercase tracking-wider">
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 font-label-md text-[12px] xl:text-[13px] uppercase tracking-wider">
           <Link to="/" className={navLinkClass('/')}>Home</Link>
           <Link to="/about" className={navLinkClass('/about')}>About PTS</Link>
 
@@ -281,7 +281,7 @@ export default function Navbar({ onOpenSearch }) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800 hover:bg-slate-200 transition-colors"
+            className="lg:hidden w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800 hover:bg-slate-200 transition-colors"
             aria-label="Toggle Navigation Menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -294,7 +294,28 @@ export default function Navbar({ onOpenSearch }) {
 
       {/* Mobile Slide-Out Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden fixed inset-x-0 top-16 bg-white border-b border-slate-200 shadow-2xl p-4 flex flex-col gap-3 font-label-md text-sm max-h-[85vh] overflow-y-auto z-[100]">
+        <>
+          <div
+            className="lg:hidden fixed inset-0 top-16 bg-slate-900/40 backdrop-blur-[1px] z-[90]"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="lg:hidden fixed inset-x-0 top-16 bg-white border-b border-slate-200 shadow-2xl p-4 flex flex-col gap-3 font-label-md text-sm max-h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain z-[100]">
+            {/* Mobile Quick Search Trigger */}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (onOpenSearch) onOpenSearch();
+              }}
+              className="w-full p-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200/70 flex items-center justify-between gap-2 font-mono text-xs transition-colors"
+            >
+              <span className="flex items-center gap-2.5">
+                <span className="material-symbols-outlined text-[18px] text-sky-600">search</span>
+                <span>Search Fleet Specs &amp; Services...</span>
+              </span>
+              <span className="material-symbols-outlined text-[16px] text-slate-400">arrow_forward</span>
+            </button>
           <Link to="/" className="p-3 rounded-xl bg-slate-50 text-slate-900 flex items-center gap-3 hover:bg-slate-100 font-medium">
             <span className="material-symbols-outlined text-[20px] text-sky-600">home</span>
             <span>Home</span>
@@ -363,7 +384,8 @@ export default function Navbar({ onOpenSearch }) {
               <span>Call +91 77330 00834</span>
             </a>
           </div>
-        </div>
+          </div>
+        </>
       )}
     </header>
   );

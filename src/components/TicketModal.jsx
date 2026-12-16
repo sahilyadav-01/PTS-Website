@@ -37,7 +37,7 @@ export default function TicketModal({ ticketData, onClose }) {
         onClick={e => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-6 bg-surface-container-low border-b border-surface-container-high flex items-center justify-between">
+        <div className="p-4 sm:p-6 bg-surface-container-low border-b border-surface-container-high flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="w-10 h-10 rounded-full bg-primary-container/20 text-primary-container flex items-center justify-center">
               <span className="material-symbols-outlined text-[24px]">check_circle</span>
@@ -58,35 +58,35 @@ export default function TicketModal({ ticketData, onClose }) {
         </div>
 
         {/* Ticket Details */}
-        <div className="p-6 overflow-y-auto flex flex-col gap-4 text-sm">
+        <div className="p-4 sm:p-6 overflow-y-auto flex flex-col gap-4 text-sm">
           <p className="text-on-surface-variant leading-relaxed">
             Your diagnostic support ticket summary has been generated. Send it directly via <strong>WhatsApp</strong> or <strong>Email</strong> below so our engineering team receives your request immediately.
           </p>
 
           <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-2 font-mono text-xs">
-            <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-3 border-b border-surface-container-high/60 pb-1.5">
               <span className="text-on-surface-variant shrink-0">Client Name / Co:</span>
-              <span className="text-primary font-bold text-right break-words">{ticketData.client}</span>
+              <span className="text-primary font-bold sm:text-right break-words">{ticketData.client}</span>
             </div>
             {ticketData.email && (
-              <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-3 border-b border-surface-container-high/60 pb-1.5">
                 <span className="text-on-surface-variant shrink-0">Email:</span>
-                <span className="text-primary font-bold text-right break-all">{ticketData.email}</span>
+                <span className="text-primary font-bold sm:text-right break-all">{ticketData.email}</span>
               </div>
             )}
             {ticketData.phone && (
-              <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-3 border-b border-surface-container-high/60 pb-1.5">
                 <span className="text-on-surface-variant shrink-0">Phone:</span>
-                <span className="text-primary font-bold text-right">{ticketData.phone}</span>
+                <span className="text-primary font-bold sm:text-right">{ticketData.phone}</span>
               </div>
             )}
-            <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-3 border-b border-surface-container-high/60 pb-1.5">
               <span className="text-on-surface-variant shrink-0">Target Equipment:</span>
-              <span className="text-secondary font-bold text-right break-words">{ticketData.equipment}</span>
+              <span className="text-secondary font-bold sm:text-right break-words">{ticketData.equipment}</span>
             </div>
-            <div className="flex justify-between gap-3 border-b border-surface-container-high/60 pb-1.5">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-3 border-b border-surface-container-high/60 pb-1.5">
               <span className="text-on-surface-variant shrink-0">Priority Tier:</span>
-              <span className={`${ticketData.isUrgent ? 'text-error' : 'text-primary-container'} font-bold text-right`}>
+              <span className={`${ticketData.isUrgent ? 'text-error' : 'text-primary-container'} font-bold sm:text-right`}>
                 {ticketData.priority}
               </span>
             </div>
@@ -104,20 +104,20 @@ export default function TicketModal({ ticketData, onClose }) {
         </div>
 
         {/* Action Footer */}
-        <div className="no-print p-4 bg-surface-container-low border-t border-surface-container-high flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="no-print p-4 bg-surface-container-low border-t border-surface-container-high flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
             <a
               href={buildTicketWhatsAppUrl(ticketData)}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3.5 py-2 rounded bg-emerald-600 text-white hover:bg-emerald-700 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2.5 sm:py-2 rounded bg-emerald-600 text-white hover:bg-emerald-700 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
             >
               <span className="material-symbols-outlined text-[16px]">chat</span>
               <span>Send via WhatsApp</span>
             </a>
             <a
               href={buildTicketMailtoUrl(ticketData)}
-              className="px-3.5 py-2 rounded bg-sky-600 text-white hover:bg-sky-700 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2.5 sm:py-2 rounded bg-sky-600 text-white hover:bg-sky-700 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
             >
               <span className="material-symbols-outlined text-[16px]">mail</span>
               <span>Send via Email</span>
@@ -125,7 +125,7 @@ export default function TicketModal({ ticketData, onClose }) {
             <button
               type="button"
               onClick={handlePrint}
-              className="px-3.5 py-2 rounded bg-surface-container-high text-on-surface hover:text-primary font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 border border-outline-variant transition-colors"
+              className="px-3.5 py-2.5 sm:py-2 rounded bg-surface-container-high text-on-surface hover:text-primary font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 border border-outline-variant transition-colors"
             >
               <span className="material-symbols-outlined text-[16px]">print</span>
               <span>Print</span>
@@ -134,7 +134,7 @@ export default function TicketModal({ ticketData, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors"
+            className="px-5 py-2.5 sm:py-2 rounded bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors text-center"
           >
             Close
           </button>

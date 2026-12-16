@@ -17,10 +17,10 @@ export default function Services() {
           <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
           <span>INTEGRATED ENGINEERING SERVICES PORTFOLIO</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
-          Complete Technical Services & Specialized Equipment
+        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
+          Complete Technical Services &amp; Specialized Equipment
         </h1>
-        <p className="text-lg text-on-surface-variant max-w-3xl leading-relaxed">
+        <p className="text-base sm:text-lg text-on-surface-variant max-w-3xl leading-relaxed">
           Perfect Tech Solutions provides comprehensive lifecycle engineering, diagnostics, preventive maintenance, genuine spare parts supply, retroreflectometer calibration, and data processing across all major road, pavement, and bridge survey platforms.
         </p>
       </div>
@@ -28,8 +28,8 @@ export default function Services() {
       {/* Specialized Divisions */}
       <div className="flex flex-col gap-8">
         {/* 1. NSV */}
-        <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-primary-container/40 transition-all shadow-sm">
-          <div className="lg:col-span-5 rounded-xl overflow-hidden h-64 bg-surface-container-lowest">
+        <div className="p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center hover:border-primary-container/40 transition-all shadow-sm">
+          <div className="lg:col-span-5 rounded-xl overflow-hidden h-52 sm:h-64 bg-surface-container-lowest">
             <img alt="Network Survey Vehicle with laser profilometer" className="w-full h-full object-cover" src="/nsv-vehicle.jpg" />
           </div>
           <div className="lg:col-span-7 flex flex-col gap-3">
@@ -56,8 +56,8 @@ export default function Services() {
         </div>
 
         {/* 2. FWD */}
-        <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-secondary/40 transition-all shadow-sm">
-          <div className="lg:col-span-5 rounded-xl overflow-hidden h-64 bg-surface-container-lowest">
+        <div className="p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center hover:border-secondary/40 transition-all shadow-sm">
+          <div className="lg:col-span-5 rounded-xl overflow-hidden h-52 sm:h-64 bg-surface-container-lowest">
             <img alt="Falling Weight Deflectometer trailer on highway pavement" className="w-full h-full object-cover" src="/fwd-trailer.jpg" />
           </div>
           <div className="lg:col-span-7 flex flex-col gap-3">
@@ -84,8 +84,8 @@ export default function Services() {
         </div>
 
         {/* 3. MBIU */}
-        <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-tertiary-container/40 transition-all shadow-sm">
-          <div className="lg:col-span-5 rounded-xl overflow-hidden h-64 bg-surface-container-lowest">
+        <div className="p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center hover:border-tertiary-container/40 transition-all shadow-sm">
+          <div className="lg:col-span-5 rounded-xl overflow-hidden h-52 sm:h-64 bg-surface-container-lowest">
             <img alt="Mobile Bridge Inspection Unit deployed under bridge" className="w-full h-full object-cover" src="/mbiu-unit.jpg" />
           </div>
           <div className="lg:col-span-7 flex flex-col gap-3">
@@ -112,8 +112,8 @@ export default function Services() {
         </div>
 
         {/* 4. Software & Data */}
-        <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-primary-container/40 transition-all shadow-sm">
-          <div className="lg:col-span-5 rounded-xl overflow-hidden h-64 bg-surface-container-lowest">
+        <div className="p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center hover:border-primary-container/40 transition-all shadow-sm">
+          <div className="lg:col-span-5 rounded-xl overflow-hidden h-52 sm:h-64 bg-surface-container-lowest">
             <img alt="Civil survey software and telemetry dashboard" className="w-full h-full object-cover" src="/software-dashboard.jpg" />
           </div>
           <div className="lg:col-span-7 flex flex-col gap-3">
@@ -149,8 +149,8 @@ export default function Services() {
         </div>
 
         {/* 5. Retroreflectometer */}
-        <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hover:border-primary-container/40 transition-all shadow-sm">
-          <div className="lg:col-span-5 rounded-xl overflow-hidden h-64 bg-surface-container-lowest">
+        <div className="p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center hover:border-primary-container/40 transition-all shadow-sm">
+          <div className="lg:col-span-5 rounded-xl overflow-hidden h-52 sm:h-64 bg-surface-container-lowest">
             <img alt="Road marking retroreflectometer operating on highway lane line" className="w-full h-full object-cover" src="/retroreflectometer.jpg" />
           </div>
           <div className="lg:col-span-7 flex flex-col gap-3">
@@ -177,7 +177,7 @@ export default function Services() {
         </div>
 
         {/* 6. Spare Parts Supply */}
-        <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-4 hover:border-primary-container/40 transition-all shadow-sm">
+        <div className="p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-4 hover:border-primary-container/40 transition-all shadow-sm">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-primary-container text-2xl">inventory</span>
             <h3 className="text-xl font-bold text-primary">6. OEM &amp; Replacement Spare Parts Supply</h3>

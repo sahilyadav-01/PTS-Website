@@ -40,10 +40,10 @@ export default function Products({ onOpenSpec }) {
           <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
           <span>SURVEY HARDWARE &amp; SOFTWARE SOLUTIONS</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
+        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
           Precision Road Survey &amp; Analysis Products
         </h1>
-        <p className="text-lg text-on-surface-variant max-w-3xl leading-relaxed">
+        <p className="text-base sm:text-lg text-on-surface-variant max-w-3xl leading-relaxed">
           Industry-grade instrumentation and civil engineering software built for accurate pavement visibility assessment, falling weight deflectometer data processing, and compliant infrastructure reporting.
         </p>
 
@@ -94,14 +94,14 @@ export default function Products({ onOpenSpec }) {
         {showRetro && (
           <section
             id="retroreflectometer"
-            className="scroll-mt-24 p-6 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-sm hover:border-primary-container/40 transition-all flex flex-col gap-8"
+            className="scroll-mt-24 p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-sm hover:border-primary-container/40 transition-all flex flex-col gap-6 sm:gap-8"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-5 rounded-xl overflow-hidden border border-surface-container-high bg-slate-900 shadow-md">
                 <img
                   src="/retroreflectometer.jpg"
                   alt="PTS Road Marking and Traffic Sign Retroreflectometer"
-                  className="w-full h-72 sm:h-80 object-cover"
+                  className="w-full h-56 sm:h-72 lg:h-80 object-cover"
                 />
               </div>
 
@@ -177,14 +177,14 @@ export default function Products({ onOpenSpec }) {
         {showFwdSoftware && (
           <section
             id="fwd-software"
-            className="scroll-mt-24 p-6 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-sm hover:border-secondary/40 transition-all flex flex-col gap-8"
+            className="scroll-mt-24 p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-sm hover:border-secondary/40 transition-all flex flex-col gap-6 sm:gap-8"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-5 lg:order-2 rounded-xl overflow-hidden border border-surface-container-high bg-slate-900 shadow-md">
                 <img
                   src="/fwd-software.png"
                   alt="FWD Data Processing Software developed by S'KOne Tech Support"
-                  className="w-full h-72 sm:h-80 object-cover"
+                  className="w-full h-56 sm:h-72 lg:h-80 object-cover"
                 />
               </div>
 
@@ -275,7 +275,7 @@ export default function Products({ onOpenSpec }) {
         {showSpareParts && (
           <section
             id="spare-parts"
-            className="scroll-mt-24 p-6 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-sm flex flex-col gap-6"
+            className="scroll-mt-24 p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-sm flex flex-col gap-6"
           >
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="flex flex-col gap-2">

@@ -17,16 +17,16 @@ export default function About() {
           <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
           <span>ABOUT PERFECT TECH SOLUTIONS (PTS)</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
+        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
           Complete Technical Solutions for Network Survey Vehicles &amp; Road Inspection Equipment
         </h1>
-        <p className="text-lg text-on-surface-variant max-w-4xl leading-relaxed">
+        <p className="text-base sm:text-lg text-on-surface-variant max-w-4xl leading-relaxed">
           At Perfect Tech Solutions (PTS), we specialize in the repair, maintenance, servicing, and technical support of all brands of Network Survey Vehicles (NSV) and road inspection equipment. We provide comprehensive solutions to ensure the reliable, accurate, and efficient operation of specialized survey systems.
         </p>
       </div>
 
       {/* About PTS Overview */}
-      <div className="bg-surface-container-lowest p-8 rounded-2xl border border-surface-container-high flex flex-col gap-5">
+      <div className="bg-surface-container-lowest p-5 sm:p-8 rounded-2xl border border-surface-container-high flex flex-col gap-5">
         <span className="font-mono text-xs text-primary-container font-bold uppercase tracking-wider">// END-TO-END HARDWARE, CABLE &amp; SOFTWARE SUPPORT</span>
         <div className="flex flex-col gap-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
           <p>
@@ -72,7 +72,7 @@ export default function About() {
 
       {/* Our Mission & Why Choose PTS */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <div className="lg:col-span-6 p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col justify-between gap-5">
+        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col justify-between gap-5">
           <div className="flex flex-col gap-3">
             <span className="font-mono text-xs text-primary-container font-bold uppercase tracking-wider">// OUR MISSION</span>
             <h2 className="text-2xl font-bold text-primary">Our Mission</h2>
@@ -85,7 +85,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 p-8 rounded-2xl bg-surface-container-lowest border border-surface-container-high flex flex-col gap-4">
+        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-surface-container-lowest border border-surface-container-high flex flex-col gap-4">
           <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider">// THE PTS ADVANTAGE</span>
           <h2 className="text-2xl font-bold text-primary">Why Choose PTS?</h2>
           <ul className="flex flex-col gap-3 text-sm sm:text-base text-on-surface-variant">
@@ -103,11 +103,11 @@ export default function About() {
               </li>
             ))}
           </ul>
-          <div className="pt-3 flex flex-wrap gap-4 mt-auto">
-            <Link to="/services" className="px-5 py-2.5 rounded bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors">
+          <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 mt-auto">
+            <Link to="/services" className="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors text-center">
               Explore Our Services
             </Link>
-            <Link to="/contact" className="px-5 py-2.5 rounded bg-surface-container-high text-on-surface font-bold text-xs uppercase tracking-wider hover:bg-surface-bright transition-colors border border-outline-variant">
+            <Link to="/contact" className="px-5 py-2.5 rounded-lg bg-surface-container-high text-on-surface font-bold text-xs uppercase tracking-wider hover:bg-surface-bright transition-colors border border-outline-variant text-center">
               Contact Engineering Team
             </Link>
           </div>

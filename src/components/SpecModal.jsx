@@ -126,23 +126,23 @@ export default function SpecModal({ specKey, onClose }) {
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-6 border-b border-surface-container-high flex items-center justify-between bg-surface-container-low">
-          <div>
+        <div className="p-4 sm:p-6 border-b border-surface-container-high flex items-start sm:items-center justify-between gap-3 bg-surface-container-low">
+          <div className="min-w-0">
             <span className="font-mono text-xs text-primary-container font-bold">{spec.id}</span>
-            <h3 id="spec-modal-title" className="text-lg font-bold text-primary mt-0.5">{spec.title}</h3>
+            <h3 id="spec-modal-title" className="text-base sm:text-lg font-bold text-primary mt-0.5 leading-snug">{spec.title}</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close specifications"
-            className="w-8 h-8 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"
+            className="shrink-0 w-8 h-8 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto flex flex-col gap-4">
+        <div className="p-4 sm:p-6 overflow-y-auto flex flex-col gap-4">
           <div className="text-sm text-on-surface-variant">
             Full compliance specifications for instrumentation deployment, maintenance lifecycle, and diagnostic benchmarking:
           </div>
@@ -158,7 +158,7 @@ export default function SpecModal({ specKey, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-surface-container-low border-t border-surface-container-high flex items-center justify-between">
+        <div className="p-4 bg-surface-container-low border-t border-surface-container-high flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-mono text-on-surface-variant">
             {specKey === 'retroreflectometer' ? 'ASTM E1710 / EN 1436 Calibrated' : 'PTS Technical Specifications'}
           </span>

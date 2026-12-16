@@ -81,7 +81,7 @@ export default function Footer() {
       </div>
 
       {/* Copyright Bottom Bar */}
-      <div className="w-full bg-surface-container px-4 sm:px-gutter-lg py-4 border-t border-surface-container-high/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant">
+      <div className="w-full bg-surface-container px-4 sm:px-gutter-lg py-4 border-t border-surface-container-high/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant text-center sm:text-left">
         <div>
           Copyright © 2026{' '}
           <a
@@ -94,7 +94,7 @@ export default function Footer() {
           </a>
           . All rights reserved. • Perfect Tech Solutions (PTS)
         </div>
-        <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+        <div className="flex items-center justify-center sm:justify-end gap-2.5 sm:gap-4 flex-wrap">
           <Link to="/privacy" className="hover:text-primary transition-colors font-medium">Privacy Policy</Link>
           <span>•</span>
           <Link to="/terms" className="hover:text-primary transition-colors font-medium">Terms of Service</Link>
