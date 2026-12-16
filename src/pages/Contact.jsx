@@ -148,8 +148,9 @@ export default function Contact({ onTicketCreated }) {
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="font-mono text-xs text-on-surface-variant uppercase">Your Name *</label>
+                <label htmlFor="contact-name" className="font-mono text-xs text-on-surface-variant uppercase">Your Name *</label>
                 <input
+                  id="contact-name"
                   required
                   maxLength={80}
                   pattern=".*\S+.*"
@@ -162,8 +163,9 @@ export default function Contact({ onTicketCreated }) {
                 />
               </div>
               <div>
-                <label className="font-mono text-xs text-on-surface-variant uppercase">Organization / Department *</label>
+                <label htmlFor="contact-company" className="font-mono text-xs text-on-surface-variant uppercase">Organization / Department *</label>
                 <input
+                  id="contact-company"
                   required
                   maxLength={100}
                   pattern=".*\S+.*"
@@ -179,8 +181,9 @@ export default function Contact({ onTicketCreated }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="font-mono text-xs text-on-surface-variant uppercase">Email Address *</label>
+                <label htmlFor="contact-email" className="font-mono text-xs text-on-surface-variant uppercase">Email Address *</label>
                 <input
+                  id="contact-email"
                   required
                   maxLength={120}
                   pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
@@ -193,8 +196,9 @@ export default function Contact({ onTicketCreated }) {
                 />
               </div>
               <div>
-                <label className="font-mono text-xs text-on-surface-variant uppercase">Direct Contact Phone</label>
+                <label htmlFor="contact-phone" className="font-mono text-xs text-on-surface-variant uppercase">Direct Contact Phone</label>
                 <input
+                  id="contact-phone"
                   maxLength={18}
                   inputMode="tel"
                   pattern="^(?:[0-9+\-\s()]{7,18})$"
@@ -209,8 +213,9 @@ export default function Contact({ onTicketCreated }) {
             </div>
 
             <div>
-              <label className="font-mono text-xs text-on-surface-variant uppercase">Target Survey Platform *</label>
+              <label htmlFor="contact-equipment" className="font-mono text-xs text-on-surface-variant uppercase">Target Survey Platform *</label>
               <select
+                id="contact-equipment"
                 value={equipment}
                 onChange={e => setEquipment(e.target.value)}
                 className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm font-mono"
@@ -226,8 +231,9 @@ export default function Contact({ onTicketCreated }) {
             </div>
 
             <div>
-              <label className="font-mono text-xs text-on-surface-variant uppercase">Diagnostic Summary / Fault Description</label>
+              <label htmlFor="contact-description" className="font-mono text-xs text-on-surface-variant uppercase">Diagnostic Summary / Fault Description</label>
               <textarea
+                id="contact-description"
                 rows="4"
                 maxLength={2000}
                 value={description}

@@ -10,7 +10,7 @@ export default function Footer() {
         {/* Brand column */}
         <div className="lg:col-span-2 flex flex-col gap-4">
           <Link to="/" className="flex items-center gap-2">
-            <img src="/logo.png" alt="PTS Logo" className="h-14 w-auto object-contain" />
+            <img src="/logo.png" alt="PTS Logo" width="168" height="56" loading="lazy" decoding="async" className="h-14 w-auto object-contain" />
           </Link>
           <p className="text-sm text-on-surface-variant leading-relaxed max-w-sm">
             Perfect Tech Solutions (PTS) is the specialized end-to-end technical engineering partner for modern road, pavement, and bridge inspection systems across the complete civil lifecycle.

@@ -65,7 +65,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
               Complete Technical Solutions for Survey &amp; Inspection Equipment
             </h1>
 
-            <p className="font-headline-sm text-base sm:text-xl text-secondary font-medium tracking-wide">
+            <p className="font-headline-sm text-base sm:text-xl text-sky-700 font-semibold tracking-wide">
               Diagnostics • Maintenance • Technical Support • Genuine Spare Parts
             </p>
 
@@ -109,12 +109,12 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
         <div className="max-w-7xl mx-auto flex flex-col gap-space-xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
             <div>
-              <span className="font-label-md text-label-md text-primary-container uppercase font-mono tracking-widest">// SPECIALIZED FLEET DIVISIONS</span>
+              <span className="font-label-md text-label-md text-sky-700 uppercase font-mono font-bold tracking-widest">// SPECIALIZED FLEET DIVISIONS</span>
               <h2 className="font-headline-lg text-2xl sm:text-headline-lg text-primary font-bold tracking-tight leading-snug">
                 Specialized Diagnostic &amp; Maintenance Engineering
               </h2>
             </div>
-            <Link to="/services" className="inline-flex items-center gap-1 text-primary-container hover:text-primary font-mono text-xs uppercase font-bold">
+            <Link to="/services" className="inline-flex items-center gap-1 text-sky-700 hover:text-primary font-mono text-xs uppercase font-bold">
               <span>View Full Service Catalog</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
@@ -125,7 +125,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             <div className="p-6 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col justify-between gap-4 hover:border-primary-container/50 transition-all shadow-sm group">
               <div className="flex flex-col gap-3">
                 <div className="w-full h-44 rounded-xl overflow-hidden bg-slate-900 border border-surface-container-high">
-                  <img src="/nsv-vehicle.jpg" alt="Network Survey Vehicle" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src="/nsv-vehicle.jpg" alt="Network Survey Vehicle" width="640" height="360" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="w-8 h-8 rounded-lg bg-primary-container/10 text-primary-container flex items-center justify-center">
@@ -140,7 +140,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Laser profilometers, transverse crack mapping, DAQ software sync, DGPS drift correction, and in-chassis telemetry bus diagnostics.
                 </p>
               </div>
-              <Link to="/nsv" className="inline-flex items-center gap-1 text-primary-container font-mono text-xs font-bold uppercase mt-2">
+              <Link to="/nsv" className="inline-flex items-center gap-1 text-sky-700 font-mono text-xs font-bold uppercase mt-2">
                 <span>Explore NSV Engineering</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </Link>
@@ -150,7 +150,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             <div className="p-6 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col justify-between gap-4 hover:border-secondary/50 transition-all shadow-sm group">
               <div className="flex flex-col gap-3">
                 <div className="w-full h-44 rounded-xl overflow-hidden bg-slate-900 border border-surface-container-high">
-                  <img src="/fwd-trailer.jpg" alt="Falling Weight Deflectometer" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src="/fwd-trailer.jpg" alt="Falling Weight Deflectometer" width="640" height="360" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
@@ -165,7 +165,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Geophone sensor array servicing, impulse load cell diagnostics, hydraulic drop catch maintenance, and layer moduli back-calculation.
                 </p>
               </div>
-              <Link to="/fwd" className="inline-flex items-center gap-1 text-secondary font-mono text-xs font-bold uppercase mt-2">
+              <Link to="/fwd" className="inline-flex items-center gap-1 text-sky-700 font-mono text-xs font-bold uppercase mt-2">
                 <span>Explore FWD Solutions</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </Link>
@@ -175,7 +175,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             <div className="p-6 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col justify-between gap-4 hover:border-tertiary-container/50 transition-all shadow-sm group">
               <div className="flex flex-col gap-3">
                 <div className="w-full h-44 rounded-xl overflow-hidden bg-slate-900 border border-surface-container-high">
-                  <img src="/mbiu-unit.jpg" alt="Mobile Bridge Inspection Unit" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src="/mbiu-unit.jpg" alt="Mobile Bridge Inspection Unit" width="640" height="360" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="w-8 h-8 rounded-lg bg-tertiary-container/10 text-tertiary-container flex items-center justify-center">
@@ -190,7 +190,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Electro-hydraulic proportional valve servicing, frequency-hopping radio remote links, and under-bridge boom safety interlocks.
                 </p>
               </div>
-              <Link to="/mbiu" className="inline-flex items-center gap-1 text-tertiary-container font-mono text-xs font-bold uppercase mt-2">
+              <Link to="/mbiu" className="inline-flex items-center gap-1 text-amber-700 font-mono text-xs font-bold uppercase mt-2">
                 <span>Explore MBIU Systems</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </Link>
@@ -200,7 +200,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             <div className="p-6 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col justify-between gap-4 hover:border-primary-container/50 transition-all shadow-sm group">
               <div className="flex flex-col gap-3">
                 <div className="w-full h-44 rounded-xl overflow-hidden bg-slate-900 border border-surface-container-high">
-                  <img src="/software-dashboard.jpg" alt="Civil Survey Software and Data Processing" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src="/software-dashboard.jpg" alt="Civil Survey Software and Data Processing" width="640" height="360" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="w-8 h-8 rounded-lg bg-primary-container/10 text-primary-container flex items-center justify-center">
@@ -224,7 +224,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   — quarter-car IRI calculation, rut profile filtering, BELLS3 temperature normalization, and GIS shapefile integration.
                 </p>
               </div>
-              <Link to="/software-and-data" className="inline-flex items-center gap-1 text-primary-container font-mono text-xs font-bold uppercase mt-2">
+              <Link to="/software-and-data" className="inline-flex items-center gap-1 text-sky-700 font-mono text-xs font-bold uppercase mt-2">
                 <span>View Software Pipeline</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </Link>
@@ -234,7 +234,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             <div className="p-6 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col justify-between gap-4 hover:border-secondary/50 transition-all shadow-sm group">
               <div className="flex flex-col gap-3">
                 <div className="w-full h-44 rounded-xl overflow-hidden bg-slate-900 border border-surface-container-high">
-                  <img src="/retroreflectometer.jpg" alt="Retroreflectometer Road Marking Calibration" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src="/retroreflectometer.jpg" alt="Retroreflectometer Road Marking Calibration" width="640" height="360" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
@@ -249,7 +249,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Optical geometry verification, R<sub>L</sub> &amp; Q<sub>d</sub> reference calibration, preventive maintenance, and field support for road &amp; sign units.
                 </p>
               </div>
-              <Link to="/retroreflectometer" className="inline-flex items-center gap-1 text-secondary font-mono text-xs font-bold uppercase mt-2">
+              <Link to="/retroreflectometer" className="inline-flex items-center gap-1 text-sky-700 font-mono text-xs font-bold uppercase mt-2">
                 <span>Explore Retroreflectometer Service</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </Link>
@@ -259,9 +259,9 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             <div className="p-6 rounded-2xl bg-surface-container-high border border-primary-container/30 flex flex-col justify-between gap-4 shadow-sm group">
               <div className="flex flex-col gap-3">
                 <div className="w-full h-44 rounded-xl overflow-hidden bg-slate-900 border border-surface-container-high">
-                  <img src="/field-support.jpg" alt="24/7 Technical Support & Dispatch Team" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src="/field-support.jpg" alt="24/7 Technical Support & Dispatch Team" width="640" height="360" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
-                <div className="font-mono text-xs text-primary-container font-bold uppercase">// 24/7 DISPATCH</div>
+                <div className="font-mono text-xs text-sky-700 font-bold uppercase">// 24/7 DISPATCH</div>
                 <h3 className="text-lg font-bold text-primary">Need Urgent Field Support?</h3>
                 <p className="text-sm text-on-surface-variant">
                   Our emergency mobile engineering vans deploy nationwide with loaner DAQ boards and replacement cable sets.
@@ -282,7 +282,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
         <div className="max-w-7xl mx-auto flex flex-col gap-space-xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
             <div>
-              <span className="font-label-md text-label-md text-primary-container uppercase font-mono tracking-widest">// GENUINE &amp; REPLACEMENT COMPONENTS</span>
+              <span className="font-label-md text-label-md text-sky-700 uppercase font-mono font-bold tracking-widest">// GENUINE &amp; REPLACEMENT COMPONENTS</span>
               <h2 className="font-headline-lg text-2xl sm:text-headline-lg text-primary font-bold tracking-tight leading-snug">
                 Spare Parts Supply for All Survey &amp; Inspection Machines
               </h2>
@@ -290,7 +290,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                 Minimize survey downtime with tested replacement sensors, hydraulic valves, optical assemblies, reference blocks, and field harnesses for all supported platforms.
               </p>
             </div>
-            <Link to="/products#spare-parts" className="inline-flex items-center gap-1 text-primary-container hover:text-primary font-mono text-xs uppercase font-bold shrink-0">
+            <Link to="/products#spare-parts" className="inline-flex items-center gap-1 text-sky-700 hover:text-primary font-mono text-xs uppercase font-bold shrink-0">
               <span>View Full Spare Parts Catalog</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
@@ -307,7 +307,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   100Hz laser profilometer sensors, optical DMI wheel encoders, GNSS/IMU antennas, camera trigger modules &amp; shielded harness cables.
                 </p>
               </div>
-              <Link to="/contact" className="text-primary-container font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:underline">
+              <Link to="/contact" className="text-sky-700 font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:underline">
                 <span>Request NSV Parts</span>
                 <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
               </Link>
@@ -323,7 +323,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Seismic geophone transducers, dynamic load cells, rubber impact buffers, hydraulic catch seals, solenoid valves &amp; lift cylinders.
                 </p>
               </div>
-              <Link to="/contact" className="text-secondary font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:underline">
+              <Link to="/contact" className="text-sky-700 font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:underline">
                 <span>Request FWD Parts</span>
                 <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
               </Link>
@@ -339,7 +339,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Proportional hydraulic valves, wireless remote transmitters, safety limit &amp; tilt switches, e-stop relays &amp; high-pressure hose kits.
                 </p>
               </div>
-              <Link to="/contact" className="text-tertiary-container font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:underline">
+              <Link to="/contact" className="text-amber-700 font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:underline">
                 <span>Request MBIU Parts</span>
                 <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
               </Link>
@@ -355,7 +355,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Reference calibration blocks, optical emitter lamps, stray-light protective seals, distance encoder wheels, batteries &amp; field chargers.
                 </p>
               </div>
-              <Link to="/contact" className="text-sky-600 font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:underline">
+              <Link to="/contact" className="text-sky-700 font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:underline">
                 <span>Request Retro Parts</span>
                 <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
               </Link>
@@ -370,7 +370,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
       <section className="scroll-mt-20 w-full px-4 sm:px-gutter-lg py-margin-lg bg-surface-container-lowest border-b border-surface-container-high" id="support-request-form">
         <div className="max-w-3xl mx-auto flex flex-col gap-space-xl">
           <div className="flex flex-col gap-space-xs text-center">
-            <span className="font-label-md text-label-md text-tertiary-container uppercase font-mono tracking-widest">// 24/7 TECHNICAL DISPATCH</span>
+            <span className="font-label-md text-label-md text-amber-700 uppercase font-mono font-bold tracking-widest">// 24/7 TECHNICAL DISPATCH</span>
             <h2 className="font-headline-lg text-2xl sm:text-headline-lg text-primary font-bold tracking-tight leading-snug">
               Submit Diagnostic Support Ticket
             </h2>
@@ -392,8 +392,9 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-mono text-on-surface-variant">Engineer / Contact Name *</label>
+                <label htmlFor="home-name" className="text-xs font-mono text-on-surface-variant">Engineer / Contact Name *</label>
                 <input
+                  id="home-name"
                   type="text"
                   required
                   maxLength={80}
@@ -406,8 +407,9 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-mono text-on-surface-variant">Company / Authority *</label>
+                <label htmlFor="home-company" className="text-xs font-mono text-on-surface-variant">Company / Authority *</label>
                 <input
+                  id="home-company"
                   type="text"
                   required
                   maxLength={100}
@@ -422,8 +424,9 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-mono text-on-surface-variant">Target Equipment Platform *</label>
+              <label htmlFor="home-equipment" className="text-xs font-mono text-on-surface-variant">Target Equipment Platform *</label>
               <select
+                id="home-equipment"
                 value={equipment}
                 onChange={e => setEquipment(e.target.value)}
                 className="p-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm focus:outline-none focus:border-primary-container"

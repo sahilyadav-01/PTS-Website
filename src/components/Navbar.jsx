@@ -71,7 +71,7 @@ export default function Navbar({ onOpenSearch }) {
       <div className="h-16 w-full px-4 sm:px-6 max-w-7xl mx-auto flex items-center justify-between gap-4 bg-white">
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 shrink-0 group py-1" aria-label="Perfect Tech Solutions Home">
-          <img src="/logo.png" alt="PTS Logo" className="h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]" />
+          <img src="/logo.png" alt="PTS Logo" width="144" height="48" className="h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]" />
         </Link>
 
         {/* Desktop Nav Links */}
