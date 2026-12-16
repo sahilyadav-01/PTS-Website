@@ -11,6 +11,7 @@ export default function Contact({ onTicketCreated }) {
   const [equipment, setEquipment] = useState('NSV — Network Survey Vehicle');
   const [description, setDescription] = useState('');
   const [urgent, setUrgent] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
 
   const createTicketPayload = () => {
     const cleanName = name.trim();
@@ -26,6 +27,7 @@ export default function Contact({ onTicketCreated }) {
       equipment,
       description: description.trim(),
       isUrgent: urgent,
+      _honey: honeypot,
       priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD SERVICE QUEUE (PRIORITY 2)'
     };
   };
@@ -130,11 +132,22 @@ export default function Contact({ onTicketCreated }) {
         <div className="lg:col-span-7 p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-2xl">
           <h2 className="text-xl font-bold text-primary mb-4">Open Diagnostic Ticket</h2>
           <form ref={formRef} className="flex flex-col gap-4" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="font-mono text-xs text-on-surface-variant uppercase">Your Name *</label>
                 <input
                   required
+                  maxLength={80}
                   pattern=".*\S+.*"
                   title="Please enter your name"
                   value={name}
@@ -148,6 +161,7 @@ export default function Contact({ onTicketCreated }) {
                 <label className="font-mono text-xs text-on-surface-variant uppercase">Organization / Department *</label>
                 <input
                   required
+                  maxLength={100}
                   pattern=".*\S+.*"
                   title="Please enter your organization"
                   value={company}
@@ -164,6 +178,7 @@ export default function Contact({ onTicketCreated }) {
                 <label className="font-mono text-xs text-on-surface-variant uppercase">Email Address *</label>
                 <input
                   required
+                  maxLength={120}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"
@@ -174,6 +189,7 @@ export default function Contact({ onTicketCreated }) {
               <div>
                 <label className="font-mono text-xs text-on-surface-variant uppercase">Direct Contact Phone</label>
                 <input
+                  maxLength={25}
                   value={phone}
                   onChange={e => setPhone(e.target.value)}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"
@@ -204,6 +220,7 @@ export default function Contact({ onTicketCreated }) {
               <label className="font-mono text-xs text-on-surface-variant uppercase">Diagnostic Summary / Fault Description</label>
               <textarea
                 rows="4"
+                maxLength={2000}
                 value={description}
                 onChange={e => setDescription(e.target.value)}
                 placeholder="Describe current symptoms, error codes, affected sensors, or immediate project deadlines..."
