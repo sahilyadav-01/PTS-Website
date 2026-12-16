@@ -4,15 +4,19 @@ import {
   buildTicketMailtoUrl,
   buildTicketGmailUrl,
   buildTicketEmailContent,
+  sendTicketEmailDirect,
 } from '../utils/whatsapp';
+import { checkRateLimit, recordSubmission } from '../utils/rateLimit';
 
 export default function TicketModal({ ticketData, onClose }) {
-  const [showEmailOptions, setShowEmailOptions] = useState(false);
+  const [emailStatus, setEmailStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'error' | 'rate_limited'
+  const [statusMessage, setStatusMessage] = useState('');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!ticketData) {
-      setShowEmailOptions(false);
+      setEmailStatus('idle');
+      setStatusMessage('');
       setCopied(false);
       return;
     }
@@ -35,9 +39,29 @@ export default function TicketModal({ ticketData, onClose }) {
     setTimeout(() => document.body.classList.remove('printing-ticket'), 250);
   };
 
-  const handleEmailClick = () => {
-    setShowEmailOptions(true);
-    window.location.href = buildTicketMailtoUrl(ticketData);
+  const handleEmailClick = async () => {
+    if (emailStatus === 'sending') return;
+
+    const limit = checkRateLimit();
+    if (!limit.allowed) {
+      setEmailStatus('rate_limited');
+      setStatusMessage(limit.reason);
+      return;
+    }
+
+    setEmailStatus('sending');
+    setStatusMessage('');
+    try {
+      await sendTicketEmailDirect(ticketData);
+      recordSubmission();
+      setEmailStatus('sent');
+      setStatusMessage('Ticket emailed directly to services@perfecttechsolutions.in.');
+    } catch (err) {
+      setEmailStatus('error');
+      setStatusMessage(
+        err?.message || 'Direct email service unavailable. Use Mail App, Gmail, or Copy below.'
+      );
+    }
   };
 
   const handleCopyTicket = async () => {
@@ -139,13 +163,39 @@ export default function TicketModal({ ticketData, onClose }) {
             </div>
           </div>
 
-          {showEmailOptions && (
+          {emailStatus === 'sent' && (
+            <div className="no-print p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5 text-xs text-emerald-900">
+              <span className="material-symbols-outlined text-[18px] text-emerald-600 shrink-0">mark_email_read</span>
+              <div className="leading-relaxed">
+                <span className="font-bold">{statusMessage}</span>
+                <span className="block text-emerald-700 mt-0.5">
+                  Our engineering team will respond within 2 hours.
+                </span>
+              </div>
+            </div>
+          )}
+
+          {emailStatus === 'rate_limited' && (
+            <div className="no-print p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-900">
+              <span className="material-symbols-outlined text-[18px] text-amber-600 shrink-0">hourglass_top</span>
+              <div className="font-semibold leading-relaxed">{statusMessage}</div>
+            </div>
+          )}
+
+          {emailStatus === 'error' && (
             <div className="no-print p-3.5 rounded-xl bg-sky-50 border border-sky-200 flex flex-col gap-2.5 text-xs">
               <div className="text-sky-900 font-semibold leading-snug">
-                If your default mail app didn&apos;t open, send directly via Gmail or copy the ticket for{' '}
+                {statusMessage} Send to{' '}
                 <span className="font-mono font-bold">services@perfecttechsolutions.in</span>:
               </div>
               <div className="flex flex-wrap gap-2">
+                <a
+                  href={buildTicketMailtoUrl(ticketData)}
+                  className="px-3 py-1.5 rounded bg-white text-sky-700 border border-sky-300 hover:bg-sky-100 font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[15px]">mail</span>
+                  <span>Mail App</span>
+                </a>
                 <a
                   href={buildTicketGmailUrl(ticketData)}
                   target="_blank"
@@ -183,10 +233,15 @@ export default function TicketModal({ ticketData, onClose }) {
             <button
               type="button"
               onClick={handleEmailClick}
-              className="px-3.5 py-2.5 sm:py-2 rounded bg-sky-600 text-white hover:bg-sky-700 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+              disabled={emailStatus === 'sending'}
+              className="px-3.5 py-2.5 sm:py-2 rounded bg-sky-600 text-white hover:bg-sky-700 disabled:opacity-60 disabled:cursor-not-allowed font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
             >
-              <span className="material-symbols-outlined text-[16px]">mail</span>
-              <span>Send via Email</span>
+              <span className="material-symbols-outlined text-[16px]">
+                {emailStatus === 'sending' ? 'sync' : emailStatus === 'sent' ? 'check_circle' : 'mail'}
+              </span>
+              <span>
+                {emailStatus === 'sending' ? 'Sending...' : emailStatus === 'sent' ? 'Email Sent' : 'Send via Email'}
+              </span>
             </button>
             <button
               type="button"

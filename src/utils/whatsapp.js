@@ -63,3 +63,35 @@ export function buildTicketGmailUrl(ticketData) {
   const { to, subject, body } = buildTicketEmailContent(ticketData);
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+/**
+ * Send a diagnostic ticket directly to services@perfecttechsolutions.in via FormSubmit AJAX.
+ */
+export async function sendTicketEmailDirect(ticketData) {
+  const { to, subject } = buildTicketEmailContent(ticketData);
+  const response = await fetch(`https://formsubmit.co/ajax/${to}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false',
+      'Ticket ID': ticketData.ticketId || 'N/A',
+      'Client / Organization': ticketData.client || 'N/A',
+      'Reply Email': ticketData.email || 'Not provided',
+      Phone: ticketData.phone || 'Not provided',
+      'Target Equipment': ticketData.equipment || 'N/A',
+      Priority: ticketData.priority || 'STANDARD',
+      'Fault Summary': ticketData.description || 'No description provided',
+    }),
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === 'false' || data.success === false) {
+    throw new Error(data.message || 'Failed to send email');
+  }
+  return data;
+}
