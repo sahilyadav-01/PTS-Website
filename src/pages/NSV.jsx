@@ -18,24 +18,24 @@ export default function NSV() {
             <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
             <span>HIGHWAY SURVEY PLATFORMS</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
             Network Survey Vehicle (NSV) Engineering
           </h1>
-          <p className="text-lg text-on-surface-variant leading-relaxed">
+          <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed">
             Network Survey Vehicles gather continuous high-speed data on roughness (IRI), rutting, surface texture, and video inventory. PTS provides complete sensor alignment, laser profilometer servicing, telemetry DAQ integration, and acquisition software synchronization.
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-2">
+            <Link to="/contact" className="px-6 py-3 rounded-lg bg-primary-container text-on-primary font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-primary transition-all text-center">
               Schedule NSV Service
             </Link>
-            <a href="#nsv-specs" className="px-6 py-3 rounded bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-sm hover:bg-surface-bright transition-all border border-outline-variant">
+            <a href="#nsv-specs" className="px-6 py-3 rounded-lg bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-surface-bright transition-all border border-outline-variant text-center">
               Technical Architecture
             </a>
           </div>
         </div>
 
         <div className="lg:col-span-5 rounded-xl overflow-hidden border border-surface-container-high bg-surface-container-lowest">
-          <img alt="Network Survey Vehicle with laser profilometer and GPS mast" className="w-full h-80 object-cover" src="/nsv-vehicle.jpg" />
+          <img alt="Network Survey Vehicle with laser profilometer and GPS mast" className="w-full h-56 sm:h-72 lg:h-80 object-cover" src="/nsv-vehicle.jpg" />
         </div>
       </div>
 

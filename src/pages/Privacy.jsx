@@ -26,7 +26,7 @@ export default function Privacy() {
       </div>
 
       {/* Content Sections */}
-      <div className="p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-8 text-on-surface-variant leading-relaxed text-sm">
+      <div className="p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-6 sm:gap-8 text-on-surface-variant leading-relaxed text-sm">
         <section className="flex flex-col gap-2">
           <h2 className="text-xl font-bold text-primary font-mono">// 1. INTRODUCTION & SCOPE</h2>
           <p>

@@ -20,24 +20,24 @@ export default function Retroreflectometer() {
             <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
             <span>PAVEMENT MARKING &amp; SIGN VISIBILITY</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
             Retroreflectometer Calibration &amp; Technical Services
           </h1>
-          <p className="text-lg text-on-surface-variant leading-relaxed">
+          <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed">
             Accurate pavement marking and traffic sign visibility audits depend on stable optical alignment and verified illumination geometry. PTS provides comprehensive maintenance, optical diagnostics, reference calibration, and technical support for handheld and mobile retroreflectometers.
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-2">
+            <Link to="/contact" className="px-6 py-3 rounded-lg bg-primary-container text-on-primary font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-primary transition-all text-center">
               Schedule Retroreflectometer Service
             </Link>
-            <Link to="/products#retroreflectometer" className="px-6 py-3 rounded bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-sm hover:bg-surface-bright transition-all border border-outline-variant">
+            <Link to="/products#retroreflectometer" className="px-6 py-3 rounded-lg bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-surface-bright transition-all border border-outline-variant text-center">
               View Retroreflectometer Product
             </Link>
           </div>
         </div>
 
         <div className="lg:col-span-5 rounded-xl overflow-hidden border border-surface-container-high bg-surface-container-lowest shadow-md">
-          <img alt="Road marking retroreflectometer operating on highway lane line" className="w-full h-80 object-cover" src="/retroreflectometer.jpg" />
+          <img alt="Road marking retroreflectometer operating on highway lane line" className="w-full h-56 sm:h-72 lg:h-80 object-cover" src="/retroreflectometer.jpg" />
         </div>
       </div>
 

@@ -18,24 +18,24 @@ export default function MBIU() {
             <span className="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
             <span>CRITICAL ACCESS & STRUCTURAL SAFETY</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
             Mobile Bridge Inspection Units (MBIU) Engineering
           </h1>
-          <p className="text-lg text-on-surface-variant leading-relaxed">
+          <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed">
             Ensuring zero downtime for life-critical under-bridge inspection access platforms. PTS delivers complete electro-hydraulic proportional valve overhauls, 2.4 GHz frequency-hopping wireless remote rebuilds, and dual-redundant safety interlock certifications.
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-2">
+            <Link to="/contact" className="px-6 py-3 rounded-lg bg-primary-container text-on-primary font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-primary transition-all text-center">
               Emergency MBIU Dispatch
             </Link>
-            <Link to="/services" className="px-6 py-3 rounded bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-sm hover:bg-surface-bright transition-all border border-outline-variant">
+            <Link to="/services" className="px-6 py-3 rounded-lg bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-surface-bright transition-all border border-outline-variant text-center">
               Annual Maintenance Contracts (AMC)
             </Link>
           </div>
         </div>
 
         <div className="lg:col-span-5 rounded-xl overflow-hidden border border-surface-container-high bg-surface-container-lowest">
-          <img alt="Mobile Bridge Inspection Unit deployed under a high-span concrete freeway bridge with technicians" className="w-full h-80 object-cover" src="/mbiu-unit.jpg" />
+          <img alt="Mobile Bridge Inspection Unit deployed under a high-span concrete freeway bridge with technicians" className="w-full h-56 sm:h-72 lg:h-80 object-cover" src="/mbiu-unit.jpg" />
         </div>
       </div>
 

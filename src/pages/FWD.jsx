@@ -18,24 +18,24 @@ export default function FWD() {
             <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
             <span>FALLING WEIGHT DEFLECTOMETER (FWD / HWD)</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
             Complete FWD Equipment Repair, Maintenance &amp; Technical Support Solutions
           </h1>
-          <p className="text-lg text-on-surface-variant leading-relaxed">
+          <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed">
             At Perfect Tech Solutions (PTS), we specialize in the repair, servicing, maintenance, and complete technical support of all brands of Falling Weight Deflectometer (FWD) equipment. We provide comprehensive solutions to ensure the accuracy, reliability, and efficient performance of FWD testing systems used in road and pavement evaluation.
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-2">
+            <Link to="/contact" className="px-6 py-3 rounded-lg bg-primary-container text-on-primary font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-primary transition-all text-center">
               Request FWD Technical Support
             </Link>
-            <Link to="/products#fwd-software" className="px-6 py-3 rounded bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-sm hover:bg-surface-bright transition-all border border-outline-variant">
+            <Link to="/products#fwd-software" className="px-6 py-3 rounded-lg bg-surface-container-high text-on-surface font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-surface-bright transition-all border border-outline-variant text-center">
               FWD Data Processing Software
             </Link>
           </div>
         </div>
 
         <div className="lg:col-span-5 rounded-xl overflow-hidden border border-surface-container-high bg-surface-container-lowest">
-          <img alt="Falling Weight Deflectometer trailer deployed on highway pavement with geophone array" className="w-full h-80 object-cover" src="/fwd-trailer.jpg" />
+          <img alt="Falling Weight Deflectometer trailer deployed on highway pavement with geophone array" className="w-full h-56 sm:h-72 lg:h-80 object-cover" src="/fwd-trailer.jpg" />
         </div>
       </div>
 
@@ -72,7 +72,7 @@ export default function FWD() {
             <div key={idx} className="p-6 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-2.5">
               <div className="flex items-center justify-between">
                 <span className="material-symbols-outlined text-secondary text-3xl">{item.icon}</span>
-                <span className="font-mono text-secondary font-bold text-xs uppercase">0{idx + 1}</span>
+                <span className="font-mono text-secondary font-bold text-xs uppercase">{String(idx + 1).padStart(2, '0')}</span>
               </div>
               <h3 className="text-lg font-bold text-primary">{item.title}</h3>
               <p className="text-sm text-on-surface-variant leading-relaxed">{item.desc}</p>

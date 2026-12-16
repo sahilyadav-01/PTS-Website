@@ -82,34 +82,34 @@ export default function Contact({ onTicketCreated }) {
 
           <div className="flex flex-col gap-3">
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
-              <span className="material-symbols-outlined text-primary-container text-2xl">phone_in_talk</span>
-              <div>
+              <span className="material-symbols-outlined text-primary-container text-2xl shrink-0">phone_in_talk</span>
+              <div className="min-w-0">
                 <div className="font-mono text-xs text-on-surface-variant uppercase">Mobile / Technical Support Hotline</div>
-                <a href="tel:+917733000834" className="font-mono text-base text-primary font-bold hover:text-primary-container hover:underline">
+                <a href="tel:+917733000834" className="font-mono text-sm sm:text-base text-primary font-bold hover:text-primary-container hover:underline">
                   +91 77330 00834
                 </a>
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
-              <span className="material-symbols-outlined text-secondary text-2xl">mail</span>
-              <div>
+              <span className="material-symbols-outlined text-secondary text-2xl shrink-0">mail</span>
+              <div className="min-w-0">
                 <div className="font-mono text-xs text-on-surface-variant uppercase">Service &amp; Support Email</div>
-                <a href="mailto:services@perfecttechsolutions.in" className="font-mono text-base text-secondary font-bold hover:underline break-all">
+                <a href="mailto:services@perfecttechsolutions.in" className="font-mono text-sm sm:text-base text-secondary font-bold hover:underline break-all">
                   services@perfecttechsolutions.in
                 </a>
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
-              <span className="material-symbols-outlined text-emerald-600 text-2xl">chat</span>
-              <div>
+              <span className="material-symbols-outlined text-emerald-600 text-2xl shrink-0">chat</span>
+              <div className="min-w-0">
                 <div className="font-mono text-xs text-on-surface-variant uppercase">WhatsApp Technical Support</div>
                 <a
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-base text-emerald-700 font-bold hover:underline inline-flex items-center gap-1.5"
+                  className="font-mono text-sm sm:text-base text-emerald-700 font-bold hover:underline inline-flex items-center gap-1.5 break-words"
                 >
                   <span>+91 77330 00834 [Chat on WhatsApp]</span>
                 </a>
@@ -117,8 +117,8 @@ export default function Contact({ onTicketCreated }) {
             </div>
 
             <div className="p-4 rounded-xl bg-surface-container border border-surface-container-high flex items-center gap-3">
-              <span className="material-symbols-outlined text-primary-container text-2xl">location_on</span>
-              <div>
+              <span className="material-symbols-outlined text-primary-container text-2xl shrink-0">location_on</span>
+              <div className="min-w-0">
                 <div className="font-mono text-xs text-on-surface-variant uppercase">Office &amp; Service Address</div>
                 <div className="text-sm font-semibold text-primary">Shikohpur, Sector 77, Gurugram, Haryana 122012</div>
               </div>
@@ -127,7 +127,7 @@ export default function Contact({ onTicketCreated }) {
         </div>
 
         {/* Support Form Right Column */}
-        <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-2xl">
+        <div className="lg:col-span-7 p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high shadow-2xl">
           <h2 className="text-xl font-bold text-primary mb-4">Open Diagnostic Ticket</h2>
           <form ref={formRef} className="flex flex-col gap-4" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

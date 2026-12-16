@@ -24,10 +24,10 @@ export default function SoftwareAndData() {
             <span>DEVELOPED BY S&apos;KONE TECH SUPPORT</span>
             <span className="material-symbols-outlined text-[14px]">open_in_new</span>
           </a>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-primary tracking-tight">
-            Software & Survey Data Processing Workflows
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
+            Software &amp; Survey Data Processing Workflows
           </h1>
-          <p className="text-lg text-on-surface-variant leading-relaxed">
+          <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed">
             All road survey and pavement data processing software is developed by{' '}
             <a
               href="https://skonetechsupport.com/"
@@ -39,21 +39,21 @@ export default function SoftwareAndData() {
             </a>
             . Raw sensor streams are transformed into actionable engineering deliverables through data QA/QC, quarter-car simulation filtering, moduli back-calculation, and automated GIS shapefile formatting.
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link to="/contact" className="px-6 py-3 rounded bg-primary-container text-on-primary font-bold uppercase tracking-wider text-sm hover:bg-primary transition-all">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-2">
+            <Link to="/contact" className="px-6 py-3 rounded-lg bg-primary-container text-on-primary font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-primary transition-all text-center">
               Request Data Processing QA/QC
             </Link>
           </div>
         </div>
 
         <div className="lg:col-span-5 rounded-xl overflow-hidden border border-surface-container-high bg-surface-container-lowest shadow-md">
-          <img alt="Civil survey software and telemetry dashboard" className="w-full h-80 object-cover" src="/software-dashboard.jpg" />
+          <img alt="Civil survey software and telemetry dashboard" className="w-full h-56 sm:h-72 lg:h-80 object-cover" src="/software-dashboard.jpg" />
         </div>
       </div>
 
       {/* 4 Core Pillars */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="p-5 sm:p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
           <span className="material-symbols-outlined text-primary-container text-3xl">terminal</span>
           <h2 className="text-xl font-bold text-primary">Quarter-Car IRI Simulation & Rut Depth Calculation</h2>
           <p className="text-sm text-on-surface-variant leading-relaxed">
@@ -64,7 +64,7 @@ export default function SoftwareAndData() {
           </div>
         </div>
 
-        <div className="p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
+        <div className="p-5 sm:p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
           <span className="material-symbols-outlined text-secondary text-3xl">calculate</span>
           <h2 className="text-xl font-bold text-primary">Layer Moduli Back-Calculation & Structural Analysis</h2>
           <p className="text-sm text-on-surface-variant leading-relaxed">
@@ -75,7 +75,7 @@ export default function SoftwareAndData() {
           </div>
         </div>
 
-        <div className="p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
+        <div className="p-5 sm:p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
           <span className="material-symbols-outlined text-tertiary-container text-3xl">map</span>
           <h2 className="text-xl font-bold text-primary">GIS Spatial Integration & Linear Referencing</h2>
           <p className="text-sm text-on-surface-variant leading-relaxed">
@@ -86,7 +86,7 @@ export default function SoftwareAndData() {
           </div>
         </div>
 
-        <div className="p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
+        <div className="p-5 sm:p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
           <span className="material-symbols-outlined text-primary text-3xl">verified</span>
           <h2 className="text-xl font-bold text-primary">State DOT Compliance & Quality Assurance Audits</h2>
           <p className="text-sm text-on-surface-variant leading-relaxed">
