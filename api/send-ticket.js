@@ -95,6 +95,14 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Client and equipment fields are required.' });
   }
 
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Invalid email address format.' });
+  }
+
+  if (phone && !/^[0-9+\-\s()]{7,25}$/.test(phone)) {
+    return res.status(400).json({ error: 'Invalid phone number format.' });
+  }
+
   const subject = `[${ticketId || 'PTS Support'}] ${equipment}`;
 
   try {

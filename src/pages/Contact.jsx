@@ -17,13 +17,17 @@ export default function Contact({ onTicketCreated }) {
     const cleanName = name.trim();
     const cleanCompany = company.trim();
     const cleanEmail = email.trim();
-    if (!cleanName || !cleanCompany || !cleanEmail) return null;
+    const cleanPhone = phone.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const digitCount = cleanPhone.replace(/\D/g, '').length;
+    if (!cleanName || !cleanCompany || !emailRegex.test(cleanEmail)) return null;
+    if (cleanPhone && (digitCount < 7 || digitCount > 15)) return null;
     const randomNum = Math.floor(1000 + Math.random() * 9000);
     return {
       ticketId: 'PTS-TKT-' + randomNum,
       client: `${cleanName} (${cleanCompany})`,
       email: cleanEmail,
-      phone: phone.trim(),
+      phone: cleanPhone,
       equipment,
       description: description.trim(),
       isUrgent: urgent,
@@ -182,7 +186,7 @@ export default function Contact({ onTicketCreated }) {
                   pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
                   title="Please enter a valid email address (e.g. name@company.com)"
                   value={email}
-                  onChange={e => setEmail(e.target.value)}
+                  onChange={e => setEmail(e.target.value.replace(/\s/g, ''))}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"
                   placeholder="name@company.com"
                   type="email"
@@ -191,12 +195,12 @@ export default function Contact({ onTicketCreated }) {
               <div>
                 <label className="font-mono text-xs text-on-surface-variant uppercase">Direct Contact Phone</label>
                 <input
-                  maxLength={25}
+                  maxLength={18}
                   inputMode="tel"
-                  pattern="^[0-9+\-\s()]{7,25}$"
-                  title="Please enter a valid phone number"
+                  pattern="^(?:[0-9+\-\s()]{7,18})$"
+                  title="Please enter a valid phone number (7 to 15 digits, numbers only)"
                   value={phone}
-                  onChange={e => setPhone(e.target.value)}
+                  onChange={e => setPhone(e.target.value.replace(/[^0-9+\-\s()]/g, ''))}
                   className="w-full mt-1 px-3 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary-container outline-none text-sm"
                   placeholder="+91 77330 00834"
                   type="tel"
