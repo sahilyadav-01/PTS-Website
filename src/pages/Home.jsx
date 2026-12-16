@@ -9,6 +9,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
   const [company, setCompany] = useState('');
   const [equipment, setEquipment] = useState('NSV — Network Survey Vehicle');
   const [urgent, setUrgent] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
 
   const createTicketPayload = () => {
     const cleanName = name.trim();
@@ -20,6 +21,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
       client: `${cleanName} (${cleanCompany})`,
       equipment,
       isUrgent: urgent,
+      _honey: honeypot,
       priority: urgent ? 'URGENT FIELD DISPATCH (PRIORITY 1)' : 'STANDARD SERVICE QUEUE (PRIORITY 2)'
     };
   };
@@ -378,12 +380,23 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
           </div>
 
           <form ref={formRef} onSubmit={handleFormSubmit} className="p-5 sm:p-8 rounded-2xl bg-surface-container border border-surface-container-high flex flex-col gap-4 shadow-xl">
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-mono text-on-surface-variant">Engineer / Contact Name *</label>
                 <input
                   type="text"
                   required
+                  maxLength={80}
                   pattern=".*\S+.*"
                   title="Please enter your name"
                   value={name}
@@ -397,6 +410,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                 <input
                   type="text"
                   required
+                  maxLength={100}
                   pattern=".*\S+.*"
                   title="Please enter your organization"
                   value={company}

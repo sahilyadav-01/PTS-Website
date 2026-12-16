@@ -65,33 +65,62 @@ export function buildTicketGmailUrl(ticketData) {
 }
 
 /**
- * Send a diagnostic ticket directly to services@perfecttechsolutions.in via FormSubmit AJAX.
+ * Send a diagnostic ticket directly to services@perfecttechsolutions.in
+ * via the Vercel serverless proxy (with local dev fallback).
  */
 export async function sendTicketEmailDirect(ticketData) {
-  const { to, subject } = buildTicketEmailContent(ticketData);
-  const response = await fetch(`https://formsubmit.co/ajax/${to}`, {
+  const payload = {
+    ticketId: ticketData.ticketId || 'N/A',
+    client: ticketData.client || 'N/A',
+    email: ticketData.email || '',
+    phone: ticketData.phone || '',
+    equipment: ticketData.equipment || 'N/A',
+    priority: ticketData.priority || 'STANDARD',
+    description: ticketData.description || '',
+    _honey: ticketData._honey || '',
+  };
+
+  const apiRes = await fetch('/api/send-ticket', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    body: JSON.stringify({
-      _subject: subject,
-      _template: 'table',
-      _captcha: 'false',
-      'Ticket ID': ticketData.ticketId || 'N/A',
-      'Client / Organization': ticketData.client || 'N/A',
-      'Reply Email': ticketData.email || 'Not provided',
-      Phone: ticketData.phone || 'Not provided',
-      'Target Equipment': ticketData.equipment || 'N/A',
-      Priority: ticketData.priority || 'STANDARD',
-      'Fault Summary': ticketData.description || 'No description provided',
-    }),
+    body: JSON.stringify(payload),
   });
 
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok || data.success === 'false' || data.success === false) {
-    throw new Error(data.message || 'Failed to send email');
+  // In plain `vite dev` (without `vercel dev`), /api/send-ticket returns 404
+  if (apiRes.status === 404 && import.meta.env.DEV) {
+    const { to, subject } = buildTicketEmailContent(ticketData);
+    const devRes = await fetch(`https://formsubmit.co/ajax/${to}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: subject,
+        _template: 'table',
+        _captcha: 'false',
+        'Ticket ID': payload.ticketId,
+        'Client / Organization': payload.client,
+        'Reply Email': payload.email || 'Not provided',
+        Phone: payload.phone || 'Not provided',
+        'Target Equipment': payload.equipment,
+        Priority: payload.priority,
+        'Fault Summary': payload.description || 'No description provided',
+      }),
+    });
+    const devData = await devRes.json().catch(() => ({}));
+    if (!devRes.ok || devData.success === 'false' || devData.success === false) {
+      throw new Error(devData.message || 'Failed to send email');
+    }
+    return devData;
+  }
+
+  const data = await apiRes.json().catch(() => ({}));
+  if (!apiRes.ok) {
+    throw new Error(data.error || 'Failed to send email');
   }
   return data;
 }
