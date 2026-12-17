@@ -108,7 +108,7 @@ The application utilizes **React Router v6** supporting both canonical clean rou
 | Route Path | Associated Component | Description |
 | :--- | :--- | :--- |
 | `/` or `/index.html` | `src/pages/Home.jsx` | Hero overview, fleet divisions, 6-stage protocol, spare parts, and dispatch form |
-| `/about` or `/about.html` | `src/pages/About.jsx` | About PTS, NSV & road inspection capabilities, 12 key services, mission & advantages |
+| `/about` or `/about.html` | `src/pages/About.jsx` | About PTS, Meet Our Director (Mr. Bhagwan Singh), NSV & road inspection capabilities, 12 key services, mission & advantages |
 | `/services` or `/services.html` | `src/pages/Services.jsx` | Directory of NSV, FWD, MBIU, Software & Data, Retroreflectometer Calibration, and Spare Parts |
 | `/nsv` or `/nsv.html` | `src/pages/NSV.jsx` | Network Survey Vehicles (lasers, rutting beams, DGPS/IMU, camera sync, DAQ cabling) |
 | `/fwd` or `/fwd.html` | `src/pages/FWD.jsx` | Falling Weight Deflectometers (repair, spare parts, sensors, cables, software & reporting) |
@@ -139,7 +139,7 @@ PTS-Website/
 │   ├── software-dashboard.jpg    # Civil survey software & telemetry dashboard
 │   ├── field-support.jpg         # 24/7 field technical support team photo
 │   ├── pcb-lab.jpg               # Electronics repair laboratory photo
-│   ├── highway-inspection.jpg    # Highway inspection fleet deployment
+│   ├── director-bhagwan-singh.jpg# Director Mr. Bhagwan Singh portrait photo
 │   ├── airport-runway.jpg        # Airport runway HWD testing
 │   ├── suspension-bridge.jpg     # Suspension bridge MBIU triage
 │   └── lab-facility.jpg          # Engineering & diagnostic facility photo
@@ -153,7 +153,7 @@ PTS-Website/
 │   │   └── WhatsAppButton.jsx    # Floating WhatsApp quick-support action button
 │   ├── pages/                    # Routed application views
 │   │   ├── Home.jsx              # Hero, fleet divisions, 6-stage protocol, spare parts, ticket form
-│   │   ├── About.jsx             # PTS overview, NSV/inspection services, mission & why choose PTS
+│   │   ├── About.jsx             # PTS overview, Meet Our Director, NSV/inspection services, mission & why choose PTS
 │   │   ├── Services.jsx          # 5 service divisions + OEM/replacement spare parts supply
 │   │   ├── NSV.jsx               # Network Survey Vehicles engineering page
 │   │   ├── FWD.jsx               # Falling Weight Deflectometer repair, parts & software page
