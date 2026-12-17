@@ -257,7 +257,7 @@ npm run build
 
 ## 👤 Author & Copyright
 
-- **Developed by:** [Sahil Yadav](https://skonetechsupport.com/)
+- **Author:** [Sahil Yadav](https://skonetechsupport.com/)
 - **Copyright:** Copyright © 2026 Perfect Tech Solutions (PTS). All rights reserved.
 - **Organization:** Perfect Tech Solutions (PTS)
 
