@@ -21,7 +21,7 @@ export default function Terms() {
           Terms of Service
         </h1>
         <p className="text-sm font-mono text-on-surface-variant">
-          Effective Date: January 1, 2026 • Copyright © 2026 Sahil Yadav • Author: Sahil Yadav
+          Effective Date: January 1, 2026 • Copyright © 2026 Perfect Tech Solutions (PTS) • Author: Sahil Yadav
         </p>
       </div>
 
@@ -75,17 +75,6 @@ export default function Terms() {
             These Terms are governed by and construed in accordance with applicable civil engineering commercial law. For contractual inquiries, service agreements, or master service agreements (MSAs), reach out to our administration desk.
           </p>
           <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs flex flex-col gap-1 mt-2">
-            <div>
-              <strong className="text-primary">Developed by:</strong>{' '}
-              <a
-                href="https://skonetechsupport.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary font-semibold underline decoration-primary-container/50 underline-offset-2 hover:text-primary-container transition-colors"
-              >
-                Sahil Yadav
-              </a>
-            </div>
             <div><strong className="text-primary">Copyright Holder &amp; Corporate Entity:</strong> Perfect Tech Solutions (PTS)</div>
             <div><strong className="text-primary">Email:</strong> services@perfecttechsolutions.in</div>
             <div><strong className="text-primary">Mobile:</strong> +91 77330 00834</div>

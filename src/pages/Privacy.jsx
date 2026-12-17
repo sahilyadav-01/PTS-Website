@@ -81,17 +81,6 @@ export default function Privacy() {
             For privacy inquiries, audit trail verification, or data deletion requests, contact our Lead Engineering & Technology Authority:
           </p>
           <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs flex flex-col gap-1 mt-2">
-            <div>
-              <strong className="text-primary">Developed by:</strong>{' '}
-              <a
-                href="https://skonetechsupport.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary font-semibold underline decoration-primary-container/50 underline-offset-2 hover:text-primary-container transition-colors"
-              >
-                Sahil Yadav
-              </a>
-            </div>
             <div><strong className="text-primary">Organization:</strong> Perfect Tech Solutions (PTS)</div>
             <div><strong className="text-primary">Email:</strong> services@perfecttechsolutions.in</div>
             <div><strong className="text-primary">Mobile:</strong> +91 77330 00834</div>

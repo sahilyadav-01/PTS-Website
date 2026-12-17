@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function Navbar({ onOpenSearch }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
   const dropdownRef = useRef(null);
 
   // Close mobile drawer and dropdown on route change
@@ -77,7 +76,7 @@ export default function Navbar({ onOpenSearch }) {
         {/* Desktop Nav Links */}
         <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 font-label-md text-[12px] xl:text-[13px] uppercase tracking-wider">
           <Link to="/" className={navLinkClass('/')}>Home</Link>
-          <Link to="/about" className={navLinkClass('/about')}>About PTS</Link>
+          <Link to="/about" className={navLinkClass('/about')}>About Us</Link>
 
           {/* Services Dropdown */}
           <div
@@ -176,37 +175,17 @@ export default function Navbar({ onOpenSearch }) {
                   </Link>
 
                   {/* 4. Software & Data */}
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => navigate('/software-and-data')}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        navigate('/software-and-data');
-                      }
-                    }}
-                    className="p-2.5 rounded-xl hover:bg-slate-50 flex items-start gap-2.5 text-slate-700 hover:text-cyan-700 transition-colors group cursor-pointer"
+                  <Link
+                    to="/software-and-data"
+                    className="p-2.5 rounded-xl hover:bg-slate-50 flex items-center gap-2.5 text-slate-700 hover:text-cyan-700 transition-colors group"
                   >
-                    <span className="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0 group-hover:bg-cyan-100 group-hover:text-cyan-700 transition-colors mt-0.5">
+                    <span className="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0 group-hover:bg-cyan-100 group-hover:text-cyan-700 transition-colors">
                       <span className="material-symbols-outlined text-[18px]">analytics</span>
                     </span>
                     <div className="flex flex-col min-w-0">
-                      <span className="font-bold text-xs uppercase tracking-wide truncate">Software & Data</span>
-                      <span className="text-[11px] text-slate-500 font-normal normal-case">
-                        By{' '}
-                        <a
-                          href="https://skonetechsupport.com/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-cyan-700 font-medium underline decoration-cyan-300 underline-offset-2 hover:text-cyan-800"
-                        >
-                          S&apos;KOne Tech Support
-                        </a>
-                      </span>
+                      <span className="font-bold text-xs uppercase tracking-wide truncate">Software &amp; Data</span>
                     </div>
-                  </div>
+                  </Link>
 
                   {/* 5. Retroreflectometer */}
                   <Link
@@ -336,7 +315,7 @@ export default function Navbar({ onOpenSearch }) {
           </Link>
           <Link to="/about" className="p-3 rounded-xl bg-slate-50 text-slate-900 flex items-center gap-3 hover:bg-slate-100 font-medium">
             <span className="material-symbols-outlined text-[20px] text-sky-600">info</span>
-            <span>About PTS</span>
+            <span>About Us</span>
           </Link>
 
           {/* Grouped Services in Mobile Drawer */}

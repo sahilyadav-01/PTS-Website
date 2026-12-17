@@ -20,17 +20,6 @@ export default function Footer() {
             <span className="px-2 py-1 rounded bg-surface-container border border-outline-variant">IPC-A-610 CLASS 3</span>
             <span className="px-2 py-1 rounded bg-surface-container border border-outline-variant">AASHTO R32</span>
           </div>
-          <div className="text-xs font-mono text-primary-container font-semibold pt-1">
-            Developed by{' '}
-            <a
-              href="https://skonetechsupport.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-primary-container/50 underline-offset-2 hover:text-primary transition-colors"
-            >
-              Sahil Yadav
-            </a>
-          </div>
         </div>
 
         {/* Fleet Systems */}

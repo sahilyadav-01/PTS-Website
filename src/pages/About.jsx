@@ -8,7 +8,7 @@ export default function About() {
       <div className="flex items-center gap-2 font-mono text-xs text-on-surface-variant">
         <Link to="/" className="hover:text-primary">HOME</Link>
         <span>/</span>
-        <span className="text-primary font-bold">ABOUT PTS</span>
+        <span className="text-primary font-bold">ABOUT US</span>
       </div>
 
       {/* Header Section */}
