@@ -58,7 +58,7 @@ export default function Terms() {
         <section className="flex flex-col gap-2">
           <h2 className="text-xl font-bold text-primary font-mono">// 4. INTELLECTUAL PROPERTY & REVERSE ENGINEERING</h2>
           <p>
-            All website software, interactive calculation engines, harness part number taxonomies, and technical documentation are the proprietary intellectual property of <strong>Sahil Yadav</strong> (Copyright © 2026 Sahil Yadav. All rights reserved). Clients retain sole ownership of their raw survey telemetry data and generated pavement condition indices.
+            All website software, interactive calculation engines, harness part number taxonomies, and technical documentation are the proprietary intellectual property of <strong>Perfect Tech Solutions (PTS)</strong> (Copyright © 2026 Perfect Tech Solutions (PTS). All rights reserved). Clients retain sole ownership of their raw survey telemetry data and generated pavement condition indices.
           </p>
         </section>
 
@@ -76,7 +76,7 @@ export default function Terms() {
           </p>
           <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant font-mono text-xs flex flex-col gap-1 mt-2">
             <div>
-              <strong className="text-primary">Developed by &amp; Copyright Holder:</strong>{' '}
+              <strong className="text-primary">Developed by:</strong>{' '}
               <a
                 href="https://skonetechsupport.com/"
                 target="_blank"
@@ -86,7 +86,7 @@ export default function Terms() {
                 Sahil Yadav
               </a>
             </div>
-            <div><strong className="text-primary">Corporate Entity:</strong> Perfect Tech Solutions (PTS)</div>
+            <div><strong className="text-primary">Copyright Holder &amp; Corporate Entity:</strong> Perfect Tech Solutions (PTS)</div>
             <div><strong className="text-primary">Email:</strong> services@perfecttechsolutions.in</div>
             <div><strong className="text-primary">Mobile:</strong> +91 77330 00834</div>
             <div><strong className="text-primary">Address:</strong> Shikohpur, Sector 77, Gurugram, Haryana 122012</div>

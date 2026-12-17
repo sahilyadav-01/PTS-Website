@@ -83,16 +83,7 @@ export default function Footer() {
       {/* Copyright Bottom Bar */}
       <div className="w-full bg-surface-container px-4 sm:px-gutter-lg py-4 border-t border-surface-container-high/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant text-center sm:text-left">
         <div>
-          Copyright © 2026{' '}
-          <a
-            href="https://skonetechsupport.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary font-semibold underline decoration-primary-container/40 underline-offset-2 hover:text-primary-container transition-colors"
-          >
-            Sahil Yadav
-          </a>
-          . All rights reserved. • Perfect Tech Solutions (PTS)
+          Copyright © 2026 <strong className="text-primary font-semibold">Perfect Tech Solutions (PTS)</strong>. All rights reserved.
         </div>
         <div className="flex items-center justify-center sm:justify-end gap-2.5 sm:gap-4 flex-wrap">
           <Link to="/privacy" className="hover:text-primary transition-colors font-medium">Privacy Policy</Link>
