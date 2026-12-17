@@ -41,6 +41,93 @@ export default function About() {
         </div>
       </div>
 
+      {/* Meet Our Director */}
+      <section className="rounded-2xl bg-gradient-to-br from-surface-container-low via-surface to-secondary-container/25 border border-surface-container-high p-5 sm:p-8 lg:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Content */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
+            <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary-container/70 text-on-secondary-container font-mono text-xs font-semibold border border-primary-container/20">
+              <span className="w-2 h-2 rounded-full bg-primary-container"></span>
+              <span>MEET OUR DIRECTOR</span>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary tracking-tight leading-tight">
+                Leadership Behind Our Excellence
+              </h2>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="text-base sm:text-lg font-bold text-primary">Mr. Bhagwan Singh</span>
+                <span className="hidden sm:inline text-outline">|</span>
+                <span className="font-mono text-xs font-bold text-secondary uppercase tracking-wider">
+                  DIRECTOR – PERFECT TECH SOLUTIONS
+                </span>
+              </div>
+            </div>
+
+            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+              With extensive hands-on industry experience across road survey instrumentation and infrastructure inspection technologies, <strong className="font-semibold text-primary">Mr. Bhagwan Singh</strong> leads Perfect Tech Solutions (PTS) with a deep foundation in technical engineering, equipment diagnostics, and operational excellence. Under his leadership, PTS delivers dependable repair, calibration, custom cabling, spare parts, and software support for NSV, FWD, MBIU, and Retroreflectometer fleets—driven by an unwavering commitment to customer satisfaction.
+            </p>
+
+            {/* Message from the Director Quote Card */}
+            <div className="bg-surface-container-lowest rounded-2xl border border-surface-container-high border-l-4 border-l-primary-container p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold text-secondary uppercase tracking-wider">
+                <span className="material-symbols-outlined text-primary-container text-[20px]">format_quote</span>
+                <span>MESSAGE FROM THE DIRECTOR</span>
+              </div>
+              <blockquote className="text-sm sm:text-base italic text-on-surface-variant leading-relaxed">
+                &ldquo;In infrastructure survey and inspection, precision and uptime are non-negotiable. At Perfect Tech Solutions, our focus goes beyond fixing equipment—we combine quality engineering, continuous innovation, and reliable technical support to earn long-term trust. Every solution we deliver is built around keeping our clients&apos; operations accurate, uninterrupted, and future-ready.&rdquo;
+              </blockquote>
+              <div className="pt-3 border-t border-surface-container-high flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <span className="font-bold text-primary">Mr. Bhagwan Singh</span>
+                <span className="font-mono text-xs text-secondary font-medium">Director – Perfect Tech Solutions</span>
+              </div>
+            </div>
+
+            {/* Core Leadership Pillars */}
+            <div className="flex flex-wrap gap-3 pt-1">
+              {[
+                { icon: 'verified', label: 'Quality Service' },
+                { icon: 'lightbulb', label: 'Technical Innovation' },
+                { icon: 'handshake', label: 'Long-Term Trust' },
+              ].map((pillar) => (
+                <div
+                  key={pillar.label}
+                  className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface-container-lowest border border-surface-container-high text-xs sm:text-sm font-semibold text-primary shadow-sm"
+                >
+                  <span className="material-symbols-outlined text-secondary text-[19px]">{pillar.icon}</span>
+                  <span>{pillar.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Director Portrait Card */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-full max-w-sm bg-surface-container-lowest p-3 sm:p-4 rounded-2xl border border-surface-container-high shadow-lg">
+              <div className="rounded-xl overflow-hidden bg-surface-container-low">
+                <img
+                  src="/director-bhagwan-singh.jpg"
+                  alt="Mr. Bhagwan Singh - Director, Perfect Tech Solutions"
+                  className="w-full h-auto object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="mt-3 rounded-xl bg-primary text-on-primary px-4 py-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div className="font-bold text-base sm:text-lg leading-tight">Mr. Bhagwan Singh</div>
+                  <div className="font-mono text-[11px] tracking-wider text-inverse-primary uppercase mt-0.5">
+                    DIRECTOR – PERFECT TECH SOLUTIONS
+                  </div>
+                </div>
+                <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-inverse-primary text-[20px]">workspace_premium</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Our Key Services */}
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-1">
