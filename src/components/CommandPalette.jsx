@@ -5,11 +5,11 @@ const SEARCH_ITEMS = [
   { title: "Network Survey Vehicles (NSV)", category: "Fleet Division", desc: "Laser profilometer, DAQ sync & DGPS", path: "/nsv" },
   { title: "Falling Weight Deflectometer (FWD)", category: "Fleet Division", desc: "AASHTO R32, geophone diagnostics & moduli", path: "/fwd" },
   { title: "Mobile Bridge Inspection Unit (MBIU)", category: "Fleet Division", desc: "Proportional hydraulics & remote telemetry", path: "/mbiu" },
-  { title: "Software & Survey Data Processing", category: "Core Services", desc: "Developed by S'KOne Tech Support — Quarter-car IRI, moduli & GIS shapefiles", path: "/software-and-data" },
+  { title: "Software & Survey Data Processing", category: "Core Services", desc: "Quarter-car IRI, moduli & GIS shapefiles", path: "/software-and-data" },
   { title: "Retroreflectometer Service & Calibration", category: "Fleet Division", desc: "30m optical alignment, RL/Qd reference calibration & support", path: "/retroreflectometer" },
   { title: "Products — Retroreflectometer & FWD Software", category: "Products", desc: "Road marking retroreflectometers and FWD post-processing software", path: "/products" },
   { title: "Retroreflectometer", category: "Product", desc: "ASTM E1710 / EN 1436 road marking & traffic sign retroreflectivity", path: "/products#retroreflectometer" },
-  { title: "FWD Data Processing Software", category: "Product", desc: "Developed by S'KOne Tech Support — BELLS3 normalization, moduli inversion & GIS", path: "/products#fwd-software" },
+  { title: "FWD Data Processing Software", category: "Product", desc: "BELLS3 normalization, moduli inversion & GIS", path: "/products#fwd-software" },
   { title: "OEM & Replacement Spare Parts", category: "Spare Parts", desc: "Sensors, geophones, valves, optics & cables for NSV, FWD, MBIU & Retroreflectometers", path: "/products#spare-parts" },
   { title: "All Services & SLA Portfolio", category: "Service Directory", desc: "Technical SLAs, rapid dispatch & service tiers", path: "/services" },
   { title: "Corporate Credentials & Standards", category: "About PTS", desc: "Quality standards, leadership & engineering lab", path: "/about" },
@@ -114,8 +114,6 @@ export default function CommandPalette({ isOpen, onClose, onToggle }) {
         <div className="max-h-[60vh] sm:max-h-96 overflow-y-auto p-2 flex flex-col gap-1">
           {filtered.length > 0 ? (
             filtered.map((item, idx) => {
-              const skoneLabel = "S'KOne Tech Support";
-              const descParts = item.desc.includes(skoneLabel) ? item.desc.split(skoneLabel) : null;
               const isHighlighted = idx === activeIndex;
               return (
                 <div
@@ -144,23 +142,7 @@ export default function CommandPalette({ isOpen, onClose, onToggle }) {
                       </span>
                     </div>
                     <span className="text-xs text-on-surface-variant">
-                      {descParts ? (
-                        <>
-                          {descParts[0]}
-                          <a
-                            href="https://skonetechsupport.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-primary font-semibold underline decoration-primary-container/50 underline-offset-2 hover:text-primary-container transition-colors"
-                          >
-                            {skoneLabel}
-                          </a>
-                          {descParts[1]}
-                        </>
-                      ) : (
-                        item.desc
-                      )}
+                      {item.desc}
                     </span>
                   </div>
                   <span className="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-transform group-hover:translate-x-1">

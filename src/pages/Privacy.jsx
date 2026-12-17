@@ -21,7 +21,7 @@ export default function Privacy() {
           Privacy Policy
         </h1>
         <p className="text-sm font-mono text-on-surface-variant">
-          Effective Date: January 1, 2026 • Last Updated: 2026 • Author: Sahil Yadav
+          Effective Date: January 1, 2026 • Last Updated: 2026
         </p>
       </div>
 
@@ -30,7 +30,7 @@ export default function Privacy() {
         <section className="flex flex-col gap-2">
           <h2 className="text-xl font-bold text-primary font-mono">// 1. INTRODUCTION & SCOPE</h2>
           <p>
-            This Privacy Policy describes how Perfect Tech Solutions (PTS), authored and maintained by <strong>Sahil Yadav</strong>, collects, processes, protects, and governs personal, technical, and operational information gathered through our web platform, diagnostic portals, and client field service interactions.
+            This Privacy Policy describes how Perfect Tech Solutions (PTS) collects, processes, protects, and governs personal, technical, and operational information gathered through our web platform, diagnostic portals, and client field service interactions.
           </p>
         </section>
 

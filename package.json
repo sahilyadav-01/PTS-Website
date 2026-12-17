@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "author": "Sahil Yadav",
+  "author": "Perfect Tech Solutions (PTS)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

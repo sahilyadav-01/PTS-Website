@@ -21,7 +21,7 @@ export default function Terms() {
           Terms of Service
         </h1>
         <p className="text-sm font-mono text-on-surface-variant">
-          Effective Date: January 1, 2026 • Copyright © 2026 Perfect Tech Solutions (PTS) • Author: Sahil Yadav
+          Effective Date: January 1, 2026 • Copyright © 2026 Perfect Tech Solutions (PTS)
         </p>
       </div>
 
@@ -30,7 +30,7 @@ export default function Terms() {
         <section className="flex flex-col gap-2">
           <h2 className="text-xl font-bold text-primary font-mono">// 1. ACCEPTANCE OF TERMS</h2>
           <p>
-            By accessing the Perfect Tech Solutions (PTS) web application, submitting diagnostic or spare-parts inquiries, or engaging our field service engineering personnel, you agree to be bound by these Terms of Service. This platform is developed and maintained by <strong>Sahil Yadav</strong>.
+            By accessing the Perfect Tech Solutions (PTS) web application, submitting diagnostic or spare-parts inquiries, or engaging our field service engineering personnel, you agree to be bound by these Terms of Service.
           </p>
         </section>
 

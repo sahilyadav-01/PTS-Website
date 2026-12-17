@@ -212,16 +212,7 @@ export default function Home({ onOpenSpec, onTicketCreated }) {
                   Software & Data Processing
                 </h3>
                 <p className="text-sm text-on-surface-variant leading-relaxed">
-                  Developed by{' '}
-                  <a
-                    href="https://skonetechsupport.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary font-semibold underline decoration-primary-container/50 underline-offset-2 hover:text-primary-container transition-colors"
-                  >
-                    S&apos;KOne Tech Support
-                  </a>{' '}
-                  — quarter-car IRI calculation, rut profile filtering, BELLS3 temperature normalization, and GIS shapefile integration.
+                  Quarter-car IRI calculation, rut profile filtering, BELLS3 temperature normalization, and GIS shapefile integration.
                 </p>
               </div>
               <Link to="/software-and-data" className="inline-flex items-center gap-1 text-sky-700 font-mono text-xs font-bold uppercase mt-2">

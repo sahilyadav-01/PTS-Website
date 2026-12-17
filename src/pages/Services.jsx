@@ -122,16 +122,7 @@ export default function Services() {
               <h3 className="text-xl font-bold text-primary">4. Software & Survey Data Processing Services</h3>
             </div>
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              All processing software is developed by{' '}
-              <a
-                href="https://skonetechsupport.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary font-semibold underline decoration-primary-container/50 underline-offset-2 hover:text-primary-container transition-colors"
-              >
-                S&apos;KOne Tech Support
-              </a>
-              . Raw telemetry streams are processed into certified civil engineering insights—quarter-car simulation filtering for IRI, transverse rut profile geometry, deflection basin normalization, and GIS shapefiles.
+              Raw telemetry streams are processed into certified civil engineering insights—quarter-car simulation filtering for IRI, transverse rut profile geometry, deflection basin normalization, and GIS shapefiles.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-on-surface font-mono pt-1">
               <div className="flex items-center gap-2">✓ Quarter-car IRI filtering</div>

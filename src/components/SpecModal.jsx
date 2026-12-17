@@ -36,22 +36,6 @@ const SPEC_DATA = {
     title: "Civil Survey Software & Data Pipeline Specification",
     id: "PTS-SPEC-SW-REV5",
     features: [
-      {
-        name: "Software Developer",
-        detail: (
-          <>
-            All processing software is developed and engineered by{' '}
-            <a
-              href="https://skonetechsupport.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary font-semibold underline decoration-secondary/50 underline-offset-2 hover:text-secondary transition-colors"
-            >
-              S&apos;KOne Tech Support
-            </a>
-          </>
-        )
-      },
       { name: "Roughness Analytics", detail: "AASHTO standard quarter-car simulation filtering for IRI and RN" },
       { name: "Temperature Corrections", detail: "Automated BELLS3 asphalt temperature normalization for deflection moduli" },
       { name: "GIS Shapefile Ingestion", detail: "Direct export to ArcGIS, QGIS, and Google Earth KML with dynamic chainage" },
@@ -72,22 +56,6 @@ const SPEC_DATA = {
     title: "FWD Data Processing Software — Technical Specification",
     id: "PTS-PROD-FWDSW-REV1",
     features: [
-      {
-        name: "Software Developer",
-        detail: (
-          <>
-            Developed and maintained by{' '}
-            <a
-              href="https://skonetechsupport.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary font-semibold underline decoration-secondary/50 underline-offset-2 hover:text-secondary transition-colors"
-            >
-              S&apos;KOne Tech Support
-            </a>
-          </>
-        )
-      },
       { name: "Drop File QA/QC", detail: "Automated seating-drop filtering, load consistency checks, and sensor spike detection (ASTM D4694)" },
       { name: "Corrections & Scaling", detail: "BELLS3 asphalt temperature correction and standardized 40 kN / 50 kN load normalization" },
       { name: "Structural Analysis", detail: "Multi-layer elastic moduli back-calculation, subgrade modulus, and Effective Structural Number (SNeff)" },
