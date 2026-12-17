@@ -51,52 +51,99 @@ export default function SoftwareAndData() {
         </div>
       </div>
 
-      {/* 4 Core Pillars */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-        <div className="p-5 sm:p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
-          <span className="material-symbols-outlined text-primary-container text-3xl">terminal</span>
-          <h2 className="text-xl font-bold text-primary">Quarter-Car IRI Simulation & Rut Depth Calculation</h2>
-          <p className="text-sm text-on-surface-variant leading-relaxed">
-            Raw vertical elevation profiles from high-speed lasers are processed through the Golden Car mathematical filter to calculate International Roughness Index (IRI) at customizable intervals (e.g., 10m, 100m, or 1000m).
-          </p>
-          <div className="font-mono text-xs text-on-surface bg-surface-container-lowest p-3 rounded border border-outline-variant">
-            Standards: ASTM E1926 Standard Practice for Computing International Roughness Index.
-          </div>
+      {/* Software Lineup: Current & Upcoming */}
+      <section className="flex flex-col gap-5">
+        <div className="flex flex-col gap-1">
+          <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider">// SOFTWARE LINEUP</span>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-primary tracking-tight">
+            Available &amp; Upcoming Software Solutions
+          </h2>
         </div>
 
-        <div className="p-5 sm:p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
-          <span className="material-symbols-outlined text-secondary text-3xl">calculate</span>
-          <h2 className="text-xl font-bold text-primary">Layer Moduli Back-Calculation & Structural Analysis</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Currently Available: FWD Data Processing Software */}
+          <div className="p-6 rounded-xl bg-surface-container border border-primary-container/40 shadow-sm flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 font-mono text-[11px] font-bold border border-emerald-200">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  AVAILABLE NOW
+                </span>
+                <span className="font-mono text-[11px] text-on-surface-variant">ASTM D4694 / AASHTO R32</span>
+              </div>
+              <h3 className="text-xl font-bold text-primary">FWD Data Processing Software</h3>
+              <p className="text-sm text-on-surface-variant leading-relaxed">
+                Our currently available flagship software suite for Falling Weight Deflectometer (FWD) and Heavy Weight Deflectometer (HWD) fleets—handling batch drop ingestion, automated QA/QC filtering, BELLS3 temperature &amp; load normalization, layer moduli back-calculation, and LRS-aligned GIS/Excel exports.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                to="/products#fwd-software"
+                className="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-bold text-xs uppercase tracking-wider hover:bg-primary transition-colors"
+              >
+                View FWD Software Details
+              </Link>
+              <Link
+                to="/contact"
+                className="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary font-bold text-xs uppercase tracking-wider hover:border-primary transition-colors"
+              >
+                Request Demo / License
+              </Link>
+            </div>
+          </div>
+
+          {/* Upcoming Software */}
+          <div className="p-6 rounded-xl bg-surface-container-low border border-dashed border-outline-variant flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-50 text-amber-700 font-mono text-[11px] font-bold border border-amber-200">
+                  <span className="material-symbols-outlined text-[14px]">schedule</span>
+                  UPCOMING
+                </span>
+                <span className="font-mono text-[11px] text-on-surface-variant">IN DEVELOPMENT</span>
+              </div>
+              <h3 className="text-xl font-bold text-primary">More Survey &amp; Telemetry Software Coming Soon</h3>
+              <p className="text-sm text-on-surface-variant leading-relaxed">
+                We are actively expanding our software ecosystem beyond FWD processing. Upcoming releases will include dedicated modules for NSV IRI &amp; rutting analysis, retroreflectometer calibration &amp; reporting, and automated multi-sensor GIS/LRS deliverables.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                to="/contact"
+                className="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary font-bold text-xs uppercase tracking-wider hover:border-primary transition-colors"
+              >
+                Inquire About Upcoming Tools
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Core FWD Workflow */}
+      <section className="p-6 sm:p-8 rounded-xl bg-surface-container border border-surface-container-high grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 flex flex-col gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="material-symbols-outlined text-secondary text-3xl">calculate</span>
+            <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider">// CORE FWD WORKFLOW</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-bold text-primary">
+            Layer Moduli Back-Calculation &amp; Structural Analysis
+          </h2>
           <p className="text-sm text-on-surface-variant leading-relaxed">
             Translating impulse deflectometer basins into elastic modulus (E-values) for asphalt, base, subbase, and subgrade layers. We employ automated iterative inversion algorithms in ELMOD, BAKFAA, and MODULUS.
           </p>
-          <div className="font-mono text-xs text-on-surface bg-surface-container-lowest p-3 rounded border border-outline-variant">
-            Corrections: BELLS3 automated asphalt temperature adjustment & load normalization to 40kN/50kN.
+        </div>
+        <div className="lg:col-span-5 flex flex-col gap-3">
+          <div className="font-mono text-xs text-on-surface bg-surface-container-lowest p-4 rounded-lg border border-outline-variant leading-relaxed">
+            <div className="text-primary font-bold uppercase mb-1">Corrections &amp; Normalization</div>
+            BELLS3 automated asphalt temperature adjustment &amp; load normalization to 40kN/50kN.
+          </div>
+          <div className="font-mono text-xs text-on-surface bg-surface-container-lowest p-4 rounded-lg border border-outline-variant leading-relaxed">
+            <div className="text-primary font-bold uppercase mb-1">Supported Formats</div>
+            Batch FWD/HWD drop ingestion with ELMOD, BAKFAA, CSV, SHP &amp; GeoJSON outputs.
           </div>
         </div>
-
-        <div className="p-5 sm:p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
-          <span className="material-symbols-outlined text-tertiary-container text-3xl">map</span>
-          <h2 className="text-xl font-bold text-primary">GIS Spatial Integration & Linear Referencing</h2>
-          <p className="text-sm text-on-surface-variant leading-relaxed">
-            Aligning chainage odometer pulses with dual-frequency RTK GPS coordinates. We export verified GIS spatial layers (.SHP, GeoJSON, KML) mapped directly to your state DOT linear referencing system (LRS).
-          </p>
-          <div className="font-mono text-xs text-on-surface bg-surface-container-lowest p-3 rounded border border-outline-variant">
-            Deliverables: Attribute tables with IRI, rutting depth, crack classification, and structural capacity.
-          </div>
-        </div>
-
-        <div className="p-5 sm:p-8 rounded-xl bg-surface-container border border-surface-container-high flex flex-col gap-4">
-          <span className="material-symbols-outlined text-primary text-3xl">verified</span>
-          <h2 className="text-xl font-bold text-primary">State DOT Compliance & Quality Assurance Audits</h2>
-          <p className="text-sm text-on-surface-variant leading-relaxed">
-            Every dataset submitted through our processing pipeline passes automated anomaly rejection rules—filtering out bridge expansion joint spikes, railroad crossing outliers, and invalid stop-and-go speed zones.
-          </p>
-          <div className="font-mono text-xs text-on-surface bg-surface-container-lowest p-3 rounded border border-outline-variant">
-            Compliance: Certified by professional pavement engineers with full audit trails.
-          </div>
-        </div>
-      </div>
+      </section>
     </main>
   );
 }
