@@ -8,7 +8,7 @@
 [![ASTM E1710 / EN 1436](https://img.shields.io/badge/Retroreflectometer-ASTM_E1710_%2F_EN_1436-0284c7.svg)](#standards--compliance)
 [![IPC-A-610](https://img.shields.io/badge/PCB_Repair-IPC--A--610_Class_3-orange.svg)](#standards--compliance)
 
-> 🌐 **Live Production URL:** [https://perfect-tech-solutions-private-limi.vercel.app/](https://perfect-tech-solutions-private-limi.vercel.app/)
+> 🌐 **Live Production URL:** [(https://perfecttechsolutions.in/)](https://perfecttechsolutions.in/))
 
 Modern, high-performance web platform for **Perfect Tech Solutions (PTS)** — specialized technical service, diagnostics, maintenance, custom cabling, spare parts, and software support partner for Network Survey Vehicles (NSV), Falling Weight Deflectometers (FWD/HWD), Mobile Bridge Inspection Units (MBIU), and Retroreflectometers.
 
